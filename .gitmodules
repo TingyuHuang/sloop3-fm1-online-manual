@@ -1,0 +1,3 @@
+[submodule "sloop3-fm1"]
+	path = sloop3-fm1
+	url = https://github.com/isod89/sloop3-fm1.git
