@@ -18,10 +18,12 @@ Press "Power on (with sound)" first. Switch **中文 / English** with the button
 
 **看懂螢幕**
 - 滑鼠移到螢幕上的任何東西，那個位置會被框起來，旁邊浮出半透明說明。說明層不吃點擊，不會擋到按鈕。觸控螢幕用點的。
+- 滑到任何按鈕或旋鈕，也會浮出它的功能；KNOB 1–4 會顯示它在目前這一頁控制什麼。
 - 滑到右側的說明，會畫一條線指到螢幕上的位置。
 
 **Reading the screen**
 - Hover over anything on the screen: it is outlined and a see-through note appears beside it. The note ignores clicks, so it never blocks the buttons. On touch screens, tap.
+- Hover over any button or knob to see what it does; KNOB 1–4 show what they control on the current page.
 - Hover over an explanation in the side panel and a line points to its place on the screen.
 
 **右側說明欄**（寬螢幕在右邊、手機在下面，不會蓋住面板）

@@ -126,7 +126,7 @@ const TX={zh:{
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
  gq:'輸入縮寫或中文，例如 ATK、濾波',gqL:'搜尋名詞',onScr:'現在畫面上有的',other:'其他名詞',none:'找不到，換個字試試。',
- how:'<p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p><p><b>看懂螢幕：</b>滑鼠移到螢幕上的任何東西，旁邊會浮出半透明說明（不會擋到按鈕）；滑到右側的說明，會畫一條線指到螢幕上的位置。觸控螢幕用點的。</p><p><b>旋鈕：</b>滾輪或上下拖曳。</p><p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p><p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>',
+ how:'<p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p><p><b>看懂螢幕和按鈕：</b>滑鼠移到螢幕上的任何東西，或任何按鈕、旋鈕，旁邊會浮出半透明說明（不會擋到按鈕）；滑到右側的說明，會畫一條線指到螢幕上的位置。觸控螢幕用點的。</p><p><b>旋鈕：</b>滾輪或上下拖曳。</p><p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p><p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>',
  foot:'SLOOP 3 是 isod89 寫的開源韌體（GPL-3.0），原始碼在 <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>。這個網頁跑的是它未經修改的 fw/main.c、聲音引擎與介面程式碼，配上改寫自它的 PC 模擬器（host/hal.c）的瀏覽器版硬體層；本頁的原始碼與建置方式在 <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>，同樣以 GPL-3.0 釋出。這不是官方產品，可能和實機有些微差異（沒有 USB MIDI、電池固定 85%）。欄位說明整理自韌體原始碼與官方指南。',
  loading:'載入韌體中…',saved:'已載入你上次的存檔',factory:'原廠狀態',noAudio:'這個瀏覽器無法播放聲音，只有畫面',fail:'韌體載入失敗：',
  rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>開機時按住 OCT−。按 PLAY 用空專案啟動（存好的專案保留，按住 HOME＋白鍵 1 可叫回）。實機上按 REC 會進 USB 下載模式，這裡沒有作用。</p>',
@@ -141,7 +141,7 @@ const TX={zh:{
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
  gq:'Type an abbreviation or word, e.g. ATK, filter',gqL:'Search terms',onScr:'On the screen now',other:'Other terms',none:'Nothing found; try another word.',
- how:'<p><b>Holding and combos:</b> holding the mouse button holds the button. Buttons with a hold function (FX, SEL, EDIT, GLO, HOME, SAVE, ARP, SEQ, REC, OCT) have a small <b>lock</b> dot: click it and that button stays held (yellow), and a "Held" bar appears below the panel. Then click other buttons or keys to make the combo, e.g. lock SAVE and click white key 1. To let go, click the dot again, click the button itself, or press "Release all". Right-click or <kbd>Shift</kbd>+click a button also locks it.</p><p><b>Reading the screen:</b> hover over anything on the screen and a see-through note appears beside it (it never blocks the buttons); hover over an explanation on the right and a line points to it on the screen. On touch screens, tap.</p><p><b>Knobs:</b> mouse wheel or drag up/down.</p><p><b>Computer keyboard:</b> bottom row <kbd>Z</kbd>…<kbd>/</kbd> are white keys F3–A4, <kbd>S D F H J L ;</kbd> black keys; top row <kbd>Q</kbd>–<kbd>Y</kbd> are B4–G5, <kbd>2 3 4 6</kbd> black keys. <kbd>Space</kbd> = PLAY, <kbd>Enter</kbd> = REC.</p><p><b>Saving:</b> your projects and sounds stay in this browser.</p>',
+ how:'<p><b>Holding and combos:</b> holding the mouse button holds the button. Buttons with a hold function (FX, SEL, EDIT, GLO, HOME, SAVE, ARP, SEQ, REC, OCT) have a small <b>lock</b> dot: click it and that button stays held (yellow), and a "Held" bar appears below the panel. Then click other buttons or keys to make the combo, e.g. lock SAVE and click white key 1. To let go, click the dot again, click the button itself, or press "Release all". Right-click or <kbd>Shift</kbd>+click a button also locks it.</p><p><b>Reading the screen and buttons:</b> hover over anything on the screen, or any button or knob, and a see-through note appears beside it (it never blocks the buttons); hover over an explanation on the right and a line points to it on the screen. On touch screens, tap.</p><p><b>Knobs:</b> mouse wheel or drag up/down.</p><p><b>Computer keyboard:</b> bottom row <kbd>Z</kbd>…<kbd>/</kbd> are white keys F3–A4, <kbd>S D F H J L ;</kbd> black keys; top row <kbd>Q</kbd>–<kbd>Y</kbd> are B4–G5, <kbd>2 3 4 6</kbd> black keys. <kbd>Space</kbd> = PLAY, <kbd>Enter</kbd> = REC.</p><p><b>Saving:</b> your projects and sounds stay in this browser.</p>',
  foot:'SLOOP 3 is open-source firmware by isod89 (GPL-3.0), source at <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>. This page runs its unmodified fw/main.c, sound engines and UI code, with a browser hardware layer adapted from its PC twin (host/hal.c). This page\'s source and build are at <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>, also GPL-3.0. Not an official product; it may differ slightly from the real unit (no USB MIDI, battery fixed at 85%). Field descriptions come from the firmware source and the official guide.',
  loading:'Loading firmware…',saved:'Loaded your last save',factory:'Factory state',noAudio:'This browser cannot play sound; screen only',fail:'Firmware failed to load: ',
  rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>Hold OCT− at power-on. Press PLAY to start with an empty project (saved projects are kept; hold HOME + white key 1 to open them). On the real unit REC enters USB download mode; it does nothing here.</p>',
@@ -171,7 +171,7 @@ const BT_ZH={
  'OCT+':['點：合成器軌升八度；鼓格狀頁翻頁。','按住：NOTES / DRUMS 頁開設定表；鼓軌重擊；EDIT＋OCT+＝重做。']
 };
 const FULL_ZH={FX:'Effects，效果',SEL:'Select，調性與和弦',ENV:'Envelope，包絡',LFO:'Low Frequency Oscillator，低頻振盪器',EDIT:'Edit，音色編輯',GLO:'Global，整體設定',HOME:'Home，主畫面',SAVE:'Save，存檔與歌曲',ARP:'Arpeggiator，琶音器',SEQ:'Sequencer，音序器',PLAY:'Play / Stop，播放與停止',REC:'Record，錄音','OCT−':'Octave down，降八度','OCT+':'Octave up，升八度',MASTER:'Master volume，總音量',SELECT:'Select，翻頁',PRESETS:'Presets，音色',ALGORITHM:'Algorithm（SLOOP 3 拿來選軌）'};
-const KN_ZH={MASTER:'總音量（類比電位器）。',SELECT:'主畫面（HOME）上轉＝改速度 BPM。按住任何功能鈕（FX、SEL、EDIT、GLO、SAVE、ARP、SEQ）的時候轉，也是改 BPM。在有好幾頁的功能頁（例如 FX 1/7、ENV）上轉＝上一頁 / 下一頁；SOUNDS 翻頁；視覺化換風格；設定選單切分區。',PRESETS:'換本軌音色並跳出 SOUNDS（4 秒後自動關）；鼓軌換鼓組；NOTES 縮放。',ALGORITHM:'選軌 1–5：1–4 合成器，5 鼓。'};
+const KN_ZH={MASTER:'總音量（類比電位器）。',SELECT:'主畫面（HOME）：改速度 BPM\n按住任何功能鈕時：改 BPM\n有好幾頁的功能頁（例如 FX 1/7、ENV）：上一頁 / 下一頁\nSOUNDS：翻頁\n視覺化畫面：換風格\n設定選單：切換分區',PRESETS:'合成器軌：換音色，並跳出 SOUNDS（4 秒後自動關）\n鼓軌：換鼓組\nNOTES 頁：縮放',ALGORITHM:'選軌 1–5：1–4 合成器，5 鼓。'};
 const BT_EN={
  FX:['Press: effect pages (FX, FILTER, SLICER, INSERT, DLY, REV/CHO); press again to turn the page.','Hold + any key: performance effect (punch-in), active only while held; press HOME while holding to lock this layer.'],
  SEL:['Press: key / chord pages (SEL, SEL 2).','Hold + key: set the song key to that note; knobs set CHORD, SCALE, KEYS, TRANSP.'],
@@ -188,7 +188,7 @@ const BT_EN={
  'OCT+':['Press: synth track up an octave; turn page on the drum grid.','Hold: open the settings sheet on NOTES / DRUMS; hard hit on the drum track; EDIT + OCT+ = redo.']
 };
 const FULL_EN={FX:'Effects',SEL:'Select: key and chords',ENV:'Envelope',LFO:'Low Frequency Oscillator',EDIT:'Edit the sound',GLO:'Global settings',HOME:'Home screen',SAVE:'Save, patterns and song',ARP:'Arpeggiator',SEQ:'Sequencer',PLAY:'Play / Stop',REC:'Record','OCT−':'Octave down','OCT+':'Octave up',MASTER:'Master volume',SELECT:'Select: page',PRESETS:'Presets: sounds',ALGORITHM:'Algorithm (SLOOP 3 uses it to pick the track)'};
-const KN_EN={MASTER:'Master volume (analog pot).',SELECT:'On the home screen (HOME): turn = change tempo (BPM). While holding any function button (FX, SEL, EDIT, GLO, SAVE, ARP, SEQ) it also changes BPM. On a function with several pages (e.g. FX 1/7, ENV): previous / next page; pages in SOUNDS; visualizer style; settings-menu section.',PRESETS:'Change this track\'s sound and pop up SOUNDS (closes after 4 s); drum kit on the drum track; zoom in NOTES.',ALGORITHM:'Pick track 1–5: 1–4 synths, 5 drums.'};
+const KN_EN={MASTER:'Master volume (analog pot).',SELECT:'Home screen (HOME): change tempo (BPM)\nWhile holding a function button: change BPM\nFunctions with several pages (e.g. FX 1/7, ENV): previous / next page\nSOUNDS: turn pages\nVisualizer: change style\nSettings menu: change section',PRESETS:'Synth tracks: change the sound and pop up SOUNDS (closes after 4 s)\nDrum track: change the kit\nNOTES: zoom',ALGORITHM:'Pick track 1–5: 1–4 synths, 5 drums.'};
 let BT=BT_ZH,FULL=FULL_ZH,KN=KN_ZH;
 const KC=['#4aa3ff','#3fd07a','#ffd24a','#ff8a3d'];
 /* ---------- 面板（照原廠配置，座標取自實機照片） ---------- */
@@ -364,7 +364,7 @@ function drawHL(key,item){
   const [x,y,w,hh]=ps.reduce((a,b)=>b[1]<a[1]?b:a);const sx=x+w,sy=y+hh/2,ex=ib.left-6,ey=ib.top+Math.min(ib.height/2,14);
   h+=`<path d="M${sx} ${sy} C ${sx+80} ${sy}, ${ex-80} ${ey}, ${ex} ${ey}" fill="none" stroke="#ffd24a" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="${sx}" cy="${sy}" r="4" fill="#ffd24a"/><circle cx="${ex}" cy="${ey}" r="4" fill="#ffd24a"/>`}}
  lead.innerHTML=h}
-function clearHL(){lead.innerHTML='';tip.style.display='none';document.querySelectorAll('#now .hl').forEach(e=>e.classList.remove('hl'))}
+function clearHL(){lead.innerHTML='';tip.style.display='none';tip.style.maxWidth='';document.querySelectorAll('#now .hl').forEach(e=>e.classList.remove('hl'))}
 function hitAt(cx_,cy_){const b=scrBox(),x=(cx_-b.left)*240/b.width,y=(cy_-b.top)*240/b.height;let best=null,ba=1e9;
  for(const k in regions)for(const [rx,ry,rw,rh] of regions[k])if(x>=rx&&x<rx+rw&&y>=ry&&y<ry+rh&&rw*rh<ba){ba=rw*rh;best=k}return best}
 function showTip(key){const tx=regText[key];if(!tx){clearHL();return}
@@ -372,6 +372,25 @@ function showTip(key){const tx=regText[key];if(!tx){clearHL();return}
  drawHL(key,null);const b=scrBox(),r=toPage(regions[key].reduce((a,c)=>c[1]<a[1]?c:a));
  tip.innerHTML=`<b>${esc(tx[0])}</b>${esc(tx[1])}`;tip.style.display='block';
  let left=b.right+14,top=Math.max(8,r[1]-6);if(left+300>innerWidth)left=Math.max(8,b.left-314);tip.style.left=left+'px';tip.style.top=Math.min(top,innerHeight-tip.offsetHeight-8)+'px'}
+/* 按鈕、旋鈕：滑過去也浮出說明（不吃點擊，不擋操作） */
+let ctlT=0,ctlEl=null;
+function ctlTip(el){
+ let ttl='',body='';
+ if(el.classList.contains('bt')){const n=BN[+el.dataset.b],b=BT[n];ttl=`${n}　${FULL[n]||''}`;if(b)const C=LANG==='en'?': ':'：';body=`${t('press')}${C}${b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')}`+(b[1]?`\n\n${t('hold')}${C}${b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'').replace(/^\s+/,'')}`:'')}
+ else if(el.classList.contains('kn')){const n=el.dataset.k;
+  if(n.startsWith('KNOB')){const k='k'+(+n.slice(-1)-1),tx=regText[k];ttl=tx?tx[0]:n;body=tx?tx[1]:t('knobTurn',n.slice(-1))}
+  else{ttl=`${n}　${FULL[n]||''}`;body=KN[n]||''}}
+ else if(el.classList.contains('pin')){ttl=t('lockT',BN[+el.dataset.pin]);body=''}
+ if(!ttl)return;
+ const r=el.getBoundingClientRect(),sb=scrBox(),leftSide=r.right<=sb.left+4;
+ tip.style.maxWidth=leftSide?Math.max(180,sb.left-16)+'px':'';
+ tip.innerHTML=`<b>${esc(ttl)}</b>${esc(body)}`;tip.style.display='block';
+ const w=tip.offsetWidth,h=tip.offsetHeight;
+ let x=leftSide?8:Math.min(Math.max(sb.right+8,r.left),innerWidth-w-8),y=r.bottom+10;
+ if(y+h>innerHeight-8)y=Math.max(8,r.top-h-10);
+ tip.style.left=x+'px';tip.style.top=y+'px'}
+dev.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.bt,.kn,.pin');if(!el||el===ctlEl)return;ctlEl=el;clearTimeout(ctlT);ctlT=setTimeout(()=>ctlTip(el),250)});
+dev.addEventListener('pointerout',e=>{const el=e.target.closest('.bt,.kn,.pin');if(!el)return;if(e.relatedTarget&&el.contains(e.relatedTarget))return;clearTimeout(ctlT);ctlEl=null;tip.style.display='none'});
 cv.addEventListener('pointermove',e=>{const k=hitAt(e.clientX,e.clientY);if(k)showTip(k);else clearHL()});
 cv.addEventListener('pointerdown',e=>{const k=hitAt(e.clientX,e.clientY);if(k)showTip(k)});
 cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clearHL()});
