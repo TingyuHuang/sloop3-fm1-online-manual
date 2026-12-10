@@ -36,7 +36,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16
 .bt.oct{width:112px;height:56px;margin:-28px 0 0 -56px}
 .bt.dn{transform:translateY(4px);box-shadow:0 1px 0 #2b2e33,inset 0 1px 0 #ffffff1a}
 .bt.l1{color:#9a9ea6}.bt.l2{color:#c4c7cc}.bt.l3{color:#e6e7ea}.bt.l4{color:#fff;text-shadow:0 0 10px #fff,0 0 2px #fff}
-.bt.latch{outline:3px dashed #ffd24a;outline-offset:3px}
+.bt.latch{outline:3px dashed #ffd24a;outline-offset:3px;transform:translateY(4px);box-shadow:0 1px 0 #2b2e33,inset 0 1px 0 #ffffff1a;color:#ffd24a}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #2b2e33;background:#e9e3d3;color:#3a3d44;font:700 13px/1 "Noto Sans TC",sans-serif;cursor:pointer;padding:0;display:grid;place-items:center;z-index:3;box-shadow:0 2px 0 #0004}
+.pin:hover{background:#fff}.pin.on{background:#ffd24a;color:#1b1c1f;border-color:#1b1c1f}
+.pin:focus-visible{outline:3px solid #2a7fff;outline-offset:2px}
+#holdbar{position:absolute;left:64px;top:748px;width:1300px;min-height:52px;display:none;align-items:center;gap:14px;padding:8px 20px;border-radius:18px;background:#1b1c1f;color:#ffd24a;font:600 20px "Noto Sans TC",sans-serif;box-sizing:border-box}
+#holdbar.on{display:flex}#holdbar span{flex:1;color:#e6e7ea}#holdbar b{color:#ffd24a}
+#holdbar button{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:#ffd24a;color:#1b1c1f;font:700 17px "Noto Sans TC",sans-serif;cursor:pointer}
 .kn:focus-visible,.bt:focus-visible,.k:focus-visible{outline:3px solid #2a7fff;outline-offset:4px}
 #bez{position:absolute;left:383px;top:57px;width:324px;height:300px;border-radius:40px;background:#0b0b0c;box-shadow:inset 0 0 0 3px #222,0 2px 0 #fff}
 #scr{position:absolute;left:42px;top:30px;width:240px;height:240px;image-rendering:pixelated;background:#000;border-radius:6px}
@@ -95,7 +101,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <div id="last" class="sec"><h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p></div>
   <div class="sec" id="gl"><h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上看到看不懂的字，在這裡找。</p><input id="gq" type="search" placeholder="輸入縮寫或中文，例如 ATK、濾波" aria-label="搜尋名詞"><dl id="gd"></dl></div>
   <div class="sec how">
-   <p><b>按住與組合鍵：</b>按著滑鼠就是按住。要按組合鍵（例如 SAVE＋白鍵），在按鈕上<b>右鍵</b>或 <kbd>Shift</kbd>＋點會鎖住（黃色虛框），再點一次放開。觸控螢幕可以多指按。</p>
+   <p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p>
    <p><b>旋鈕：</b>滾輪或上下拖曳。</p>
    <p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p>
    <p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>
@@ -139,6 +145,11 @@ const bt=(i,x,y,c)=>add(`<button class="bt ${c||''}" data-b="${i}" style="left:$
 bt(0,154,355,'oct');bt(1,263,355,'oct');
 const BX=[821,906,992,1077,1161,1246];
 for(let i=0;i<6;i++){bt(2+i,BX[i],258);bt(8+i,BX[i],342)}
+/* 可以按住的鍵：旁邊加一顆「鎖」小圓鈕，點一下就一直按著，好讓你再去點別的鍵組合 */
+const BPOS=[[154,355,1],[263,355,1]];for(let i=0;i<6;i++){BPOS[2+i]=[BX[i],258];BPOS[8+i]=[BX[i],342]}
+BPOS.forEach(([x,y,w],i)=>{const b=BT[BN[i]];if(!b||!b[1]||BN[i]==='PLAY')return;
+ add(`<button class="pin" data-pin="${i}" style="left:${x+(w?50:34)}px;top:${y-(w?30:30)}px" title="鎖住 ${BN[i]}（一直按著）" aria-label="鎖住 ${BN[i]}，讓它一直按著" aria-pressed="false">鎖</button>`)});
+add('<div id="holdbar" role="status"><span></span><button id="unhold">全部放開</button></div>');
 const WX=[115,194,276,358,437,516,598,677,756,838,917,996,1078,1156,1235,1314];
 const BKX=[161,240,319,476,555,713,792,873,1028,1107,1265];
 const BKL=['OP1','OP2','OP3','OP4','OP5','OP6','PIT','GLO','MONO','POLY',''];
@@ -228,21 +239,27 @@ const downAt={},simAt={};
 const later=(t0,min,fn)=>{const f=()=>{if(!ex||ex.w_time_us()-t0>=min)fn();else setTimeout(f,8)};f()};
 function bDown(i){simAt['b'+i]=ex?ex.w_time_us():0;btn|=1<<i;btnEl[i].classList.add('dn');downAt[i]=performance.now();push()}
 function bUp(i){if(!(btn&1<<i))return;const held=performance.now()-downAt[i]>450;later(simAt['b'+i],90000,()=>{btn&=~(1<<i);btnEl[i].classList.remove('dn');push()});showLast(BN[i],held)}
-const paintLatch=()=>btnEl.forEach((e,i)=>e.classList.toggle('latch',!!(latch&1<<i)));
+const paintLatch=()=>{const on=[];btnEl.forEach((e,i)=>{const l=!!(latch&1<<i);e.classList.toggle('latch',l);if(l)on.push(BN[i]);const p=dev.querySelector(`[data-pin="${i}"]`);if(p){p.classList.toggle('on',l);p.setAttribute('aria-pressed',l);p.textContent=l?'放':'鎖'}});
+ const hb=$('#holdbar');hb.classList.toggle('on',on.length>0);hb.querySelector('span').innerHTML=on.length?`鎖住中（一直按著）：<b>${on.join(' ＋ ')}</b>　現在可以點其他鍵組合`:''};
+function setLatch(i,v){const was=!!(latch&1<<i);if(was===v)return;if(v){latch|=1<<i;simAt['l'+i]=ex?ex.w_time_us():0;showLast(BN[i],true)}else latch&=~(1<<i);paintLatch();push()}
+const toggleLatch=i=>setLatch(i,!(latch&1<<i));
 function kDown(n){simAt['k'+n]=ex?ex.w_time_us():0;keys|=1<<n;keyEl[n].classList.add('dn');push()}
 function kUp(n){later(simAt['k'+n],40000,()=>{keys&=~(1<<n);keyEl[n].classList.remove('dn');push()})}
-dev.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('.bt');if(b){latch^=1<<b.dataset.b;paintLatch();push();if(latch&1<<b.dataset.b)showLast(BN[b.dataset.b],true)}});
+dev.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('.bt');if(b)toggleLatch(+b.dataset.b)});
 const ptr={};
 dev.addEventListener('pointerdown',e=>{
+ const pn=e.target.closest('.pin');if(pn){e.preventDefault();toggleLatch(+pn.dataset.pin);return}
+ if(e.target.closest('#holdbar')){if(e.target.id==='unhold'){e.preventDefault();btnEl.forEach((_,i)=>setLatch(i,false))}return}
  const b=e.target.closest('.bt'),k=e.target.closest('[data-n]'),n=e.target.closest('.kn');
- if(b){if(e.button===2)return;if(e.shiftKey){latch^=1<<b.dataset.b;paintLatch();push();return}e.preventDefault();b.setPointerCapture(e.pointerId);ptr[e.pointerId]={b:+b.dataset.b};bDown(+b.dataset.b)}
+ if(b){if(e.button===2)return;if(e.shiftKey||latch&1<<b.dataset.b){e.preventDefault();toggleLatch(+b.dataset.b);return}e.preventDefault();b.setPointerCapture(e.pointerId);ptr[e.pointerId]={b:+b.dataset.b};bDown(+b.dataset.b)}
  else if(k){e.preventDefault();k.releasePointerCapture&&k.releasePointerCapture(e.pointerId);ptr[e.pointerId]={k:+k.dataset.n};kDown(+k.dataset.n)}
  else if(n){e.preventDefault();n.setPointerCapture(e.pointerId);ptr[e.pointerId]={n,y:e.clientY,acc:0,moved:false}}});
 dev.addEventListener('pointermove',e=>{const p=ptr[e.pointerId];if(!p)return;
  if(p.k!==undefined){const t=document.elementFromPoint(e.clientX,e.clientY),k=t&&t.closest&&t.closest('[data-n]');if(k&&+k.dataset.n!==p.k){kUp(p.k);p.k=+k.dataset.n;kDown(p.k)}}
  if(p.n){const s=dev.getBoundingClientRect().width/1420;p.acc+=(p.y-e.clientY)/s;p.y=e.clientY;const st=p.n.dataset.k==='MASTER'?5:12;while(Math.abs(p.acc)>=st){const d=Math.sign(p.acc);p.acc-=d*st;p.moved=true;turn(p.n,d)}}});
 const end=e=>{const p=ptr[e.pointerId];if(!p)return;delete ptr[e.pointerId];if(p.b!==undefined)bUp(p.b);if(p.k!==undefined)kUp(p.k);if(p.n)showLast(p.n.dataset.k)};
-dev.addEventListener('pointerup',end);dev.addEventListener('pointercancel',end);
+dev.addEventListener('pointerup',end);
+dev.addEventListener('click',e=>{if(e.detail!==0)return;const pn=e.target.closest('.pin');if(pn)toggleLatch(+pn.dataset.pin);else if(e.target.id==='unhold')btnEl.forEach((_,i)=>setLatch(i,false))});dev.addEventListener('pointercancel',end);
 let pot=700,rot={};
 function turn(el,d){const id=el.dataset.k;
  if(id==='MASTER'){pot=Math.max(0,Math.min(1023,pot+d*16));if(ex)ex.w_pot(pot);el.style.setProperty('--r',(pot/1023*300-150)+'deg')}
