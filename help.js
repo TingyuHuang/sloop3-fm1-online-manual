@@ -159,10 +159,44 @@ function pageOf(u) {   /* u: {page, name, title, eng} */
   const t = (u.title || '').trim();
   if (CATS.has(t)) return 'SOUNDS'; if (t === 'SONG') return 'PSONG'; return t || '?';
 }
+/* 畫面上旋鈕欄位以外的東西（依韌體 app/ui.c 的畫法整理） */
+const PARTS = {
+ LIVE: [
+  ['大數字＋BPM', '速度：每分鐘幾拍。在主畫面轉 SELECT 就能改。'],
+  ['■ 方塊 / ▶ 三角', '播放狀態：灰色方塊＝停止，白色三角＝正在播放。按 PLAY 切換。'],
+  ['LOOP / SONG', '停止時顯示播放模式。LOOP＝每一軌一直重複自己目前的 pattern；SONG＝照 SONG 頁排好的順序播整首歌。切換：按住 SAVE＋白鍵 13。播放時這裡改成顯示「小節.拍」，例如 3.2＝第 3 小節第 2 拍。'],
+  ['四個小方塊', '一小節的四拍。播放時亮到哪一拍就是現在在第幾拍，第一拍是紅色。'],
+  ['右上角的數字方塊', '目前這一軌正在播第幾個 pattern（1–8，每軌有 8 個）。顏色是這一軌的顏色，停止時變暗。如果變成黃色閃爍，代表你已經選了下一個 pattern，會在這一小節結束時換過去。換 pattern：按住 SAVE＋白鍵 1–8。'],
+  ['電池圖示', '電量。網頁版固定顯示 85%。'],
+  ['紅色 REC 與圓點', '錄音中（圓點恆亮）或待錄（圓點閃爍）。']
+ ],
+ TRACKS: [
+  ['左邊的彩色數字 1–5', '五軌：1–4 是合成器軌，5 是鼓軌。亮的那一格是目前選中的軌（轉 ALGORITHM 換軌），旋鈕和鍵盤都作用在這一軌。'],
+  ['白字＋彩色字', '白字是這一軌的音色名稱，後面淡色的字是它用的音色引擎（DIGITAL、DRUMS…）。名字太長時引擎會被省略。'],
+  ['一排 16 個小格', '這一軌 pattern 的 16 步。有顏色的格子＝那一步有音符；播放時下面的白線是播到哪一步。'],
+  ['右邊的短橫條', '這一軌的音量（LEVEL）。靜音時是空的，並顯示 MUTE；獨奏顯示 SOLO；正在錄這一軌顯示紅色 REC。']
+ ],
+ HEAD: [
+  ['左上 ■ / ▶', '停止 / 播放中。旁邊的紅點＝錄音中或待錄。'],
+  ['數字', '速度 BPM。'],
+  ['OCT ±n', '鍵盤目前升 / 降了幾個八度（OCT−、OCT+ 調整）；0 時不顯示。'],
+  ['彩色小方塊裡的數字', '目前選中的是第幾軌（1–5）。'],
+  ['電池圖示', '電量（網頁版固定 85%）。'],
+  ['最上面一行跳出的字', '暫時的提示訊息，例如存檔成功、換了 pattern；紅字是錯誤提醒。']
+ ]
+};
+function parts(u, pg) {
+  const id = +u.page;
+  if (pg === 'TRACKS') return PARTS.LIVE.concat(PARTS.TRACKS);
+  if (pg === 'RECSCR' || pg === 'KIT' || pg === 'SOUND') return PARTS.LIVE;
+  if (id === 2 || id === 3 || id === 17) return PARTS.HEAD;
+  return null;
+}
 /* 語言切換：'zh' 用這個檔的中文，'en' 用 help_en.js */
 let lang = 'zh';
 const EN = () => window.SLOOP_HELP_EN || { PAGE: {}, F: {}, E: {}, G: {} };
 function setLang(l) { lang = l === 'en' ? 'en' : 'zh'; }
+function partsAt(u, pg) { const p = parts(u, pg); if (!p || lang !== 'en') return p; const e = EN().PARTS; if (!e) return p; const key = p === PARTS.HEAD ? 'HEAD' : pg === 'TRACKS' ? null : 'LIVE'; return key ? e[key] : e.LIVE.concat(e.TRACKS); }
 function pageText(pg) { return lang === 'en' ? (EN().PAGE[pg] || PAGE[pg]) : PAGE[pg]; }
 function glossList() {
   if (lang !== 'en') return G;
@@ -179,5 +213,5 @@ function fieldIn(F, E, pg, eng, label) {
   if ((pg === 'ENV' || pg === 'ENV DEST') && eng === 'DRUMS') return E['DRUMS:' + l] || null;
   return F[pg + ':' + l] || E[eng + ':' + l] || null;
 }
-return { PAGE, pageOf, field, gloss: glossAt, G, setLang, pageText, glossList, get lang() { return lang; } };
+return { PAGE, pageOf, field, gloss: glossAt, G, setLang, pageText, glossList, parts: partsAt, get lang() { return lang; } };
 })();

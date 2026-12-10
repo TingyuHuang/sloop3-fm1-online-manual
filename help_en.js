@@ -144,5 +144,30 @@ const G = {
  GHOST:'A very soft note.', SONG:'Plays patterns in the arranged order.', CHAIN:'Several patterns played in turn.', LAYER:'While a function button is held, the keys and knobs temporarily do something else.',
  RESCUE:'Hold OCT− at power-on to start with an empty project.', ct:'1/100 of a semitone.'
 };
-return { PAGE, F, E, G };
+const PARTS = {
+ LIVE: [
+  ['Big number + BPM', 'Tempo in beats per minute. Turn SELECT on the home screen to change it.'],
+  ['■ square / ▶ triangle', 'Transport: grey square = stopped, white triangle = playing. PLAY toggles it.'],
+  ['LOOP / SONG', 'Shown when stopped: the play mode. LOOP = every track repeats its current pattern; SONG = plays the arrangement from the SONG page. Switch with hold SAVE + white key 13. While playing it shows bar.beat instead, e.g. 3.2 = bar 3, beat 2.'],
+  ['Four small squares', 'The four beats of a bar. While playing, the lit one is the current beat; beat 1 is red.'],
+  ['Number box, top right', 'Which pattern (1–8, each track has 8) the current track is playing, in the track\'s colour; dim when stopped. Blinking yellow means you picked the next pattern and it switches at the end of the bar. Change pattern: hold SAVE + white key 1–8.'],
+  ['Battery', 'Battery level. Fixed at 85% on this web version.'],
+  ['Red REC and dot', 'Recording (dot steady) or armed (dot blinking).']
+ ],
+ TRACKS: [
+  ['Coloured numbers 1–5 on the left', 'The five tracks: 1–4 synths, 5 drums. The bright one is the selected track (turn ALGORITHM to change); knobs and keys act on it.'],
+  ['White name + coloured word', 'The white text is the track\'s sound name; the dim word after it is its sound engine (DIGITAL, DRUMS…). It is left out when the name is long.'],
+  ['Row of 16 small cells', 'The 16 steps of the track\'s pattern. A coloured cell has a note; while playing, the white line under it shows the current step.'],
+  ['Short bar on the right', 'The track\'s volume (LEVEL). Empty and MUTE when muted; SOLO when soloed; red REC when this track is recording.']
+ ],
+ HEAD: [
+  ['■ / ▶ top left', 'Stopped / playing. A red dot beside it = recording or armed.'],
+  ['Number', 'Tempo (BPM).'],
+  ['OCT ±n', 'How many octaves the keys are shifted (OCT−, OCT+); hidden at 0.'],
+  ['Number in a coloured box', 'The selected track (1–5).'],
+  ['Battery', 'Battery level (fixed at 85% on the web).'],
+  ['Text across the top line', 'A short message, e.g. saved or pattern changed; red text is a warning.']
+ ]
+};
+return { PAGE, F, E, G, PARTS };
 })();

@@ -76,6 +76,7 @@ aside p{margin:0 0 8px;font-size:15px}
 .gx{display:block;font-style:normal;color:var(--mute);font-size:13px}
 #gq{width:100%;min-height:44px;font:16px "Noto Sans TC",sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);margin:4px 0 6px}
 #gd{max-height:320px;overflow:auto}
+#now .ph{font:700 15px "Noto Sans TC",sans-serif;margin:14px 0 4px}#now .parts{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 10px;margin:0;font-size:14px}#now .parts dt{font-weight:700}#now .parts dd{margin:0}
 #gd dt{color:var(--ink)}#gd dd{color:var(--mute)}
 #gd .gh{grid-column:1/-1;font:700 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:10px 0 4px;border-bottom:1px solid var(--rule);padding-bottom:3px}#gd .gh:first-child{margin-top:2px}
 #gd dt.on{color:#1b1c1f;background:#ffd24a55;border-radius:6px;padding:0 6px;align-self:start;justify-self:start}
@@ -123,7 +124,7 @@ const TX={zh:{
  foot:'SLOOP 3 是 isod89 寫的開源韌體（GPL-3.0），原始碼在 <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>。這個網頁跑的是它未經修改的 fw/main.c、聲音引擎與介面程式碼，配上改寫自它的 PC 模擬器（host/hal.c）的瀏覽器版硬體層；本頁的原始碼與建置方式在 <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>，同樣以 GPL-3.0 釋出。這不是官方產品，可能和實機有些微差異（沒有 USB MIDI、電池固定 85%）。欄位說明整理自韌體原始碼與官方指南。',
  loading:'載入韌體中…',saved:'已載入你上次的存檔',factory:'原廠狀態',noAudio:'這個瀏覽器無法播放聲音，只有畫面',fail:'韌體載入失敗：',
  rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>開機時按住 OCT−。按 PLAY 用空專案啟動（存好的專案保留，按住 HOME＋白鍵 1 可叫回）。實機上按 REC 會進 USB 下載模式，這裡沒有作用。</p>',
- screen:'畫面',track:n=>`第 ${n} 軌`,onScreen:'螢幕：',engine:'目前引擎：',noDesc:'（這一格的說明還沒整理）',noFields:'這一頁沒有旋鈕欄位。',
+ screen:'畫面',track:n=>`第 ${n} 軌`,onScreen:'螢幕：',engine:'目前引擎：',noDesc:'（這一格的說明還沒整理）',noFields:'這一頁沒有旋鈕欄位。',partsH:'畫面上的其他東西',
  knobTurn:n=>`調螢幕底部第 ${n} 個轉盤，意思見上面的螢幕說明。`,held:'（按住）',press:'點',hold:'按住',
  lock:'鎖',unlock:'放',lockT:b=>`鎖住 ${b}（一直按著）`,lockA:b=>`鎖住 ${b}，讓它一直按著`,unhold:'全部放開',
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
@@ -138,7 +139,7 @@ const TX={zh:{
  foot:'SLOOP 3 is open-source firmware by isod89 (GPL-3.0), source at <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>. This page runs its unmodified fw/main.c, sound engines and UI code, with a browser hardware layer adapted from its PC twin (host/hal.c). This page\'s source and build are at <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>, also GPL-3.0. Not an official product; it may differ slightly from the real unit (no USB MIDI, battery fixed at 85%). Field descriptions come from the firmware source and the official guide.',
  loading:'Loading firmware…',saved:'Loaded your last save',factory:'Factory state',noAudio:'This browser cannot play sound; screen only',fail:'Firmware failed to load: ',
  rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>Hold OCT− at power-on. Press PLAY to start with an empty project (saved projects are kept; hold HOME + white key 1 to open them). On the real unit REC enters USB download mode; it does nothing here.</p>',
- screen:'Screen',track:n=>`Track ${n}`,onScreen:'Screen: ',engine:'Current engine: ',noDesc:'(No description for this field yet.)',noFields:'This page has no knob fields.',
+ screen:'Screen',track:n=>`Track ${n}`,onScreen:'Screen: ',engine:'Current engine: ',noDesc:'(No description for this field yet.)',noFields:'This page has no knob fields.',partsH:'Everything else on the screen',
  knobTurn:n=>`Knob ${n} under the screen; see the screen guide above for its meaning.`,held:' (held)',press:'Press',hold:'Hold',
  lock:'🔒',unlock:'✓',lockT:b=>`Lock ${b} (keep it held)`,lockA:b=>`Lock ${b} so it stays held`,unhold:'Release all',
  holding:l=>`Held: <b>${l}</b>  now click other buttons for the combo`,white:n=>`White key ${n}`,black:n=>`Black key ${n}`,panel:'FM-1 panel',scr:'SLOOP 3 screen',
@@ -228,6 +229,7 @@ function renderNow(){
  if(pg==='ENGINE')h+=`<p class="k2">${t('engine')}${esc(u.eng)}</p>`;
  const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}${g[1]?'（'+esc(g[1])+'）':''}</i>`:''}${esc(d||t('noDesc'))}</div></div>`}).join('');
  h+=rows?`<div class="fields">${rows}</div>`:`<p class="k2">${t('noFields')}</p>`;
+ const pt=H.parts(u,pg);if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
  $('#now').innerHTML=h;$('#now').dataset.live=1;
  /* 收集畫面上出現的字，名詞表把它們排最前面 */
  const seen=new Set(),tryT=t=>{t=(t||'').trim();if(!t)return;const k=gkey(t);if(k)seen.add(k)};
