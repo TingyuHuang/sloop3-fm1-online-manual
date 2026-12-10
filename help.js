@@ -1,10 +1,10 @@
 /* 每一頁與每個欄位的說明（繁體中文）。來源：SLOOP 3 韌體原始碼裡的頁面與參數名稱（fw/main.c、app/engdesc.c）
- * 與官方指南；SLOOP 3 的頁面與參數沿用 SLOOP 2.8.5，意思相同。 */
+ * 與官方指南\nSLOOP 3 的頁面與參數沿用 SLOOP 2.8.5，意思相同。 */
 window.SLOOP_HELP = (() => {
 const PAGE = {
  TRACKS: ['主畫面 TRACKS', '五軌總覽：每軌的音色、16 步的音符、音量。左上是速度，右上方框是正在播的 pattern。HOME 在這裡再點一次是視覺化畫面。轉 SELECT 可以直接改速度（BPM）。'],
  FX: ['FX 1/7：效果送出量', '這一軌送到失真、和聲、延遲、殘響的量。'],
- FILTER: ['FILTER：本軌濾波器', 'FX 裡的 FILTER 是每軌一顆 DJ 式濾波器；EDIT 裡的 FILTER 是 ANALOG 引擎自己的濾波器。'],
+ FILTER: ['FILTER：本軌濾波器', 'FX 裡的 FILTER 是每軌一顆 DJ 式濾波器\nEDIT 裡的 FILTER 是 ANALOG 引擎自己的濾波器。'],
  SLICER: ['SLICER：節奏切片器', '用節奏型把聲音切成一段一段，上方畫出 16 步。'],
  INSERT: ['INSERT：插入式效果', '只作用在這一軌的效果（接在失真後面）。A、B、C 的意思隨 TYPE 而變。'],
  'INSERT 2': ['INSERT 2：插入效果的乾濕比', ''],
@@ -33,7 +33,7 @@ const PAGE = {
  SONG: ['SONG：歌曲', '把各軌的 pattern 排成一首歌。'],
  ARP: ['ARP：琶音器', '按住和弦，自動一個一個音彈出來。'],
  'ARP 2': ['ARP 2：琶音器細節', ''],
- NOTES: ['NOTES：鋼琴捲簾', '一步一步寫音符。按鍵把音寫進目前這一步；PRESETS 縮放 8/16/32/64 步；按住 OCT+ 開這個音的設定表。'],
+ NOTES: ['NOTES：鋼琴捲簾', '一步一步寫音符。按鍵把音寫進目前這一步\nPRESETS 縮放 8/16/32/64 步；按住 OCT+ 開這個音的設定表。'],
  SHEET: ['SHEET：單一音符 / 擊點的設定表', 'KNOB 1 選一行、KNOB 2 改值、點 OCT+ 套用、OCT− 關閉。'],
  PATTERN: ['PATTERN：這一軌的 pattern', ''],
  GRID: ['DRUMS 格狀編輯', '黑鍵選鼓聲，白鍵是這一頁的 16 步（按了不發聲）。OCT−/OCT+ 翻頁；按住 OCT+ 開擊點設定表。'],
@@ -43,12 +43,12 @@ const PAGE = {
  PUNCH: ['PUNCH（按住 FX）：即時效果', '再按住任一鍵，那個鍵的效果在按著時作用在整個混音上。'],
  KEY: ['KEY（按住 SEL）：調性 / 和弦層', '按一個鍵就把歌曲的調設成那個音。'],
  ERASE: ['ERASE（按住 EDIT）：清除層', '按一個鍵清掉那個音的所有音符（鼓：那個鼓聲）。＋OCT− 復原、＋OCT+ 重做。'],
- MIX: ['MIX（按住 GLO）：混音層', '鍵 1–5 靜音第 1–5 軌、鍵 6–10 獨奏；ALGORITHM 選要調的軌。'],
+ MIX: ['MIX（按住 GLO）：混音層', '鍵 1–5 靜音第 1–5 軌、鍵 6–10 獨奏\nALGORITHM 選要調的軌。'],
  ROLL: ['ROLL（按住 ARP）：連打層', '按住某鍵就以 RATE 的速度連打，錄音時寫成 ratchet。'],
  STEPS: ['STEPS（按住 SEQ）：步驟層', '白鍵是 16 步；再按住某一步可以單獨編輯那一步。'],
  PSONG: ['SONG（按住 SAVE）：pattern 與歌曲層', '白鍵 1–8 切換 pattern（長按 1.5 秒＝存進去並存專案），13 LOOP/SONG、14 SONG REC、15 本軌 / 全部、16 SONG 畫面。'],
  MENU: ['設定選單（按住 HOME）', 'SELECT 切換分區，KNOB 1–4 改設定，點 HOME 關閉。'],
- VIS: ['視覺化畫面', 'SELECT 換 6 種風格；HOME 或任一頁面按鈕關閉。'],
+ VIS: ['視覺化畫面', 'SELECT 換 6 種風格\nHOME 或任一頁面按鈕關閉。'],
  ENGINE: ['音色引擎參數', '這一軌音色引擎自己的參數，意思依引擎而定（下面標出目前的引擎）。']
 };
 /* 各頁欄位：'頁:欄位'，找不到再用 '欄位' */
@@ -58,7 +58,7 @@ const F = {
  'FILTER:FILT': '一顆旋鈕的 DJ 濾波器：往左是低通（越來越悶），往右是高通（越來越薄），中間 OFF。',
  'FILTER:TYPE': 'ANALOG 濾波器型態：LP 低通、BP 帶通、HP 高通。', 'FILTER:CUT': '截止頻率：濾波器從哪裡開始切，越低越悶。', 'FILTER:RES': '共振：在截止頻率附近加強，越高越尖、越有「啾」聲。', 'FILTER:KTR': '鍵盤追蹤：彈越高的音濾波器開得越大。',
  'SLICER:SLCR': '切片模式：OFF、GATE（照節奏開關音量）、STUT（重複結巴）。', 'SLICER:PAT': '切片節奏型的編號。', 'SLICER:RATE': '每一格的長度（1/16 等）。', 'SLICER:DEPTH': '切的深淺，100 是完全切斷。',
- 'INSERT:TYPE': '效果種類：SOFT/HARD 削波、FOLD 折波、FUZZ、CRUSH 降位元、PHASR 相位、FLANG 鑲邊、CHOR 和聲。', 'INSERT:A': '失真類：DRIVE 推力；CRUSH：位元數；PHASR/FLANG/CHOR：速度 RATE。', 'INSERT:B': '失真類：TONE 音色；CRUSH：取樣率；調變類：深度 DEPTH。', 'INSERT:C': '失真類：LEVEL 音量；CRUSH：低通 LPF；調變類：回授 FDBK。',
+ 'INSERT:TYPE': '效果種類：SOFT/HARD 削波、FOLD 折波、FUZZ、CRUSH 降位元、PHASR 相位、FLANG 鑲邊、CHOR 和聲。', 'INSERT:A': '失真類：\nDRIVE 推力\nCRUSH：位元數\nPHASR/FLANG/CHOR：速度 RATE。', 'INSERT:B': '失真類：\nTONE 音色\nCRUSH：取樣率；調變類：深度 DEPTH。', 'INSERT:C': '失真類：\nLEVEL 音量\nCRUSH：低通 LPF；調變類：回授 FDBK。',
  'INSERT 2:MIX': '插入效果的乾濕比，100 是全濕。',
  'DLY:TIME': '延遲時間，用拍子表示（1/8. 是附點八分音符）。', 'DLY:FDBK': '回授：回音重複幾次，越高越多次。', 'DLY:COLR': '回音的音色，越低越暗、越高越亮。', 'DLY:MIX': '延遲效果本身的輸出量。',
  'REV/CHO:SIZE': '殘響空間大小。', 'REV/CHO:DAMP': '殘響的高頻衰減，越高越暗。', 'REV/CHO:CRT': '和聲的速度（Hz）。', 'REV/CHO:CDP': '和聲的深度。',
@@ -67,24 +67,24 @@ const F = {
  'ENV:ATK': 'Attack 起音：按下後音量升到最大要多久。', 'ENV:DEC': 'Decay 衰減：到最大後降到持續音量要多久。', 'ENV:SUS': 'Sustain 持續：按著不放時維持的音量。', 'ENV:REL': 'Release 釋放：放開後聲音多久消失。',
  'ENV DEST:FLT': '包絡控制亮度（濾波器），正值越按越亮再變暗。', 'ENV DEST:PIT': '包絡控制音高，像 808 的「咚」一下往下掉。', 'ENV DEST:SHP': '包絡控制引擎的波形 / 音色。', 'ENV DEST:SYNC': 'ON 時 ATK、DEC、REL 用拍子長度表示，跟速度同步。',
  'LFO:RATE': 'LFO 的速度（Hz，或同步時的拍子）。', 'LFO:WAVE': 'LFO 的波形：正弦、三角、方波、鋸齒、隨機等。', 'LFO:PHS': '起始相位。', 'LFO:FADE': '按下後 LFO 慢慢淡入的時間。',
- 'LFO 2:SYNC': 'LFO 速度和節拍同步：OFF 或 4BAR…1/32。', 'LFO 2:TRIG': 'NOTE：每彈一個音 LFO 從頭開始；FREE：一直自由跑。', 'LFO 2:POL': 'BI 上下擺動；UNI 只往一個方向。',
+ 'LFO 2:SYNC': 'LFO 速度和節拍同步：OFF 或 4BAR…1/32。', 'LFO 2:TRIG': 'NOTE：每彈一個音 LFO 從頭開始\nFREE：一直自由跑。', 'LFO 2:POL': 'BI 上下擺動\nUNI 只往一個方向。',
  'LFO DEST:PIT': '搖音高＝顫音（vibrato）。', 'LFO DEST:FLT': '搖濾波器＝哇哇聲。', 'LFO DEST:SHP': '搖引擎的波形 / 音色。', 'LFO DEST:AMP': '搖音量＝顫音量（tremolo）。',
  'VOICE:VCE': 'POLY 複音、MONO 單音、LEG 圓滑單音（連著彈不重新起音）、UNI 齊奏（多聲部疊在一個音上）。', 'VOICE:GLIDE': '滑音時間：從上一個音滑到下一個音。', 'VOICE:GLMOD': '滑音算法：RATE 固定速度、TIME 固定時間。', 'VOICE:PRIO': '單音時同時按多鍵聽哪個：LAST 最後按的、LOW 最低、HIGH 最高。',
  'VOICE 2:TRIM': '音色本身的音量微調（dB）。', 'VOICE 2:DTUNE': '複音 / 齊奏時各聲部之間的走音量，越大越厚。', 'VOICE 2:PAN': '這個音色的左右位置。', 'VOICE 2:MUTE': '把這一軌靜音。',
  'GLOBAL:BPM': '速度（每分鐘幾拍）。在這裡調，或在主畫面轉 SELECT 也可以。', 'GLOBAL:SWING': '全部軌的搖擺感。', 'GLOBAL:CLICK': '節拍器：OFF 或開啟。',
  'MASTER:DUST': '讓整個混音像老取樣機 / 唱片：降位元、降取樣、加一點底噪。', 'MASTER:DUCK': '側鏈壓縮：每下大鼓把合成器軌壓下來再彈回，做出「抽吸」感。', 'MASTER:FILT': '總輸出的 DJ 濾波器：左低通、右高通、中間 OFF。', 'MASTER:ROLL': '按住 ARP＋鍵時的連打速度。',
- 'SYSTEM:OUT': 'MIDI 輸出：KEYS 只送你彈的音；SEQ 連序列播的音也送。', 'SYSTEM:SYNC': '時脈來源：INT 自己的速度；USB 或 TRS 跟外部 MIDI 時脈。', 'SYSTEM:IN': 'MIDI 輸入：TRACKS 依通道彈各軌、CLOCK 只收時脈、CH n 只收某一通道。', 'SYSTEM:CPU': '目前的 CPU 負載，太高會自動減少發聲數。',
+ 'SYSTEM:OUT': 'MIDI 輸出：\nKEYS 只送你彈的音\nSEQ 連序列播的音也送。', 'SYSTEM:SYNC': '時脈來源：\nINT 自己的速度\nUSB 或 TRS 跟外部 MIDI 時脈。', 'SYSTEM:IN': 'MIDI 輸入：TRACKS 依通道彈各軌、CLOCK 只收時脈、CH n 只收某一通道。', 'SYSTEM:CPU': '目前的 CPU 負載，太高會自動減少發聲數。',
  'DRUMS:CH': '鼓軌的 MIDI 通道。', 'DRUMS:LVL': '鼓軌音量。', 'DRUMS:REV': '鼓軌送殘響的量。', 'DRUMS:DLY': '鼓軌送延遲的量。',
  'TEXTURE:SRC': '背景聲來源：OFF、VINYL 唱片、TAPE 磁帶、RAIN 雨、WIND 風、RADIO 收音機雜訊、ROOM 房間聲、USR1–4 你的取樣。', 'TEXTURE:LEVEL': '背景聲的音量。', 'TEXTURE:TONE': '背景聲的濾波：左低通、右高通、中間不濾。', 'TEXTURE:MOVE': '背景聲隨 RATE 起伏（呼吸）的程度。',
- 'TEXTURE 2:RATE': '一次呼吸多長：1、2、4、8、16 小節。', 'TEXTURE 2:WHEN': 'PLAY：播放時才出現；ALWAYS：一直都有。', 'TEXTURE 2:DUCK': 'ON 時大鼓也會把背景聲壓下來。',
+ 'TEXTURE 2:RATE': '一次呼吸多長：1、2、4、8、16 小節。', 'TEXTURE 2:WHEN': 'PLAY：播放時才出現\nALWAYS：一直都有。', 'TEXTURE 2:DUCK': 'ON 時大鼓也會把背景聲壓下來。',
  'MIDI:IN': 'MIDI 輸入模式（同 SYSTEM 的 IN）。', 'MIDI:GOT': '收到的 MIDI 訊息數，用來確認有接通。', 'MIDI:OUT': 'MIDI 輸出模式（同 SYSTEM 的 OUT）。', 'MIDI:BEND': '彎音輪的範圍（半音）。',
  'MIDI 2:FX CH': '用這個 MIDI 通道遠端觸發 punch-in 效果（OFF 或 1–16）。', 'MIDI 2:DR MAP': '外部 MIDI 音符怎麼對到 16 個鼓聲：GM 標準或 1-16 依序。', 'MIDI 2:REMOTE': '用這個通道的 CC 102–115 遠端按 FM-1 的 14 顆按鈕。', 'MIDI 2:CLOCK': 'OUT：FM-1 當主控，從 USB 送出 MIDI 時脈和開始 / 停止。',
  'REC:TRACK': '錄音中換軌時：STOP 停止錄音、KEEP 繼續錄新的軌。', 'REC:START': '錄音怎麼開始：NOTE 你彈第一個音時、CLICK 先數一小節拍子。',
- 'RECSCR:MODE': 'TEMPO：照現在的速度錄；FREE：自由錄，loop 長度和速度由你彈的決定。', 'RECSCR:LENGTH': '要錄幾小節（1、2、4）。', 'RECSCR:START': 'NOTE：第一個音開始；COUNT：按 PLAY 先數四拍。', 'RECSCR:QUANT': 'ON：音符對齊到格子；OFF：保留你實際彈的位置。',
+ 'RECSCR:MODE': 'TEMPO：照現在的速度錄\nFREE：自由錄，loop 長度和速度由你彈的決定。', 'RECSCR:LENGTH': '要錄幾小節（1、2、4）。', 'RECSCR:START': 'NOTE：第一個音開始\nCOUNT：按 PLAY 先數四拍。', 'RECSCR:QUANT': 'ON：音符對齊到格子\nOFF：保留你實際彈的位置。',
  'PROJECT:SAVE': '轉一格＝把現在的專案存起來。', 'PROJECT:NEW': '轉一格＝開新的空專案（會丟資料時再轉一格確認）。', 'PROJECT:LOAD': '轉一格＝載入存好的專案。',
  'SONG:LINE': '目前編輯的歌曲行。', 'SONG:PAT': '這一行用哪個 pattern。', 'SONG:BARS': '這一行播幾小節。', 'SONG:LINES': '整首歌有幾行。',
  'ARP:MODE': '琶音型態：UP 往上、DN 往下、UPDN、RND 隨機、ORD 按的順序、REPEAT、CHORD 整個和弦等。', 'ARP:RATE': '每個音的長度（1/16 等）。', 'ARP:OCT': '琶音跨幾個八度。', 'ARP:GATE': '每個音實際響多長（百分比）。',
- 'ARP 2:SWG': '琶音的搖擺感。', 'ARP 2:PROB': '每個音出現的機率，低於 100 會隨機漏掉。', 'ARP 2:HOLD': 'ON：放開鍵後琶音繼續（latch）。', 'ARP 2:ORD': 'NOTE：依音高排序；PLAY：依你按下的順序。',
+ 'ARP 2:SWG': '琶音的搖擺感。', 'ARP 2:PROB': '每個音出現的機率，低於 100 會隨機漏掉。', 'ARP 2:HOLD': 'ON：放開鍵後琶音繼續（latch）。', 'ARP 2:ORD': 'NOTE：依音高排序\nPLAY：依你按下的順序。',
  'NOTES:STEP': '目前編輯哪一步（和弦會一個音一個音選）。', 'NOTES:NOTE': '這個音的音高。', 'NOTES:LEN': '這個音的長度（步數）。', 'NOTES:FORCE': '力度：GHOST、SOFT、NORM、HARD、ACC（重音）。',
  'PATTERN:LEN': 'pattern 長度（步數，最多 128）。', 'PATTERN:DIV': '每一步的長度（1/16 等），決定播放速度。', 'PATTERN:SWG': '這一軌自己的搖擺感。', 'PATTERN:GATE': '所有音的長度比例。',
  'GRID:SOUND': '要編輯哪一個鼓聲。', 'GRID:STEP': '移到哪一步。', 'GRID:HIT': '右轉在這一步放一擊、左轉清掉。', 'GRID:LEVEL': '這一擊的力度：GHOST、SOFT、NORM、HARD。',
@@ -164,7 +164,7 @@ const PARTS = {
  LIVE: [
   ['大數字＋BPM', '速度：每分鐘幾拍。在主畫面轉 SELECT 就能改。'],
   ['■ 方塊 / ▶ 三角', '播放狀態：灰色方塊＝停止，白色三角＝正在播放。按 PLAY 切換。'],
-  ['LOOP / SONG', '停止時顯示播放模式。LOOP＝每一軌一直重複自己目前的 pattern；SONG＝照 SONG 頁排好的順序播整首歌。切換：按住 SAVE＋白鍵 13。播放時這裡改成顯示「小節.拍」，例如 3.2＝第 3 小節第 2 拍。'],
+  ['LOOP / SONG', '停止時顯示播放模式。LOOP＝每一軌一直重複自己目前的 pattern\nSONG＝照 SONG 頁排好的順序播整首歌。切換：按住 SAVE＋白鍵 13。播放時這裡改成顯示「小節.拍」，例如 3.2＝第 3 小節第 2 拍。'],
   ['四個小方塊', '一小節的四拍。播放時亮到哪一拍就是現在在第幾拍，第一拍是紅色。'],
   ['右上角的數字方塊', '目前這一軌正在播第幾個 pattern（1–8，每軌有 8 個）。顏色是這一軌的顏色，停止時變暗。如果變成黃色閃爍，代表你已經選了下一個 pattern，會在這一小節結束時換過去。換 pattern：按住 SAVE＋白鍵 1–8。'],
   ['電池圖示', '電量。網頁版固定顯示 85%。'],
@@ -215,7 +215,7 @@ const PARTS = {
  ],
  SONG: [
   ['大標題', 'SONG 歌曲頁；旁邊是提示。'],
-  ['歌曲的每一行', '左：行號；彩色方塊：這一行播哪個 pattern；BARS：播幾小節；MIX＝這一行有自己的混音；紅色 OFF＝這一行靜音；底下白線＝正在播這一行。沒有內容時會提示 SAVE＋14 再按 PLAY 錄一首。']
+  ['歌曲的每一行', '左：行號；彩色方塊：這一行播哪個 pattern\nBARS：播幾小節\nMIX＝這一行有自己的混音；紅色 OFF＝這一行靜音；底下白線＝正在播這一行。沒有內容時會提示 SAVE＋14 再按 PLAY 錄一首。']
  ],
  REC: [
   ['中間的指示', '照字做：PLAY A NOTE＝彈第一個音就開始錄、PRESS PLAY＝按 PLAY 先數四拍、PLAY FREELY＝自由彈。COUNT-IN 時的大數字是倒數。FREE TAKE（自由錄）顯示已錄秒數，以及會變成幾小節、多少 BPM。'],

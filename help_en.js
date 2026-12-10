@@ -33,7 +33,7 @@ const PAGE = {
  SONG: ['SONG: song', 'Arrange each track\'s patterns into a song.'],
  ARP: ['ARP: arpeggiator', 'Hold a chord and its notes are played one at a time automatically.'],
  'ARP 2': ['ARP 2: arpeggiator details', ''],
- NOTES: ['NOTES: piano roll', 'Write notes step by step. A key writes its note into the current step; PRESETS zooms 8/16/32/64 steps; hold OCT+ for this note\'s settings sheet.'],
+ NOTES: ['NOTES: piano roll', 'Write notes step by step. A key writes its note into the current step\nPRESETS zooms 8/16/32/64 steps; hold OCT+ for this note\'s settings sheet.'],
  SHEET: ['SHEET: settings for one note / hit', 'KNOB 1 picks a row, KNOB 2 changes it, OCT+ applies, OCT− closes.'],
  PATTERN: ['PATTERN: this track\'s pattern', ''],
  GRID: ['DRUMS grid editor', 'Black keys pick a drum sound; white keys are the 16 steps of this page (they make no sound). OCT−/OCT+ turn pages; hold OCT+ for the hit settings sheet.'],
@@ -43,12 +43,12 @@ const PAGE = {
  PUNCH: ['PUNCH (hold FX): performance effects', 'Also hold any key: that key\'s effect works on the whole mix while you hold it.'],
  KEY: ['KEY (hold SEL): key / chord layer', 'Press a key to set the song\'s key to that note.'],
  ERASE: ['ERASE (hold EDIT): erase layer', 'Press a key to erase every note of that pitch (drums: that sound). +OCT− undo, +OCT+ redo.'],
- MIX: ['MIX (hold GLO): mixer layer', 'Keys 1–5 mute tracks 1–5, keys 6–10 solo them; ALGORITHM picks the track to adjust.'],
+ MIX: ['MIX (hold GLO): mixer layer', 'Keys 1–5 mute tracks 1–5, keys 6–10 solo them\nALGORITHM picks the track to adjust.'],
  ROLL: ['ROLL (hold ARP): roll layer', 'Hold a key to repeat it at RATE; while recording it is written as a ratchet.'],
  STEPS: ['STEPS (hold SEQ): step layer', 'The white keys are the 16 steps; also hold a step to edit that step alone.'],
  PSONG: ['SONG (hold SAVE): pattern and song layer', 'White keys 1–8 switch pattern (hold 1.5 s = store into it and save the project); 13 LOOP/SONG, 14 SONG REC, 15 this track / all, 16 SONG screen.'],
  MENU: ['Settings menu (hold HOME)', 'SELECT changes section, KNOB 1–4 change settings, press HOME to close.'],
- VIS: ['Visualizer', 'SELECT changes between 6 styles; HOME or any page button closes it.'],
+ VIS: ['Visualizer', 'SELECT changes between 6 styles\nHOME or any page button closes it.'],
  ENGINE: ['Sound engine parameters', 'The parameters of this track\'s sound engine; their meaning depends on the engine (shown below).']
 };
 const F = {
@@ -57,7 +57,7 @@ const F = {
  'FILTER:FILT': 'One-knob DJ filter: left is low-pass (more muffled), right is high-pass (thinner), centre is OFF.',
  'FILTER:TYPE': 'ANALOG filter type: LP low-pass, BP band-pass, HP high-pass.', 'FILTER:CUT': 'Cutoff: where the filter starts cutting; lower is more muffled.', 'FILTER:RES': 'Resonance: a boost around the cutoff; higher is sharper and more "squelchy".', 'FILTER:KTR': 'Key tracking: higher notes open the filter more.',
  'SLICER:SLCR': 'Slicer mode: OFF, GATE (volume on/off in rhythm), STUT (stutter repeats).', 'SLICER:PAT': 'Slicer rhythm pattern number.', 'SLICER:RATE': 'Length of each slot (1/16 etc).', 'SLICER:DEPTH': 'How deep the cut is; 100 cuts fully.',
- 'INSERT:TYPE': 'Effect type: SOFT/HARD clipping, FOLD wavefolder, FUZZ, CRUSH bitcrusher, PHASR phaser, FLANG flanger, CHOR chorus.', 'INSERT:A': 'Distortions: DRIVE; CRUSH: bit depth; PHASR/FLANG/CHOR: RATE.', 'INSERT:B': 'Distortions: TONE; CRUSH: sample rate; modulation types: DEPTH.', 'INSERT:C': 'Distortions: LEVEL; CRUSH: low-pass LPF; modulation types: feedback FDBK.',
+ 'INSERT:TYPE': 'Effect type: SOFT/HARD clipping, FOLD wavefolder, FUZZ, CRUSH bitcrusher, PHASR phaser, FLANG flanger, CHOR chorus.', 'INSERT:A': 'Distortions:\nDRIVE\nCRUSH: bit depth\nPHASR/FLANG/CHOR: RATE.', 'INSERT:B': 'Distortions:\nTONE\nCRUSH: sample rate; modulation types: DEPTH.', 'INSERT:C': 'Distortions:\nLEVEL\nCRUSH: low-pass LPF; modulation types: feedback FDBK.',
  'INSERT 2:MIX': 'Insert effect wet/dry; 100 is fully wet.',
  'DLY:TIME': 'Delay time in note values (1/8. is a dotted eighth).', 'DLY:FDBK': 'Feedback: how many times the echo repeats.', 'DLY:COLR': 'Echo tone: lower is darker, higher is brighter.', 'DLY:MIX': 'Output level of the delay itself.',
  'REV/CHO:SIZE': 'Reverb room size.', 'REV/CHO:DAMP': 'Reverb high-frequency damping; higher is darker.', 'REV/CHO:CRT': 'Chorus speed (Hz).', 'REV/CHO:CDP': 'Chorus depth.',
@@ -66,24 +66,24 @@ const F = {
  'ENV:ATK': 'Attack: how long after pressing the key the volume takes to reach maximum.', 'ENV:DEC': 'Decay: how long it takes to fall from maximum to the sustain level.', 'ENV:SUS': 'Sustain: the level held while you keep the key down.', 'ENV:REL': 'Release: how long the sound takes to fade after you let go.',
  'ENV DEST:FLT': 'Envelope moves brightness (filter); positive gets brighter then darker.', 'ENV DEST:PIT': 'Envelope moves pitch, like an 808 "boom" dropping down.', 'ENV DEST:SHP': 'Envelope moves the engine\'s waveform / tone.', 'ENV DEST:SYNC': 'ON: ATK, DEC and REL are in note lengths, synced to tempo.',
  'LFO:RATE': 'LFO speed (Hz, or note value when synced).', 'LFO:WAVE': 'LFO shape: sine, triangle, square, saw, random…', 'LFO:PHS': 'Start phase.', 'LFO:FADE': 'Time for the LFO to fade in after a key press.',
- 'LFO 2:SYNC': 'Sync LFO speed to the beat: OFF or 4BAR…1/32.', 'LFO 2:TRIG': 'NOTE: restart the LFO on every note; FREE: let it run.', 'LFO 2:POL': 'BI swings up and down; UNI goes one way only.',
+ 'LFO 2:SYNC': 'Sync LFO speed to the beat: OFF or 4BAR…1/32.', 'LFO 2:TRIG': 'NOTE: restart the LFO on every note\nFREE: let it run.', 'LFO 2:POL': 'BI swings up and down\nUNI goes one way only.',
  'LFO DEST:PIT': 'Wobble pitch = vibrato.', 'LFO DEST:FLT': 'Wobble filter = wah-wah.', 'LFO DEST:SHP': 'Wobble the engine\'s waveform / tone.', 'LFO DEST:AMP': 'Wobble volume = tremolo.',
  'VOICE:VCE': 'POLY polyphonic, MONO one note, LEG legato mono (connected notes don\'t retrigger), UNI unison (several voices stacked on one note).', 'VOICE:GLIDE': 'Glide time from one note to the next.', 'VOICE:GLMOD': 'Glide mode: RATE fixed speed, TIME fixed time.', 'VOICE:PRIO': 'In mono, which held key sounds: LAST pressed, LOW lowest, HIGH highest.',
  'VOICE 2:TRIM': 'Volume trim of the sound (dB).', 'VOICE 2:DTUNE': 'Detune between voices in poly/unison; more is thicker.', 'VOICE 2:PAN': 'Left/right position of this sound.', 'VOICE 2:MUTE': 'Mute this track.',
  'GLOBAL:BPM': 'Tempo (beats per minute). Set it here, or turn SELECT on the home screen.', 'GLOBAL:SWING': 'Swing for all tracks.', 'GLOBAL:CLICK': 'Metronome: OFF or on.',
  'MASTER:DUST': 'Make the whole mix sound like an old sampler / record: lower bits, lower sample rate, a little noise.', 'MASTER:DUCK': 'Sidechain: every kick pushes the synth tracks down and lets them back up, for a "pumping" feel.', 'MASTER:FILT': 'DJ filter on the master: left low-pass, right high-pass, centre OFF.', 'MASTER:ROLL': 'Roll speed for hold ARP + key.',
- 'SYSTEM:OUT': 'MIDI out: KEYS sends only what you play; SEQ also sends the sequencer\'s notes.', 'SYSTEM:SYNC': 'Clock source: INT own tempo; USB or TRS follow external MIDI clock.', 'SYSTEM:IN': 'MIDI in: TRACKS plays each track by channel, CLOCK only takes clock, CH n only one channel.', 'SYSTEM:CPU': 'Current CPU load; when too high, fewer voices are played.',
+ 'SYSTEM:OUT': 'MIDI out:\nKEYS sends only what you play\nSEQ also sends the sequencer\'s notes.', 'SYSTEM:SYNC': 'Clock source:\nINT own tempo\nUSB or TRS follow external MIDI clock.', 'SYSTEM:IN': 'MIDI in: TRACKS plays each track by channel, CLOCK only takes clock, CH n only one channel.', 'SYSTEM:CPU': 'Current CPU load; when too high, fewer voices are played.',
  'DRUMS:CH': 'MIDI channel of the drum track.', 'DRUMS:LVL': 'Drum track volume.', 'DRUMS:REV': 'Drum track reverb send.', 'DRUMS:DLY': 'Drum track delay send.',
  'TEXTURE:SRC': 'Background source: OFF, VINYL, TAPE, RAIN, WIND, RADIO noise, ROOM tone, USR1–4 your samples.', 'TEXTURE:LEVEL': 'Background volume.', 'TEXTURE:TONE': 'Background filter: left low-pass, right high-pass, centre none.', 'TEXTURE:MOVE': 'How much the background rises and falls (breathes) with RATE.',
- 'TEXTURE 2:RATE': 'Length of one breath: 1, 2, 4, 8, 16 bars.', 'TEXTURE 2:WHEN': 'PLAY: only while playing; ALWAYS: all the time.', 'TEXTURE 2:DUCK': 'ON: the kick also ducks the background.',
+ 'TEXTURE 2:RATE': 'Length of one breath: 1, 2, 4, 8, 16 bars.', 'TEXTURE 2:WHEN': 'PLAY: only while playing\nALWAYS: all the time.', 'TEXTURE 2:DUCK': 'ON: the kick also ducks the background.',
  'MIDI:IN': 'MIDI in mode (same as IN on SYSTEM).', 'MIDI:GOT': 'Count of MIDI messages received, to check the connection.', 'MIDI:OUT': 'MIDI out mode (same as OUT on SYSTEM).', 'MIDI:BEND': 'Pitch-bend range (semitones).',
  'MIDI 2:FX CH': 'MIDI channel that triggers punch-in effects remotely (OFF or 1–16).', 'MIDI 2:DR MAP': 'How external MIDI notes map to the 16 drum sounds: GM standard or 1-16 in order.', 'MIDI 2:REMOTE': 'CC 102–115 on this channel press the FM-1\'s 14 buttons remotely.', 'MIDI 2:CLOCK': 'OUT: the FM-1 is the master and sends MIDI clock and start/stop over USB.',
  'REC:TRACK': 'Changing track while recording: STOP stops recording, KEEP keeps recording on the new track.', 'REC:START': 'How recording starts: NOTE on your first note, CLICK after a one-bar count-in.',
- 'RECSCR:MODE': 'TEMPO: record at the current tempo; FREE: free recording, the loop length and tempo come from what you play.', 'RECSCR:LENGTH': 'Bars to record (1, 2, 4).', 'RECSCR:START': 'NOTE: start on the first note; COUNT: PLAY counts four beats first.', 'RECSCR:QUANT': 'ON: notes snap to the grid; OFF: keep where you actually played them.',
+ 'RECSCR:MODE': 'TEMPO: record at the current tempo\nFREE: free recording, the loop length and tempo come from what you play.', 'RECSCR:LENGTH': 'Bars to record (1, 2, 4).', 'RECSCR:START': 'NOTE: start on the first note\nCOUNT: PLAY counts four beats first.', 'RECSCR:QUANT': 'ON: notes snap to the grid\nOFF: keep where you actually played them.',
  'PROJECT:SAVE': 'One click = save the current project.', 'PROJECT:NEW': 'One click = start a new empty project (one more click confirms when data would be lost).', 'PROJECT:LOAD': 'One click = load a saved project.',
  'SONG:LINE': 'Song line being edited.', 'SONG:PAT': 'Which pattern this line uses.', 'SONG:BARS': 'How many bars this line plays.', 'SONG:LINES': 'How many lines the song has.',
  'ARP:MODE': 'Arp pattern: UP, DN down, UPDN, RND random, ORD order pressed, REPEAT, CHORD whole chord, etc.', 'ARP:RATE': 'Length of each note (1/16 etc).', 'ARP:OCT': 'How many octaves the arp spans.', 'ARP:GATE': 'How long each note actually sounds (percent).',
- 'ARP 2:SWG': 'Arp swing.', 'ARP 2:PROB': 'Chance each note plays; below 100 some are skipped at random.', 'ARP 2:HOLD': 'ON: the arp keeps going after you let go (latch).', 'ARP 2:ORD': 'NOTE: by pitch; PLAY: in the order you pressed.',
+ 'ARP 2:SWG': 'Arp swing.', 'ARP 2:PROB': 'Chance each note plays; below 100 some are skipped at random.', 'ARP 2:HOLD': 'ON: the arp keeps going after you let go (latch).', 'ARP 2:ORD': 'NOTE: by pitch\nPLAY: in the order you pressed.',
  'NOTES:STEP': 'Which step is being edited (chords are picked note by note).', 'NOTES:NOTE': 'Pitch of this note.', 'NOTES:LEN': 'Length of this note (steps).', 'NOTES:FORCE': 'Velocity: GHOST, SOFT, NORM, HARD, ACC (accent).',
  'PATTERN:LEN': 'Pattern length (steps, up to 128).', 'PATTERN:DIV': 'Length of each step (1/16 etc); sets the playback speed.', 'PATTERN:SWG': 'This track\'s own swing.', 'PATTERN:GATE': 'Length ratio of all notes.',
  'GRID:SOUND': 'Which drum sound to edit.', 'GRID:STEP': 'Which step to go to.', 'GRID:HIT': 'Turn right to place a hit on this step, left to clear it.', 'GRID:LEVEL': 'Velocity of this hit: GHOST, SOFT, NORM, HARD.',
@@ -148,7 +148,7 @@ const PARTS = {
  LIVE: [
   ['Big number + BPM', 'Tempo in beats per minute. Turn SELECT on the home screen to change it.'],
   ['■ square / ▶ triangle', 'Transport: grey square = stopped, white triangle = playing. PLAY toggles it.'],
-  ['LOOP / SONG', 'Shown when stopped: the play mode. LOOP = every track repeats its current pattern; SONG = plays the arrangement from the SONG page. Switch with hold SAVE + white key 13. While playing it shows bar.beat instead, e.g. 3.2 = bar 3, beat 2.'],
+  ['LOOP / SONG', 'Shown when stopped: the play mode. LOOP = every track repeats its current pattern\nSONG = plays the arrangement from the SONG page. Switch with hold SAVE + white key 13. While playing it shows bar.beat instead, e.g. 3.2 = bar 3, beat 2.'],
   ['Four small squares', 'The four beats of a bar. While playing, the lit one is the current beat; beat 1 is red.'],
   ['Number box, top right', 'Which pattern (1–8, each track has 8) the current track is playing, in the track\'s colour; dim when stopped. Blinking yellow means you picked the next pattern and it switches at the end of the bar. Change pattern: hold SAVE + white key 1–8.'],
   ['Battery', 'Battery level. Fixed at 85% on this web version.'],
@@ -158,7 +158,7 @@ const PARTS = {
   ['Coloured numbers 1–5 on the left', 'The five tracks: 1–4 synths, 5 drums. The bright one is the selected track (turn ALGORITHM to change); knobs and keys act on it.'],
   ['White name + coloured word', 'The white text is the track\'s sound name; the dim word after it is its sound engine (DIGITAL, DRUMS…). It is left out when the name is long.'],
   ['Row of 16 small cells', 'The 16 steps of the track\'s pattern. A coloured cell has a note; while playing, the white line under it shows the current step.'],
-  ['Short bar on the right', 'The track\'s volume (LEVEL). Empty and MUTE when muted; SOLO when soloed; red REC when this track is recording.']
+  ['Short bar on the right', 'The track\'s volume (LEVEL). Empty and MUTE when muted\nSOLO when soloed; red REC when this track is recording.']
  ],
  HEAD: [
   ['■ / ▶ top left', 'Stopped / playing. A red dot beside it = recording or armed.'],
@@ -170,7 +170,7 @@ const PARTS = {
  ],
  FOOT: [
   ['Row of thin lines near the bottom', 'The 16 steps of this track\'s pattern: a coloured line = a note on that step; the white dot under it is the step playing.'],
-  ['Bottom line', 'Left, white: the sound engine (e.g. ANALOG); middle, yellow: the sound name; right, grey: this page\'s name and number (e.g. LFO 1/3).\nHow to change:\n(1) The engine comes with the sound; there is no separate engine knob, so pick a sound made with another engine and the engine changes with it.\n(2) Change sound: turn PRESETS (SOUNDS pops up), or tap EDIT up to its last page, SOUNDS, and pick with the white keys; SELECT changes category / page.\n(3) Change page: turn SELECT for previous / next, or tap the same function button again (on an LFO page, tap LFO).\n(4) Start from a plain sound: SAVE > TOOLS, INIT (turn twice to confirm).']
+  ['Bottom line', 'Left, white: the sound engine (e.g. ANALOG); middle, yellow: the sound name; right, grey: this page\'s name and number (e.g. LFO 1/3).\nHow to change:\n(1) The engine comes with the sound; there is no separate engine knob, so pick a sound made with another engine and the engine changes with it.\n(2) Change sound: turn PRESETS (SOUNDS pops up), or tap EDIT up to its last page, SOUNDS, and pick with the white keys\nSELECT changes category / page.\n(3) Change page: turn SELECT for previous / next, or tap the same function button again (on an LFO page, tap LFO).\n(4) Start from a plain sound: SAVE > TOOLS, INIT (turn twice to confirm).']
  ],
  GRAPH: {
   5: ['Envelope curve', 'ATK, DEC, SUS and REL drawn as volume over time: up (attack), down to the sustain level, then to 0 after release.'],
@@ -199,7 +199,7 @@ const PARTS = {
  ],
  SONG: [
   ['Big title', 'The SONG page, with a hint.'],
-  ['Each song line', 'Left: line number; coloured box: the pattern this line plays; BARS: how many bars; MIX = this line has its own mix; red OFF = muted; white line under = playing. When empty it suggests SAVE + 14, then PLAY, to record one.']
+  ['Each song line', 'Left: line number; coloured box: the pattern this line plays\nBARS: how many bars\nMIX = this line has its own mix; red OFF = muted; white line under = playing. When empty it suggests SAVE + 14, then PLAY, to record one.']
  ],
  REC: [
   ['Instructions in the middle', 'Do what it says: PLAY A NOTE = recording starts on your first note, PRESS PLAY = PLAY counts four beats first, PLAY FREELY = play freely. During COUNT-IN the big number counts down. FREE TAKE shows the seconds recorded and the bars and BPM it will become.'],
