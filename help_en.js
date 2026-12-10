@@ -164,13 +164,13 @@ const PARTS = {
   ['■ / ▶ top left', 'Stopped / playing. A red dot beside it = recording or armed.'],
   ['Number', 'Tempo (BPM).'],
   ['OCT ±n', 'How many octaves the keys are shifted (OCT−, OCT+); hidden at 0.'],
-  ['Number in a coloured box', 'The selected track (1–5).'],
+  ['Number in a coloured box', 'The selected track (1–5). Change track: turn ALGORITHM.'],
   ['Battery', 'Battery level (fixed at 85% on the web).'],
   ['Text across the top line', 'A short message, e.g. saved or pattern changed; red text is a warning.']
  ],
  FOOT: [
   ['Row of thin lines near the bottom', 'The 16 steps of this track\'s pattern: a coloured line = a note on that step; the white dot under it is the step playing.'],
-  ['Bottom line', 'Left, white: the sound engine (e.g. ANALOG); middle, yellow: the sound name; right, grey: this page\'s name and number (e.g. OSC 1/6).']
+  ['Bottom line', 'Left, white: the sound engine (e.g. ANALOG); middle, yellow: the sound name; right, grey: this page\'s name and number (e.g. LFO 1/3).\nHow to change: (1) The engine comes with the sound; there is no separate engine knob, so pick a sound made with another engine and the engine changes with it. (2) Change sound: turn PRESETS (SOUNDS pops up), or tap EDIT up to its last page, SOUNDS, and pick with the white keys; SELECT changes category / page. (3) Change page: turn SELECT for previous / next, or tap the same function button again (on an LFO page, tap LFO). (4) Start from a plain sound: SAVE > TOOLS, INIT (turn twice to confirm).']
  ],
  GRAPH: {
   5: ['Envelope curve', 'ATK, DEC, SUS and REL drawn as volume over time: up (attack), down to the sustain level, then to 0 after release.'],
