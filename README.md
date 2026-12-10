@@ -12,9 +12,9 @@ The page runs the **real SLOOP 3 firmware** (v3.4.4, the open-source firmware fo
 
 ## 怎麼用 · How to use it
 
-先按「開機（含聲音）」。右上角可以切換 **中文 / English**。
+先按「點一下開始（開啟聲音）」：瀏覽器規定網頁要先點一下才能出聲，韌體其實已經在背後跑了。右上角可以切換 **中文 / English**。
 
-Press "Power on (with sound)" first. Switch **中文 / English** with the button at the top.
+Press "Click to start (turn on sound)" first: browsers only allow sound after a click, and the firmware is already running behind it. Switch **中文 / English** with the button at the top.
 
 **看懂螢幕**
 - 滑鼠移到螢幕上的任何東西，那個位置會被框起來，旁邊浮出半透明說明。說明層不吃點擊，不會擋到按鈕。觸控螢幕用點的。

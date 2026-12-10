@@ -103,7 +103,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 <main>
  <div id="stage"><div id="dev" role="application" aria-label="FM-1 面板">
   <div id="bez"><canvas id="scr" width="240" height="240" aria-label="SLOOP 3 螢幕"></canvas></div>
-  <div id="cover"><button id="power" data-t="power">開機（含聲音）</button></div>
+  <div id="cover"><button id="power" data-t="power">點一下開始（開啟聲音）</button></div>
  </div></div>
  <aside aria-live="polite">
   <div id="now" data-t="now"></div>
@@ -121,7 +121,7 @@ const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SL
 
 /* ---------- 介面文字（中 / 英） ---------- */
 const TX={zh:{
- boot:'重新開機',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'開機（含聲音）',langBtn:'English',
+ boot:'重新開機',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
  now:'<h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p>',
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
@@ -136,7 +136,7 @@ const TX={zh:{
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
  title:'SLOOP 3 線上 FM-1'
 },en:{
- boot:'Restart',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Power on (with sound)',langBtn:'中文',
+ boot:'Restart',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
  now:'<h2>Screen guide</h2><p class="k2">After power-on, this follows the page on the screen and explains every field.</p>',
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
