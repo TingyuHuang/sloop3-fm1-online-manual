@@ -148,14 +148,14 @@ const PARTS = {
  LIVE: [
   ['Big number + BPM', 'Tempo in beats per minute. Turn SELECT on the home screen to change it.'],
   ['■ square / ▶ triangle', 'Transport: grey square = stopped, white triangle = playing. PLAY toggles it.'],
-  ['LOOP / SONG', 'Shown when stopped: the play mode.\nLOOP = every track repeats its current pattern\nSONG = plays the arrangement from the SONG page.\nSwitch with hold SAVE + white key 13.\nWhile playing it shows bar.beat instead, e.g. 3.2 = bar 3, beat 2.'],
+  ['LOOP / SONG', 'Shown when stopped: the play mode.\n\nLOOP = every track repeats its current pattern\nSONG = plays the arrangement from the SONG page.\n\nSwitch with hold SAVE + white key 13.\nWhile playing it shows bar.beat instead, e.g. 3.2 = bar 3, beat 2.'],
   ['Four small squares', 'The four beats of a bar. While playing, the lit one is the current beat; beat 1 is red.'],
   ['Number box, top right', 'Which pattern (1–8, each track has 8) the current track is playing, in the track\'s colour; dim when stopped. Blinking yellow means you picked the next pattern and it switches at the end of the bar. Change pattern: hold SAVE + white key 1–8.'],
   ['Battery', 'Battery level. Fixed at 85% on this web version.'],
   ['Red REC and dot', 'Recording (dot steady) or armed (dot blinking).']
  ],
  TRACKS: [
-  ['Coloured numbers 1–5 on the left', 'The five tracks:\n1–4 synths\n5 drums.\nThe bright one is the selected track (turn ALGORITHM to change); knobs and keys act on it.'],
+  ['Coloured numbers 1–5 on the left', 'The five tracks:\n1–4 synths\n5 drums.\n\nThe bright one is the selected track (turn ALGORITHM to change); knobs and keys act on it.'],
   ['White name + coloured word', 'The white text is the track\'s sound name; the dim word after it is its sound engine (DIGITAL, DRUMS…). It is left out when the name is long.'],
   ['Row of 16 small cells', 'The 16 steps of the track\'s pattern. A coloured cell has a note; while playing, the white line under it shows the current step.'],
   ['Short bar on the right', 'The track\'s volume (LEVEL). Empty and MUTE when muted\nSOLO when soloed; red REC when this track is recording.']
@@ -170,7 +170,7 @@ const PARTS = {
  ],
  FOOT: [
   ['Row of thin lines near the bottom', 'The 16 steps of this track\'s pattern: a coloured line = a note on that step; the white dot under it is the step playing.'],
-  ['Bottom line', 'Left, white: the sound engine (e.g. ANALOG); middle, yellow: the sound name; right, grey: this page\'s name and number (e.g. LFO 1/3).\nHow to change:\n(1) The engine comes with the sound; there is no separate engine knob, so pick a sound made with another engine and the engine changes with it.\n(2) Change sound: turn PRESETS (SOUNDS pops up), or tap EDIT up to its last page, SOUNDS, and pick with the white keys\nSELECT changes category / page.\n(3) Change page: turn SELECT for previous / next, or tap the same function button again (on an LFO page, tap LFO).\n(4) Start from a plain sound: SAVE > TOOLS, INIT (turn twice to confirm).']
+  ['Bottom line', 'Left, white: the sound engine (e.g. ANALOG)\nMiddle, yellow: the sound name\nRight, grey: this page\'s name and number (e.g. LFO 1/3).\n\nHow to change:\n(1) The engine comes with the sound; there is no separate engine knob, so pick a sound made with another engine and the engine changes with it.\n(2) Change sound: turn PRESETS (SOUNDS pops up), or tap EDIT up to its last page, SOUNDS, and pick with the white keys; SELECT changes category / page.\n(3) Change page: turn SELECT for previous / next, or tap the same function button again (on an LFO page, tap LFO).\n(4) Start from a plain sound: SAVE > TOOLS, INIT (turn twice to confirm).']
  ],
  GRAPH: {
   5: ['Envelope curve', 'ATK, DEC, SUS and REL drawn as volume over time: up (attack), down to the sustain level, then to 0 after release.'],
@@ -199,10 +199,10 @@ const PARTS = {
  ],
  SONG: [
   ['Big title', 'The SONG page, with a hint.'],
-  ['Each song line', 'Left: line number\nColoured box: the pattern this line plays\nBARS: how many bars\nMIX = this line has its own mix\nRed OFF = muted\nWhite line under = playing.\nWhen empty it suggests SAVE + 14, then PLAY, to record one.']
+  ['Each song line', 'Left: line number\nColoured box: the pattern this line plays\nBARS: how many bars\nMIX = this line has its own mix\nRed OFF = muted\nWhite line under = playing.\n\nWhen empty it suggests SAVE + 14, then PLAY, to record one.']
  ],
  REC: [
-  ['Instructions in the middle', 'Do what it says:\nPLAY A NOTE = recording starts on your first note\nPRESS PLAY = PLAY counts four beats first\nPLAY FREELY = play freely.\nDuring COUNT-IN the big number counts down.\nFREE TAKE shows the seconds recorded and the bars and BPM it will become.'],
+  ['Instructions in the middle', 'Do what it says:\nPLAY A NOTE = recording starts on your first note\nPRESS PLAY = PLAY counts four beats first\nPLAY FREELY = play freely.\n\nDuring COUNT-IN the big number counts down.\nFREE TAKE shows the seconds recorded and the bars and BPM it will become.'],
   ['Track list', 'The five tracks; the one in the red frame is the track being recorded.']
  ],
  MENU: [
