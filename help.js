@@ -183,20 +183,46 @@ const PARTS = {
   ['彩色小方塊裡的數字', '目前選中的是第幾軌（1–5）。'],
   ['電池圖示', '電量（網頁版固定 85%）。'],
   ['最上面一行跳出的字', '暫時的提示訊息，例如存檔成功、換了 pattern；紅字是錯誤提醒。']
- ]
+ ],
+ FOOT: [
+  ['底下一排細線', '這一軌 pattern 的 16 步：彩色直線＝那一步有音符，底下的白點是正在播的那一步。'],
+  ['最下面一行', '左邊白字：音色引擎（例如 ANALOG）；中間黃字：音色名稱；右邊灰字：這一頁的名稱和頁碼（例如 OSC 1/6）。']
+ ],
+ GRAPH: {
+  5: ['包絡曲線', '把 ATK、DEC、SUS、REL 畫成音量隨時間變化的形狀：先往上（起音）、降到持續音量、放開後落到 0。'],
+  10: ['LFO 波形', 'LFO 的形狀（正弦、三角、鋸齒、方波、隨機），也就是它搖動參數的方式。'],
+  7: ['四根直條', '把四個旋鈕的值畫成直條，越高送得越多。'],
+  15: ['琶音預覽', '照目前的設定，按住的和弦會被彈成哪些音：每格一步，越高的方塊音越高。'],
+  24: ['16 格切片', '一小節 16 格：實心＝聲音通過，空的＝切掉，斜線＝STUT 重複；底下白線是正在播的那一格。'],
+  big: ['中間的大字', '把上面四個欄位放大再顯示一次：左上 KNOB 1、右上 KNOB 2、左下 KNOB 3、右下 KNOB 4，意思和上面一樣。只有一個欄位時置中。']
+ }
 };
+/* 每個東西在 240×240 螢幕上的位置（照 app/ui.c） */
+const R5 = f => [0, 1, 2, 3, 4].map(f);
+const RECT = {
+  LIVE: [[[2,2,62,34]],[[102,4,16,16]],[[120,3,58,18]],[[102,24,38,11]],[[208,0,32,24]],[[217,24,23,14]],[[172,2,66,20]]],
+  TRACKS: [R5(i=>[0,40+28*i,30,28]),R5(i=>[32,40+28*i,166,15]),R5(i=>[32,56+28*i,162,10]),R5(i=>[196,56+28*i,42,10])],
+  HEAD: [[[2,2,26,16]],[[32,0,34,20]],[[62,0,100,20]],[[166,0,16,20]],[[215,0,23,16]],[[0,0,240,20]]],
+  FOOT: [[[0,198,240,18]],[[0,216,240,24]]],
+  GRAPH: [[0,72,240,126]]
+};
+const FRAME = new Set([2,3,4,5,6,7,9,10,11,13,14,15,17,24]), GRAPHED = new Set([5,7,10,15,24]);
+/* 回傳 {list:[[名稱, 說明, 位置]], knobs:[y,h] 上面四欄的位置, big:是否有放大的四格} */
 function parts(u, pg) {
-  const id = +u.page;
-  if (pg === 'TRACKS') return PARTS.LIVE.concat(PARTS.TRACKS);
-  if (pg === 'RECSCR' || pg === 'KIT' || pg === 'SOUND') return PARTS.LIVE;
-  if (id === 2 || id === 3 || id === 17) return PARTS.HEAD;
+  const id = +u.page, P = lang === 'en' && EN().PARTS && EN().PARTS.FOOT ? EN().PARTS : PARTS;
+  const zip = (k) => P[k].map((e, j) => [e[0], e[1], RECT[k][j]]);
+  if (pg === 'TRACKS') return { list: zip('LIVE').concat(zip('TRACKS')), knobs: [184, 56] };
+  if (pg === 'RECSCR' || pg === 'KIT' || pg === 'SOUND') return { list: zip('LIVE'), knobs: [184, 56] };
+  if (FRAME.has(id) || (id === 8 && pg !== 'KIT' && pg !== 'SOUND')) {
+    const gk = GRAPHED.has(id) ? id : 'big', g = P.GRAPH[gk];
+    return { list: zip('HEAD').concat([[g[0], g[1], RECT.GRAPH]]).concat(zip('FOOT')), knobs: [22, 50], big: gk === 'big' };
+  }
   return null;
 }
 /* 語言切換：'zh' 用這個檔的中文，'en' 用 help_en.js */
 let lang = 'zh';
 const EN = () => window.SLOOP_HELP_EN || { PAGE: {}, F: {}, E: {}, G: {} };
 function setLang(l) { lang = l === 'en' ? 'en' : 'zh'; }
-function partsAt(u, pg) { const p = parts(u, pg); if (!p || lang !== 'en') return p; const e = EN().PARTS; if (!e) return p; const key = p === PARTS.HEAD ? 'HEAD' : pg === 'TRACKS' ? null : 'LIVE'; return key ? e[key] : e.LIVE.concat(e.TRACKS); }
 function pageText(pg) { return lang === 'en' ? (EN().PAGE[pg] || PAGE[pg]) : PAGE[pg]; }
 function glossList() {
   if (lang !== 'en') return G;
@@ -213,5 +239,5 @@ function fieldIn(F, E, pg, eng, label) {
   if ((pg === 'ENV' || pg === 'ENV DEST') && eng === 'DRUMS') return E['DRUMS:' + l] || null;
   return F[pg + ':' + l] || E[eng + ':' + l] || null;
 }
-return { PAGE, pageOf, field, gloss: glossAt, G, setLang, pageText, glossList, parts: partsAt, get lang() { return lang; } };
+return { PAGE, pageOf, field, gloss: glossAt, G, setLang, pageText, glossList, parts, get lang() { return lang; } };
 })();

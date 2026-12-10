@@ -167,7 +167,19 @@ const PARTS = {
   ['Number in a coloured box', 'The selected track (1–5).'],
   ['Battery', 'Battery level (fixed at 85% on the web).'],
   ['Text across the top line', 'A short message, e.g. saved or pattern changed; red text is a warning.']
- ]
+ ],
+ FOOT: [
+  ['Row of thin lines near the bottom', 'The 16 steps of this track\'s pattern: a coloured line = a note on that step; the white dot under it is the step playing.'],
+  ['Bottom line', 'Left, white: the sound engine (e.g. ANALOG); middle, yellow: the sound name; right, grey: this page\'s name and number (e.g. OSC 1/6).']
+ ],
+ GRAPH: {
+  5: ['Envelope curve', 'ATK, DEC, SUS and REL drawn as volume over time: up (attack), down to the sustain level, then to 0 after release.'],
+  10: ['LFO wave', 'The LFO\'s shape (sine, triangle, saw, square, random): how it wobbles what it controls.'],
+  7: ['Four bars', 'The four knob values drawn as bars; higher sends more.'],
+  15: ['Arp preview', 'Which notes the held chord turns into with the current settings: one cell per step, higher blocks are higher notes.'],
+  24: ['16 slicer cells', 'One bar in 16 cells: solid = sound passes, empty = cut, hatched = STUT repeat; the white line under is the cell playing.'],
+  big: ['Big text in the middle', 'The four fields above shown again, larger: top left KNOB 1, top right KNOB 2, bottom left KNOB 3, bottom right KNOB 4. Same meaning as above. Centred when there is only one field.']
+ }
 };
 return { PAGE, F, E, G, PARTS };
 })();

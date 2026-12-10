@@ -234,16 +234,12 @@ function renderNow(){
  if(pg==='ENGINE')h+=`<p class="k2">${t('engine')}${esc(u.eng)}</p>`;
  const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f" data-r="k${i}"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}${g[1]?'（'+esc(g[1])+'）':''}</i>`:''}${esc(d||t('noDesc'))}</div></div>`}).join('');
  h+=rows?`<div class="fields">${rows}</div>`:`<p class="k2">${t('noFields')}</p>`;
- const pt=H.parts(u,pg);if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b],j)=>`<dt data-r="p${j}">${esc(a)}</dt><dd data-r="p${j}">${esc(b)}</dd>`).join('')}</dl>`;
- /* 螢幕上每個東西的位置（240×240 韌體座標，照 app/ui.c） */
- regions={};const KR=(y,h)=>[0,1,2,3].forEach(c=>{regions['k'+c]=[[c*60,y,60,h]]});
- const R5=(f)=>[0,1,2,3,4].map(f);
- if(pt){const set=pg==='TRACKS'?'T':(pg==='RECSCR'||pg==='KIT'||pg==='SOUND')?'L':'H';
-  const LIVE=[[[2,2,62,34]],[[102,4,16,16]],[[120,3,58,18]],[[102,24,38,11]],[[208,0,32,24]],[[217,24,23,14]],[[172,2,66,20]]];
-  const TR=[R5(i=>[0,40+28*i,30,28]),R5(i=>[32,40+28*i,166,15]),R5(i=>[32,56+28*i,162,10]),R5(i=>[196,56+28*i,42,10])];
-  const HD=[[[2,2,26,16]],[[32,0,34,20]],[[62,0,100,20]],[[166,0,16,20]],[[215,0,23,16]],[[0,0,240,20]]];
-  const arr=set==='T'?LIVE.concat(TR):set==='L'?LIVE:HD;arr.forEach((r,j)=>regions['p'+j]=r);
-  if(set==='H')KR(22,50);else KR(184,56)}
+ const PT=H.parts(u,pg),pt=PT&&PT.list;if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b],j)=>`<dt data-r="p${j}">${esc(a)}</dt><dd data-r="p${j}">${esc(b)}</dd>`).join('')}</dl>`;
+ regions={};
+ if(PT){pt.forEach((e,j)=>regions['p'+j]=e[2]);
+  const [ky,kh]=PT.knobs,lab=kn.map(([l])=>!!l.trim()),nl=lab.filter(Boolean).length;
+  kn.forEach((_,c)=>{if(!lab[c])return;const r=[[c*60,ky,60,kh]];
+   if(PT.big)r.push(nl===1?[0,74,240,124]:[c&1?120:0,74+(c&2?62:0),120,62]);regions['k'+c]=r})}
  regText={};kn.forEach(([l,v],i)=>{if(l.trim())regText['k'+i]=[`KNOB ${i+1}：${l} ${v}`,H.field(pg,u.eng,l)||'']});if(pt)pt.forEach(([a,b],j)=>regText['p'+j]=[a,b]);
  $('#now').innerHTML=h;$('#now').dataset.live=1;
  /* 收集畫面上出現的字，名詞表把它們排最前面 */
