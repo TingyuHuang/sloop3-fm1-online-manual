@@ -1,35 +1,51 @@
 # SLOOP 3 線上 FM-1 · SLOOP 3 online FM-1
 
-**給合成器新手的 FM-1 + SLOOP 3 學習工具。** 它不是要取代 SLOOP 3 或實機，而是讓你在手上的 FM-1 旁邊開著，一邊操作一邊對照：每顆按鈕在做什麼、螢幕上每個欄位是什麼意思、ATK、LFO、DTN 這些縮寫代表什麼。
+[中文](#中文) · [English](#english)
 
-在瀏覽器裡跑 **真正的 SLOOP 3 韌體**（M-VAVE FM-1 的開源韌體，作者 [isod89](https://github.com/isod89/sloop3-fm1)），做成一台可以操作的 FM-1：照實機佈局的面板，按鈕可以按住、旋鈕可以轉、27 鍵可以彈，螢幕、燈號和聲音都是韌體即時產生。每顆按鈕放開後會跳出小視窗，說明那顆鈕的頁面和按住時的功能，適合一邊操作手上的 FM-1 一邊對照。
+**線上版 / Live:** https://tingyuhuang.github.io/sloop3-fm1-online-manual/
 
-**線上版：** https://tingyuhuang.github.io/sloop3-fm1-online-manual/
+---
 
-The real SLOOP 3 firmware (v3.4.4) compiled to WebAssembly, on an FM-1 panel you can play in the browser, with a help card for every button. Not an official product.
+## 中文
 
-## 怎麼用
+**給合成器新手的 FM-1 + SLOOP 3 學習工具。** 它不是要取代 SLOOP 3、它的 online editor 或實機，而是讓你在手上的 FM-1 旁邊開著，一邊操作一邊對照：每顆按鈕在做什麼、螢幕上每個東西是什麼意思、ATK、LFO、DTN 這些縮寫代表什麼。不用接上 FM-1，也不用開 editor。
 
-- **說明欄**（寬螢幕在右邊、手機在下面，不會蓋住面板）：
-  - **螢幕說明**：跟著螢幕目前的頁面，解釋這一頁在做什麼，以及 KNOB 1–4 每個欄位的意思和縮寫全名。
-  - **剛剛按的**：最後按的按鈕或旋鈕，點按和按住分別做什麼。
-  - **名詞與縮寫**：140 多個合成器名詞和 SLOOP 3 縮寫，可以搜尋。
+網頁裡跑的是 **真正的 SLOOP 3 韌體**（v3.4.4，M-VAVE FM-1 的開源韌體，作者 [isod89](https://github.com/isod89/sloop3-fm1)），編譯成 WebAssembly，放在照原廠硬體配置的 FM-1 面板上：按鈕可以按住、旋鈕可以轉、27 鍵可以彈，螢幕、燈號和聲音都是韌體即時產生的。
 
-- 先按「開機（含聲音）」。按著滑鼠＝按住按鈕；右鍵或 Shift＋點＝把按鈕鎖住，用來按組合鍵（例如 SAVE＋白鍵）。觸控螢幕可以多指按。
+### 怎麼用
+
+先按「開機（含聲音）」。右上角可以切換 **中文 / English**。
+
+**看懂螢幕**
+- 滑鼠移到螢幕上的任何東西，那個位置會被框起來，旁邊浮出半透明說明。說明層不吃點擊，不會擋到按鈕。觸控螢幕用點的。
+- 滑到右側的說明，會畫一條線指到螢幕上的位置。
+
+**右側說明欄**（寬螢幕在右邊、手機在下面，不會蓋住面板）
+- **螢幕說明**：跟著螢幕目前的頁面，解釋這一頁在做什麼、KNOB 1–4 每個欄位（含縮寫全名），以及畫面上的其他東西（BPM、LOOP / SONG、pattern 方塊、步數格、最下面一行，還有怎麼改）。
+- **剛剛按的**：最後按的按鈕或旋鈕，點按和按住分別做什麼。
+- **名詞與縮寫**：140 多個合成器名詞和 SLOOP 3 縮寫。螢幕上現在出現的字排在最前面，也可以搜尋。
+
+**操作**
+- 按著滑鼠＝按住按鈕。
+- 組合鍵：可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）右上角有一顆「鎖」。點它，那個鍵就一直按著，再去點其他鍵，例如鎖住 SAVE 再點白鍵 1。點「放」或「全部放開」就放開。右鍵或 Shift＋點也能鎖住。
 - 旋鈕：滾輪或上下拖曳。MASTER 是音量。
-- 電腦鍵盤：下排 `Z`…`/` 是 F3–A4 白鍵、`S D F H J L ;` 黑鍵；上排 `Q`–`Y` 是 B4–G5、`2 3 4 6` 黑鍵。空白鍵＝PLAY，Enter＝REC。
-- 專案和音色存在瀏覽器（IndexedDB），下次打開還在；「清除存檔」回到剛刷好韌體的狀態。
+- 電腦鍵盤：
+  - 下排 `Z`…`/` 是 F3–A4 白鍵，`S D F H J L ;` 是黑鍵
+  - 上排 `Q`–`Y` 是 B4–G5，`2 3 4 6` 是黑鍵
+  - 空白鍵＝PLAY，Enter＝REC
+- 專案和音色存在這個瀏覽器（IndexedDB），下次打開還在。「清除存檔」會回到剛刷好韌體的狀態。
 
-## 怎麼做的
+### 怎麼做的
 
 SLOOP 3 的原始碼裡有一個給自動測試用的「PC twin」（`host/`）：同一份 `fw/main.c` 跑在模擬的 FM-1 硬體上。這個 repo 把那層硬體（`host/hal.c`）改寫成 WebAssembly 版（`wasm/hal_wasm.c`），韌體本身不改：
 
-- 用 clang 編成 `wasm32`，再用 binaryen 的 Asyncify 讓韌體的無窮主迴圈可以在每個時間片交還給網頁。
+- 用 clang 編成 `wasm32`，再用 binaryen 的 Asyncify，讓韌體的無窮主迴圈可以在每個時間片交還給網頁。
 - 螢幕是韌體畫進的 240×240 RGB565 緩衝；燈號、按鈕、鍵盤、7 個編碼器、MASTER 電位器都接到網頁上。
 - 聲音是韌體算好的 44.1 kHz 立體聲，由音訊回呼推進模擬時間。
-- 快閃記憶體 1 MB 照原樣模擬（樣本庫放在 0x49400），存檔寫回 IndexedDB。
+- 1 MB 快閃記憶體照原樣模擬（樣本庫放在 0x49400），存檔寫回 IndexedDB。
+- 說明文字在 `help.js`（中文）和 `help_en.js`（英文），整理自韌體原始碼（`fw/main.c`、`app/ui.c`、`app/engdesc.c`）與官方指南。
 
-## 建置
+### 建置
 
 ```sh
 git clone --recursive https://github.com/TingyuHuang/sloop3-fm1-online-manual
@@ -37,8 +53,63 @@ cd sloop3-fm1-online-manual
 ./build.sh        # 需要 clang + wasm-ld（LLVM 18+）、python3、node/npm
 ```
 
-`sloop3-fm1/` 是上游原始碼的 submodule，固定在 v3.4.4（commit `c49c4b9`）。產出的 `fw.wasm` 和 `index.html` 就是整個網站，任何靜態主機都能放（GitHub Pages：Settings → Pages → Deploy from branch → `main` / root）。
+`sloop3-fm1/` 是上游原始碼的 submodule，固定在 v3.4.4（commit `c49c4b9`）。`index.html`、`help.js`、`help_en.js`、`fw.wasm` 就是整個網站，任何靜態主機都能放（GitHub Pages：Settings → Pages → Deploy from branch → `main` / root）。
 
-## 授權
+### 授權
 
 GPL-3.0，與 SLOOP 3 相同。SLOOP 3 © isod89；m-bootloader、M-Flasher 等工具屬於各自的作者。這不是 M-VAVE 或 isod89 的官方產品，行為可能和實機有些微差異（沒有 USB MIDI、電池固定顯示 85%）。
+
+---
+
+## English
+
+**A learning aid for synth beginners using the FM-1 with SLOOP 3.** It does not replace SLOOP 3, its online editor or the real unit. Keep it open next to your FM-1 and follow along: what each button does, what everything on the screen means, and what abbreviations like ATK, LFO and DTN stand for. No FM-1 or editor connection is needed.
+
+The page runs the **real SLOOP 3 firmware** (v3.4.4, the open-source firmware for the M-VAVE FM-1 by [isod89](https://github.com/isod89/sloop3-fm1)), compiled to WebAssembly, on an FM-1 panel laid out like the factory hardware. Buttons can be held, knobs turned and the 27 keys played; the screen, lights and sound all come from the firmware in real time.
+
+### How to use it
+
+Press "Power on (with sound)" first. Switch **中文 / English** with the button at the top.
+
+**Reading the screen**
+- Hover over anything on the screen: it is outlined and a see-through note appears beside it. The note ignores clicks, so it never blocks the buttons. On touch screens, tap.
+- Hover over an explanation in the side panel and a line points to its place on the screen.
+
+**Side panel** (right on wide screens, below on phones; it never covers the panel)
+- **Screen guide**: follows the page on the screen and explains what it does, every KNOB 1–4 field (with the abbreviation spelled out), and everything else on the screen (BPM, LOOP / SONG, the pattern box, the step cells, the bottom line, and how to change them).
+- **Last pressed**: what the last button or knob does when tapped and when held.
+- **Terms and abbreviations**: over 140 synth terms and SLOOP 3 abbreviations. Words on the screen right now are listed first; you can also search.
+
+**Playing**
+- Holding the mouse button holds the button.
+- Combos: buttons with a hold function (FX, SEL, EDIT, GLO, HOME, SAVE, ARP, SEQ, REC, OCT) have a small lock dot. Click it and the button stays held, then click other buttons or keys, e.g. lock SAVE and click white key 1. Click the dot again or "Release all" to let go. Right-click or Shift+click also locks a button.
+- Knobs: mouse wheel or drag up/down. MASTER is the volume.
+- Computer keyboard:
+  - bottom row `Z`…`/` are white keys F3–A4, `S D F H J L ;` black keys
+  - top row `Q`–`Y` are B4–G5, `2 3 4 6` black keys
+  - Space = PLAY, Enter = REC
+- Projects and sounds are saved in this browser (IndexedDB) and are still there next time. "Erase saves" returns to a freshly flashed state.
+
+### How it works
+
+The SLOOP 3 source includes a "PC twin" (`host/`) for automated tests: the same `fw/main.c` running on simulated FM-1 hardware. This repo ports that hardware layer (`host/hal.c`) to WebAssembly (`wasm/hal_wasm.c`) without changing the firmware:
+
+- Compiled with clang to `wasm32`, then binaryen's Asyncify lets the firmware's endless main loop hand control back to the page every time slice.
+- The screen is the firmware's 240×240 RGB565 buffer; the lights, buttons, keys, 7 encoders and the MASTER pot are wired to the page.
+- Sound is the firmware's 44.1 kHz stereo output; the audio callback drives simulated time.
+- The 1 MB flash is simulated as is (sample bank at 0x49400); saves are written back to IndexedDB.
+- The help text lives in `help.js` (Chinese) and `help_en.js` (English), compiled from the firmware source (`fw/main.c`, `app/ui.c`, `app/engdesc.c`) and the official guide.
+
+### Building
+
+```sh
+git clone --recursive https://github.com/TingyuHuang/sloop3-fm1-online-manual
+cd sloop3-fm1-online-manual
+./build.sh        # needs clang + wasm-ld (LLVM 18+), python3, node/npm
+```
+
+`sloop3-fm1/` is the upstream source as a submodule, pinned to v3.4.4 (commit `c49c4b9`). `index.html`, `help.js`, `help_en.js` and `fw.wasm` are the whole site and can go on any static host (GitHub Pages: Settings → Pages → Deploy from branch → `main` / root).
+
+### License
+
+GPL-3.0, like SLOOP 3. SLOOP 3 © isod89; m-bootloader, M-Flasher and other tools belong to their authors. This is not an official M-VAVE or isod89 product, and it may differ slightly from the real unit (no USB MIDI, battery always shows 85%).
