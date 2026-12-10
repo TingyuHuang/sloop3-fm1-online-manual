@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SLOOP 3 線上 FM-1</title>
+<title>SLOOP 3 Online FM-1</title>
 <meta name="claude:search" content="在瀏覽器裡跑真正的 SLOOP 3 韌體的 M-VAVE FM-1 模擬器，面板照原廠硬體配置。旁邊的說明欄會跟著螢幕目前的頁面，解釋每個欄位的意思和剛按的按鈕，不會擋到操作。像一台可以在網頁上玩、還附中文說明的口袋合成器。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -91,7 +91,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 </style></head>
 <body>
 <header>
- <h1>SLOOP 3 線上 FM-1</h1>
+ <h1>SLOOP 3 Online FM-1</h1>
  <div class="bar">
   <button class="tog" id="boot" data-t="boot">重新開機</button>
   <button class="tog" id="rescue" data-t="rescue">開機按住 OCT−（RESCUE）</button>
@@ -116,6 +116,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 <p class="foot" data-t="foot"></p>
 <script src="help.js"></script>
 <script src="help_en.js"></script>
+<script src="keys.js"></script>
 <script>{
 const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SLOOP_HELP;
 
@@ -134,7 +135,7 @@ const TX={zh:{
  knobTurn:n=>`調螢幕底部第 ${n} 個轉盤，意思見上面的螢幕說明。`,held:'（按住）',press:'點',hold:'按住',
  lock:'鎖',unlock:'放',lockT:b=>`鎖住 ${b}（一直按著）`,lockA:b=>`鎖住 ${b}，讓它一直按著`,unhold:'全部放開',
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
- title:'SLOOP 3 線上 FM-1'
+ title:'SLOOP 3 Online FM-1'
 },en:{
  boot:'Restart',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
  now:'<h2>Screen guide</h2><p class="k2">After power-on, this follows the page on the screen and explains every field.</p>',
@@ -149,7 +150,7 @@ const TX={zh:{
  knobTurn:n=>`Knob ${n} under the screen; see the screen guide above for its meaning.`,held:' (held)',press:'Press',hold:'Hold',
  lock:'🔒',unlock:'✓',lockT:b=>`Lock ${b} (keep it held)`,lockA:b=>`Lock ${b} so it stays held`,unhold:'Release all',
  holding:l=>`Held: <b>${l}</b>  now click other buttons for the combo`,white:n=>`White key ${n}`,black:n=>`Black key ${n}`,panel:'FM-1 panel',scr:'SLOOP 3 screen',
- title:'SLOOP 3 online FM-1'
+ title:'SLOOP 3 Online FM-1'
 }};
 let LANG=(()=>{try{const v=localStorage.getItem('sloop3-lang');if(v)return v}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
 const t=(k,...a)=>{const v=TX[LANG][k];return typeof v==='function'?v(...a):v};
@@ -224,8 +225,10 @@ const fit=()=>{const s=Math.min(1,stage.clientWidth/1420);dev.style.transform=`s
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lastUi='';
 function readUi(){const p=ex.w_ui(),b=new Uint8Array(mem.buffer,p,512);let n=b.indexOf(0);const s=new TextDecoder().decode(b.subarray(0,n<0?512:n));return s}
+function readTiles(){const p=ex.w_tiles(),b=new Uint8Array(mem.buffer,p,560);let n=b.indexOf(0);return new TextDecoder().decode(b.subarray(0,n<0?560:n))}
+const KS=window.SLOOP_KEYS;let curK=null;
 function renderNow(){
- if(!ex)return;const s=readUi();if(s===lastUi)return;lastUi=s;
+ if(!ex)return;const s=readUi(),ts=readTiles();if(s+ts===lastUi)return;lastUi=s+ts;
  const a=s.split('\t'),u={page:a[0],name:a[1],title:a[2],trk:+a[3],eng:a[4],sound:a[5]};
  const kn=a.slice(6).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]});
  const pg=H.pageOf(u),pd=H.pageText(pg);if(pg==='SPLASH')return;
@@ -235,13 +238,15 @@ function renderNow(){
  if(pg==='ENGINE')h+=`<p class="k2">${t('engine')}${esc(u.eng)}</p>`;
  const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f" data-r="k${i}"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}${g[1]?'（'+esc(g[1])+'）':''}</i>`:''}${esc(d||t('noDesc'))}</div></div>`}).join('');
  h+=rows?`<div class="fields">${rows}</div>`:`<p class="k2">${t('noFields')}</p>`;
- const PT=H.parts(u,pg),pt=PT&&PT.list;if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b],j)=>`<dt data-r="p${j}">${esc(a)}</dt><dd data-r="p${j}">${esc(b)}</dd>`).join('')}</dl>`;
+ const PT=H.parts(u,pg),pt=PT&&PT.list,KT=KS.parse(ts);curK=KS.kind(u,pg);
+ if(curK&&pt&&(+u.page===1||+u.page===23)){const tt=KS.title(curK,KT,LANG);if(tt)pt[0]=[tt[0],tt[1],pt[0][2]]}if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b],j)=>`<dt data-r="p${j}">${esc(a)}</dt><dd data-r="p${j}">${esc(b)}</dd>`).join('')}</dl>`;
  regions={};
  if(PT){pt.forEach((e,j)=>regions['p'+j]=e[2]);
   const lab=kn.map(([l])=>!!l.trim()),nl=lab.filter(Boolean).length;
   if(PT.knobs||PT.rows)kn.forEach((_,c)=>{if(!lab[c])return;const r=PT.rows?[[0,46+50*c,240,50]]:[[c*60,PT.knobs[0],60,PT.knobs[1]]];
    if(PT.big)r.push(nl===1?[0,74,240,124]:[c&1?120:0,74+(c&2?62:0),120,62]);regions['k'+c]=r})}
  regText={};kn.forEach(([l,v],i)=>{if(l.trim())regText['k'+i]=[`KNOB ${i+1}：${l} ${v}`,H.field(pg,u.eng,l)||'']});if(pt)pt.forEach(([a,b],j)=>regText['p'+j]=[a,b]);
+ if(curK&&PT&&(+u.page===1||+u.page===12)){const rr=KS.rects(curK,curK==='MIX'?5:0);for(const id in rr){const st=(id[0]==='b'?KT.b:KT.w)[+id.slice(1)];if(!st||st[0]===6||(!st[1]&&curK!=='STEPS'))continue;const tx=KS.tileText(curK,id,KT,LANG);if(tx){regions['t'+id]=[rr[id]];regText['t'+id]=tx}}}
  $('#now').innerHTML=h;$('#now').dataset.live=1;
  /* 收集畫面上出現的字，名詞表把它們排最前面 */
  const seen=new Set(),tryT=t=>{t=(t||'').trim();if(!t)return;const k=gkey(t);if(k)seen.add(k)};
@@ -381,6 +386,7 @@ function ctlTip(el){
   if(n.startsWith('KNOB')){const k='k'+(+n.slice(-1)-1),tx=regText[k];ttl=tx?tx[0]:n;body=tx?tx[1]:t('knobTurn',n.slice(-1))}
   else{ttl=`${n}　${FULL[n]||''}`;body=KN[n]||''}}
  else if(el.classList.contains('pin')){ttl=t('lockT',BN[+el.dataset.pin]);body=''}
+ else if(el.classList.contains('k')){if(!ex||!curK)return;const r=KS.key(curK,el.classList.contains('b'),+(el.dataset.wk||el.dataset.bk)-1,KS.parse(readTiles()),LANG);if(!r)return;ttl=r[0];body=r[1]}
  if(!ttl)return;
  const r=el.getBoundingClientRect(),sb=scrBox(),leftSide=r.right<=sb.left+4;
  tip.style.maxWidth=leftSide?Math.max(180,sb.left-16)+'px':'';
@@ -389,8 +395,8 @@ function ctlTip(el){
  let x=leftSide?8:Math.min(Math.max(sb.right+8,r.left),innerWidth-w-8),y=r.bottom+10;
  if(y+h>innerHeight-8)y=Math.max(8,r.top-h-10);
  tip.style.left=x+'px';tip.style.top=y+'px'}
-dev.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.bt,.kn,.pin');if(!el||el===ctlEl)return;ctlEl=el;clearTimeout(ctlT);ctlT=setTimeout(()=>ctlTip(el),250)});
-dev.addEventListener('pointerout',e=>{const el=e.target.closest('.bt,.kn,.pin');if(!el)return;if(e.relatedTarget&&el.contains(e.relatedTarget))return;clearTimeout(ctlT);ctlEl=null;tip.style.display='none'});
+dev.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.bt,.kn,.pin,.k');if(!el||el===ctlEl)return;ctlEl=el;clearTimeout(ctlT);ctlT=setTimeout(()=>ctlTip(el),250)});
+dev.addEventListener('pointerout',e=>{const el=e.target.closest('.bt,.kn,.pin,.k');if(!el)return;if(e.relatedTarget&&el.contains(e.relatedTarget))return;clearTimeout(ctlT);ctlEl=null;tip.style.display='none'});
 cv.addEventListener('pointermove',e=>{const k=hitAt(e.clientX,e.clientY);if(k)showTip(k);else clearHL()});
 cv.addEventListener('pointerdown',e=>{const k=hitAt(e.clientX,e.clientY);if(k)showTip(k)});
 cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clearHL()});

@@ -1,4 +1,4 @@
-# SLOOP 3 線上 FM-1 · SLOOP 3 online FM-1
+# SLOOP 3 Online FM-1
 
 **線上版 / Live:** https://tingyuhuang.github.io/sloop3-fm1-online-manual/
 
@@ -70,8 +70,8 @@ The SLOOP 3 source includes a "PC twin" (`host/`) for automated tests: the same 
   Sound is the firmware's 44.1 kHz stereo output; the audio callback drives simulated time.
 - 1 MB 快閃記憶體照原樣模擬（樣本庫放在 0x49400），存檔寫回 IndexedDB。<br>
   The 1 MB flash is simulated as is (sample bank at 0x49400); saves are written back to IndexedDB.
-- 說明文字在 `help.js`（中文）和 `help_en.js`（英文），整理自韌體原始碼（`fw/main.c`、`app/ui.c`、`app/engdesc.c`）與官方指南。<br>
-  The help text lives in `help.js` (Chinese) and `help_en.js` (English), compiled from the firmware source (`fw/main.c`, `app/ui.c`, `app/engdesc.c`) and the official guide.
+- 說明文字在 `help.js`（中文）和 `help_en.js`（英文），整理自韌體原始碼（`fw/main.c`、`app/ui.c`、`app/engdesc.c`）與官方指南。按住功能鈕時每個黑白鍵的作用在 `keys.js`（中英文都在裡面）。<br>
+  The help text lives in `help.js` (Chinese) and `help_en.js` (English), compiled from the firmware source (`fw/main.c`, `app/ui.c`, `app/engdesc.c`) and the official guide. What each key does while a function button is held is in `keys.js` (both languages).
 
 ## 建置 · Building
 
@@ -81,9 +81,9 @@ cd sloop3-fm1-online-manual
 ./build.sh        # 需要 / needs: clang + wasm-ld (LLVM 18+), python3, node/npm
 ```
 
-`sloop3-fm1/` 是上游原始碼的 submodule，固定在 v3.4.4（commit `c49c4b9`）。`index.html`、`help.js`、`help_en.js`、`fw.wasm` 就是整個網站，任何靜態主機都能放（GitHub Pages：Settings → Pages → Deploy from branch → `main` / root）。
+`sloop3-fm1/` 是上游原始碼的 submodule，固定在 v3.4.4（commit `c49c4b9`）。`index.html`、`help.js`、`help_en.js`、`keys.js`、`fw.wasm` 就是整個網站，任何靜態主機都能放（GitHub Pages：Settings → Pages → Deploy from branch → `main` / root）。
 
-`sloop3-fm1/` is the upstream source as a submodule, pinned to v3.4.4 (commit `c49c4b9`). `index.html`, `help.js`, `help_en.js` and `fw.wasm` are the whole site and can go on any static host (GitHub Pages: Settings → Pages → Deploy from branch → `main` / root).
+`sloop3-fm1/` is the upstream source as a submodule, pinned to v3.4.4 (commit `c49c4b9`). `index.html`, `help.js`, `help_en.js`, `keys.js` and `fw.wasm` are the whole site and can go on any static host (GitHub Pages: Settings → Pages → Deploy from branch → `main` / root).
 
 ## 授權 · License
 

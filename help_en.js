@@ -182,7 +182,7 @@ const PARTS = {
  } ,
  LAYER: [
   ['Big title and small text', 'The name of this layer (or page), e.g. STEPS, MIX; the small text is a hint or the current state. LOCK at top right = this layer is locked (press HOME while holding to lock / unlock).'],
-  ['16 tiles', 'One per white key: top left is white key 1, counting right and down to white key 16 at bottom right. Each tile says what that key does; lit = selected or on, white frame = playing.']
+  ['16 tiles', 'One per white key: top left is white key 1, counting right and down to white key 16 at bottom right. Each tile says what that key does; lit = selected or on, white frame = playing.\n\nHover a tile (or a key on the keyboard) to see what that key does in this layer.']
  ],
  PUNCH: [
   ['Big title and small text', 'The PUNCH performance-effect layer, with a hint.'],
