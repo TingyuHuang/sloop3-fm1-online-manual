@@ -393,6 +393,14 @@ function applyLang(){
  $('#stat').textContent=t(statKey)+statExtra;paintLatch();lastUi='';if(ex)renderNow();
  if($('#last').dataset.live&&lastShown)showLast(...lastShown);glist($('#gq').value);
 }
+/* 中英兩種文字取較寬的那個當固定寬度，切換語言時上排不會移動 */
+function lockWidths(){
+ const items=[[$('h1'),'title'],[$('#boot'),'boot'],[$('#rescue'),'rescue'],[$('#wipe'),'wipe'],[$('#lang'),'langBtn']];
+ items.forEach(([el,k])=>{el.style.minWidth='';el.style.display=el.tagName==='H1'?'inline-block':'';const keep=el.textContent;let w=0;
+  for(const L of ['zh','en']){el.textContent=TX[L][k];w=Math.max(w,el.getBoundingClientRect().width)}
+  if(k==='wipe')for(const L of ['zh','en']){el.textContent=TX[L].wipe2;w=Math.max(w,el.getBoundingClientRect().width)}
+  el.textContent=keep;el.style.minWidth=Math.ceil(w)+'px';if(el.tagName!=='H1')el.style.textAlign='center'})}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(lockWidths);addEventListener('resize',()=>requestAnimationFrame(lockWidths));
 $('#lang').onclick=()=>{LANG=LANG==='en'?'zh':'en';try{localStorage.setItem('sloop3-lang',LANG)}catch(e){}applyLang()};
 applyLang();
 boot({}).catch(err=>setStat('fail',err.message));
