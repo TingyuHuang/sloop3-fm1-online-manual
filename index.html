@@ -4,254 +4,259 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SLOOP 3 線上 FM-1</title>
-<meta name="claude:search" content="在瀏覽器裡跑真正的 SLOOP 3 韌體的 M-VAVE FM-1 模擬器。照實機佈局的面板上可以按住按鈕、轉旋鈕、彈 27 鍵，螢幕與聲音都是韌體即時產生；按鈕放開會跳出小視窗說明那顆鈕的頁面和按住功能。像一台可以在網頁上玩的口袋合成器。">
+<meta name="claude:search" content="在瀏覽器裡跑真正的 SLOOP 3 韌體的 M-VAVE FM-1 模擬器，面板照原廠硬體配置。旁邊的說明欄會跟著螢幕目前的頁面，解釋每個欄位的意思和剛按的按鈕，不會擋到操作。像一台可以在網頁上玩、還附中文說明的口袋合成器。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 摸得到的機器，提示短、像旁邊有人小聲提醒
-   IDEA: FM-1 本體：炭黑機身、白絲印、左旋鈕 / 中螢幕 / 右四鈕、兩排六鍵、27 鍵
-   PICTURE: 整台機器就是畫面；螢幕是真的 SLOOP 3 韌體畫出來的
-   COLOUR and TYPE: 紙白 / 夜黑底，機身炭黑，LED 用韌體給的亮度；Archivo 絲印，Noto Sans TC 提示
-   LAYOUT: 一行標題與開關，機器滿寬等比縮放，提示卡浮在右下 */
-:root{color-scheme:light dark;--bg:light-dark(#ecebe6,#0f1012);--ink:light-dark(#17181b,#e9e8e4);--mute:light-dark(#5d5f66,#a3a5ab);--card:light-dark(#fffefb,#1b1c20);--rule:light-dark(#dad8d0,#30323a)}
+/* VOICE: 摸得到的機器，旁邊有人小聲解釋螢幕上每一格
+   IDEA: 原廠 FM-1：米白機身、深灰橡膠鍵模組、黑色滾花旋鈕、細字等寬絲印
+   PICTURE: 整台機器照實機比例；螢幕、燈號、聲音都是韌體產生
+   COLOUR and TYPE: 米白 #efebe4 機身、#3c4047 模組；Share Tech Mono 絲印，Noto Sans TC 說明
+   LAYOUT: 寬螢幕機器在左、說明欄在右；窄螢幕說明欄在機器下方，永遠不蓋住面板 */
+:root{color-scheme:light dark;--bg:light-dark(#e4e1db,#111214);--ink:light-dark(#17181b,#e9e8e4);--mute:light-dark(#5d5f66,#a3a5ab);--card:light-dark(#fbfaf7,#1b1c20);--rule:light-dark(#d6d3cb,#30323a);--acc:#e5412d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(16px,3vw,36px) max(4vw,12px)}
-.wrap{max-width:1100px;margin:0 auto}
-h1{font:800 clamp(26px,4vw,40px)/1.1 Archivo,"Noto Sans TC",sans-serif;margin:0 0 6px;text-wrap:balance}
-.lede{color:var(--mute);margin:0 0 12px;max-width:74ch}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.tog{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 15px "Noto Sans TC",sans-serif;cursor:pointer}
-.tog[aria-pressed=true]{background:#17181b;border-color:#17181b;color:#fff}
-:root[data-theme=dark] .tog[aria-pressed=true]{background:#e9e8e4;color:#17181b}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tog[aria-pressed=true]{background:#e9e8e4;color:#17181b}}
-.tog.go{background:#e5412d;border-color:#e5412d;color:#fff;font-weight:700}
-#stat{font-size:14px;color:var(--mute)}
+header{padding:14px max(2vw,12px) 8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,"Noto Sans TC",sans-serif;margin:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tog{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 14px "Noto Sans TC",sans-serif;cursor:pointer}
+#stat{font-size:13px;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16px;padding:0 max(2vw,12px) 16px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 #stage{position:relative;width:100%}
-#dev{position:absolute;left:0;top:0;width:960px;height:570px;transform-origin:0 0;background:linear-gradient(#26272c,#1a1b1f);border-radius:28px;box-shadow:0 30px 50px -30px #000c,inset 0 1px 0 #ffffff1f,inset 0 -3px 0 #0006;color:#ecebe6;user-select:none;-webkit-user-select:none;touch-action:none}
-.silk{position:absolute;font:700 11px Archivo,sans-serif;letter-spacing:.04em;text-align:center;color:#d8d7d2;pointer-events:none}
-.kn{position:absolute;width:64px;height:64px;border-radius:50%;border:0;padding:0;cursor:ns-resize;background:radial-gradient(circle at 35% 28%,#686b73,#2a2c31 68%);box-shadow:0 4px 0 #000a,inset 0 1px 0 #ffffff30;touch-action:none}
-.kn::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#f2f1ec;transform-origin:2px 25px;transform:rotate(var(--r,0deg))}
-.kn.s{width:56px;height:56px}.kn.s::after{transform-origin:2px 21px;height:13px}
-.kn.pot{background:radial-gradient(circle at 35% 28%,#8a8d94,#3a3c42 68%)}
-.bt{position:absolute;height:40px;border:0;border-radius:9px;cursor:pointer;background:#33353b;color:#ecebe6;font:700 13px Archivo,sans-serif;box-shadow:0 4px 0 #000b,inset 0 1px 0 #ffffff22;touch-action:none}
-.bt.dn{transform:translateY(3px);box-shadow:0 1px 0 #000b,inset 0 1px 0 #ffffff22}
-.bt.latch{outline:2px dashed #ffd24a;outline-offset:2px}
-.bt i{position:absolute;right:8px;top:8px;width:7px;height:7px;border-radius:50%;background:#55575e}
-.bt.l1 i{background:#8b6a3c}.bt.l2 i{background:#c48b3d}.bt.l3 i{background:#f0a94a}.bt.l4 i{background:#ffcf6b;box-shadow:0 0 8px #ffcf6b}
-.kn:focus-visible,.bt:focus-visible,.wk:focus-visible,.bk:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#scrw{position:absolute;left:348px;top:22px;width:264px;height:264px;border-radius:14px;background:#000;border:3px solid #3a3c43;padding:9px}
-#scr{width:240px;height:240px;display:block;image-rendering:pixelated;background:#000}
-#kb{position:absolute;left:40px;top:420px;width:880px;height:132px}
-.wk{position:absolute;top:0;height:132px;border:0;border-radius:0 0 6px 6px;background:linear-gradient(#f7f6f1,#e3e1da);box-shadow:inset -1px 0 0 #aaa8a0,0 3px 0 #0007;cursor:pointer;padding:0;touch-action:none}
-.bk{position:absolute;top:0;height:80px;border:0;border-radius:0 0 4px 4px;background:linear-gradient(#2b2c30,#0e0f11);box-shadow:0 3px 0 #000c;cursor:pointer;z-index:2;padding:0;touch-action:none}
-.wk.dn{background:linear-gradient(#dfe9f5,#c7d6e8)}.bk.dn{background:linear-gradient(#3a4c62,#1d2836)}
-.wk u,.bk u{position:absolute;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:transparent}
-.wk u{bottom:24px}.bk u{bottom:8px}
-.wk.l1 u,.bk.l1 u{background:#6a9cd855}.wk.l2 u,.bk.l2 u{background:#6a9cd8aa}.wk.l3 u,.bk.l3 u{background:#7fb4f0}.wk.l4 u,.bk.l4 u{background:#a9d2ff;box-shadow:0 0 10px #a9d2ff}
-.wk b{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:700 10px Archivo,sans-serif;color:#7b7a74}
-#cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:28px;background:#0009;z-index:5}
-#cover button{font:800 22px Archivo,"Noto Sans TC",sans-serif;padding:18px 28px;border-radius:16px;border:0;background:#e5412d;color:#fff;cursor:pointer;box-shadow:0 6px 0 #8f2116}
-#pop{position:fixed;z-index:9;right:14px;bottom:14px;width:min(400px,calc(100vw - 28px));max-height:min(60vh,520px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:16px;box-shadow:0 24px 60px -20px #0009;padding:16px 18px 14px}
-#pop[hidden]{display:none}
-#pop h2{font:800 20px/1.2 Archivo,"Noto Sans TC",sans-serif;margin:0 34px 4px 0}
-#pop .k{font-size:13px;color:var(--mute);margin:0 0 8px}
-#pop p{margin:0 0 8px;font-size:15px}
-#pop dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:6px 0 0;font-size:14px}
-#pop dt{font:700 13px Archivo,"Noto Sans TC",sans-serif;white-space:nowrap;padding-top:1px}
-#pop dd{margin:0}
-#pop h3{font:700 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:12px 0 0;border-top:1px solid var(--rule);padding-top:8px}
-#x{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 26px;margin-top:22px;font-size:15px}
-.how h2{font:700 17px "Noto Sans TC",sans-serif;margin:0 0 4px}
-.how p{margin:0;color:var(--mute)}
-kbd{font:600 13px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--card)}
-.foot{color:var(--mute);font-size:14px;margin-top:20px}.foot a{color:inherit}
+#dev{position:absolute;left:0;top:0;width:1420px;height:820px;transform-origin:0 0;border-radius:64px;background:linear-gradient(#f4f1eb,#e8e4dc);box-shadow:0 30px 60px -30px #0008,inset 0 2px 0 #fff,inset 0 -4px 0 #0000001a;user-select:none;-webkit-user-select:none;touch-action:none}
+.silk{position:absolute;font:400 21px "Share Tech Mono",ui-monospace,monospace;letter-spacing:.04em;color:#5d5f63;text-align:center;pointer-events:none;white-space:nowrap}
+.kn{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:0;padding:0;cursor:ns-resize;touch-action:none;
+ background:radial-gradient(circle at 50% 50%,#26272a 0 52%,transparent 53%),repeating-conic-gradient(#121314 0 7deg,#3a3c40 7deg 14deg);box-shadow:0 6px 8px -3px #0007,0 0 0 2px #0002}
+.kn::after{content:"";position:absolute;left:50%;top:6px;width:5px;height:22px;margin-left:-2.5px;border-radius:3px;background:#efeee9;transform-origin:2.5px 30px;transform:rotate(var(--r,0deg))}
+.kn.dot::after{width:6px;height:6px;margin-left:-3px;top:12px;transform-origin:3px 24px;background:#bdbcb6}
+.mod{position:absolute;background:#3c4047;border-radius:26px;box-shadow:inset 0 2px 4px #0006,0 1px 0 #fff}
+.bt{position:absolute;width:76px;height:64px;margin:-32px 0 0 -38px;border:0;border-radius:14px;cursor:pointer;background:linear-gradient(#50545c,#464a51);color:#6f737b;font:700 17px Archivo,sans-serif;letter-spacing:.02em;box-shadow:0 5px 0 #2b2e33,inset 0 1px 0 #ffffff1a;touch-action:none}
+.bt.oct{width:112px;height:56px;margin:-28px 0 0 -56px}
+.bt.dn{transform:translateY(4px);box-shadow:0 1px 0 #2b2e33,inset 0 1px 0 #ffffff1a}
+.bt.l1{color:#9a9ea6}.bt.l2{color:#c4c7cc}.bt.l3{color:#e6e7ea}.bt.l4{color:#fff;text-shadow:0 0 10px #fff,0 0 2px #fff}
+.bt.latch{outline:3px dashed #ffd24a;outline-offset:3px}
+.kn:focus-visible,.bt:focus-visible,.k:focus-visible{outline:3px solid #2a7fff;outline-offset:4px}
+#bez{position:absolute;left:383px;top:57px;width:324px;height:300px;border-radius:40px;background:#0b0b0c;box-shadow:inset 0 0 0 3px #222,0 2px 0 #fff}
+#scr{position:absolute;left:42px;top:30px;width:240px;height:240px;image-rendering:pixelated;background:#000;border-radius:6px}
+.k{position:absolute;border:0;padding:0;cursor:pointer;border-radius:34px;background:linear-gradient(#53575f,#474b52);box-shadow:0 6px 0 #2b2e33,inset 0 1px 0 #ffffff1a;touch-action:none}
+.k.w{width:66px;height:128px;margin-left:-33px}
+.k.b{width:66px;height:118px;margin-left:-33px}
+.k i{position:absolute;left:50%;top:22px;width:8px;height:56px;margin-left:-4px;border-radius:4px;background:#3a3d43;box-shadow:inset 0 1px 2px #0008}
+.k.w i{top:30px;height:62px}
+.k em{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:700 13px Archivo,sans-serif;color:#62666e;font-style:normal}
+.k.dn{transform:translateY(4px);box-shadow:0 2px 0 #2b2e33}
+.k.l1 i{background:#7d8189}.k.l2 i{background:#a8acb3}.k.l3 i{background:#d6d8dc}.k.l4 i{background:#fff;box-shadow:0 0 12px #fff}
+#cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:64px;background:#0000002e;z-index:5}
+#cover button{font:800 30px Archivo,"Noto Sans TC",sans-serif;padding:24px 40px;border-radius:20px;border:0;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 8px 0 #8f2116}
+/* 說明欄 */
+aside{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+@media(max-width:900px){aside{position:static;max-height:none}}
+aside h2{font:800 20px/1.25 Archivo,"Noto Sans TC",sans-serif;margin:0 0 4px}
+aside .k2{font-size:13px;color:var(--mute);margin:0 0 6px}
+aside p{margin:0 0 8px;font-size:15px}
+.fields{display:grid;gap:8px;margin:10px 0 4px}
+.f{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 10px;font-size:14.5px;line-height:1.45}
+.f b{grid-row:span 2;width:20px;height:20px;border-radius:50%;margin-top:2px}
+.f strong{font:700 14px Archivo,"Noto Sans TC",sans-serif}
+.f strong span{font-weight:500;color:var(--mute);margin-left:6px}
+.f div{color:var(--ink)}
+.sec{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
+.sec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:6px 0 0;font-size:14px}
+.sec dt{font:700 13px Archivo,"Noto Sans TC",sans-serif;white-space:nowrap}
+.sec dd{margin:0}
+.how{font-size:14px;color:var(--mute)}
+.gx{display:block;font-style:normal;color:var(--mute);font-size:13px}
+#gq{width:100%;min-height:44px;font:16px "Noto Sans TC",sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);margin:4px 0 6px}
+#gd{max-height:320px;overflow:auto}
+#gd dt{color:var(--ink)}#gd dd{color:var(--mute)}
+.how p{margin:0 0 6px;font-size:14px}
+kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 4px;background:var(--card)}
+.foot{color:var(--mute);font-size:13px;padding:0 max(2vw,12px) 24px;max-width:1100px}.foot a{color:inherit}
 </style></head>
 <body>
-<div class="band"><div class="wrap">
-<h1>SLOOP 3 線上 FM-1</h1>
-<p class="lede">螢幕、燈號和聲音都來自真正的 SLOOP 3 v3.4.4 韌體，編譯成 WebAssembly 在你的瀏覽器裡跑。按鈕可以真的「按住」，所以點按和按住的功能都跟實機一樣。</p>
-<div class="bar">
- <button class="tog" id="tips" aria-pressed="true">提示小視窗：開</button>
- <button class="tog" id="boot">重新開機</button>
- <button class="tog" id="rescue">開機按住 OCT−（RESCUE）</button>
- <button class="tog" id="wipe">清除存檔，回到原廠</button>
- <span id="stat">載入韌體中…</span>
-</div>
-<div id="stage"><div id="dev" role="application" aria-label="FM-1 面板">
- <div id="scrw"><canvas id="scr" width="240" height="240" aria-label="SLOOP 3 螢幕"></canvas></div>
- <div id="cover"><button id="power">開機（含聲音）</button></div>
-</div></div>
-<div class="how">
- <div><h2>按住與組合鍵</h2><p>按著滑鼠就是按住。要按組合鍵（例如 SAVE ＋ 白鍵），在按鈕上<b>右鍵</b>或 <kbd>Shift</kbd>＋點，它會鎖在按下狀態（黃色虛框），再點一次放開。手機和觸控螢幕可以直接多指按。</p></div>
- <div><h2>旋鈕</h2><p>在旋鈕上滾滑鼠滾輪，或按住往上 / 往下拖。MASTER 是音量。ALGORITHM 換軌、PRESETS 換音色、SELECT 翻頁。</p></div>
- <div><h2>電腦鍵盤</h2><p>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 的白鍵，<kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>H</kbd><kbd>J</kbd><kbd>L</kbd><kbd>;</kbd> 是黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>6</kbd> 是黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p></div>
- <div><h2>存檔</h2><p>你在裡面存的專案和音色會留在這個瀏覽器，下次打開還在。「清除存檔」會回到剛刷好韌體的狀態。</p></div>
-</div>
-<p class="foot">SLOOP 3 是 isod89 寫的開源韌體（GPL-3.0），原始碼在 <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>。這個網頁跑的是它未經修改的 fw/main.c、聲音引擎與介面程式碼，配上改寫自它的 PC 模擬器（host/hal.c）的瀏覽器版硬體層；本頁的原始碼與建置方式在 <a href="https://github.com/TingyuHuang/sloop3-fm1-online">github.com/TingyuHuang/sloop3-fm1-online</a>，同樣以 GPL-3.0 釋出。這不是官方產品，可能和實機有些微差異（例如沒有 USB MIDI、電池固定 85%）。按鈕說明取自 SLOOP 3 官方指南（docs/GUIDE.md）。</p>
-</div></div>
-<div id="pop" hidden role="dialog" aria-live="polite"><button id="x" aria-label="關閉">×</button><div id="pc"></div></div>
+<header>
+ <h1>SLOOP 3 線上 FM-1</h1>
+ <div class="bar">
+  <button class="tog" id="boot">重新開機</button>
+  <button class="tog" id="rescue">開機按住 OCT−（RESCUE）</button>
+  <button class="tog" id="wipe">清除存檔，回到原廠</button>
+  <span id="stat">載入韌體中…</span>
+ </div>
+</header>
+<main>
+ <div id="stage"><div id="dev" role="application" aria-label="FM-1 面板">
+  <div id="bez"><canvas id="scr" width="240" height="240" aria-label="SLOOP 3 螢幕"></canvas></div>
+  <div id="cover"><button id="power">開機（含聲音）</button></div>
+ </div></div>
+ <aside aria-live="polite">
+  <div id="now"><h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p></div>
+  <div id="last" class="sec"><h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p></div>
+  <div class="sec" id="gl"><h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上看到看不懂的字，在這裡找。</p><input id="gq" type="search" placeholder="輸入縮寫或中文，例如 ATK、濾波" aria-label="搜尋名詞"><dl id="gd"></dl></div>
+  <div class="sec how">
+   <p><b>按住與組合鍵：</b>按著滑鼠就是按住。要按組合鍵（例如 SAVE＋白鍵），在按鈕上<b>右鍵</b>或 <kbd>Shift</kbd>＋點會鎖住（黃色虛框），再點一次放開。觸控螢幕可以多指按。</p>
+   <p><b>旋鈕：</b>滾輪或上下拖曳。</p>
+   <p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p>
+   <p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>
+  </div>
+ </aside>
+</main>
+<p class="foot">SLOOP 3 是 isod89 寫的開源韌體（GPL-3.0），原始碼在 <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>。這個網頁跑的是它未經修改的 fw/main.c、聲音引擎與介面程式碼，配上改寫自它的 PC 模擬器（host/hal.c）的瀏覽器版硬體層；本頁的原始碼與建置方式在 <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>，同樣以 GPL-3.0 釋出。這不是官方產品，可能和實機有些微差異（沒有 USB MIDI、電池固定 85%）。欄位說明整理自韌體原始碼與官方指南。</p>
+<script src="help.js"></script>
 <script>{
-const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage');
-/* ---------- 說明資料（SLOOP 3 官方指南） ---------- */
-const PG={
- FX:[['FX','各軌送效果量','DST CHO DLY REV'],['FILTER','本軌濾波器'],['SLICER','節奏切片器，畫出 16 步'],['INSERT','插入式效果'],['INSERT 2','插入式效果第二頁'],['DLY','共用延遲'],['REV · CHO','共用殘響與和聲']],
- SEL:[['SEL','調性、音階、量化、和弦','ROOT SCL QNT CHORD'],['SEL 2','移調、撥弦（ms，負值由高往下）、聲部進行','TRN STRUM VLEAD']],
- ENV:[['ENV','包絡'],['ENV DEST','包絡的調變目標']],
- LFO:[['LFO','低頻振盪器'],['LFO 2','LFO 第二頁'],['LFO DEST','LFO 的調變目標']],
- EDIT:[['OSC（EDIT 1 · 2）','音色引擎參數，依演算法而定（螢幕顯示 OSC 1/6 起）'],['FILTER','類比式濾波器 ANALOG'],['VOICE','發聲數、滑音、優先','VCE GLD GLMOD PRIO'],['VOICE 2','微調、走音、聲像、靜音','TRIM DTUNE PAN MUTE'],['SOUNDS','依類別選音色：白鍵選用、黑鍵試聽','CAT PAGE MOVE FAV']],
- EDITd:[['DRUMS','鼓格狀編輯：黑鍵選鼓聲、白鍵是 16 步；OCT−/+ 翻頁；按住 OCT+ 開擊點設定表','SOUND STEP HIT LEVEL'],['KIT','鼓組 16 pad；PRESETS 換鼓組'],['SOUND','每個鼓聲的音高、長短、音量','TUNE DEC LEVEL']],
- ARP:[['ARP','琶音器'],['ARP 2','琶音器第二頁']],
- SEQ:[['NOTES','鋼琴捲簾：鍵寫入此步；PRESETS 縮放；按住 OCT+ 開音符設定表','STEP NOTE LEN FORCE'],['PATTERN','pattern 長度、速率、搖擺、音長','LEN DIV SWG GATE'],['SONG','歌曲排列']],
- SEQd:[['DRUMS','鼓格狀編輯','SOUND STEP HIT LEVEL'],['KIT','鼓組'],['SOUND','每個鼓聲的 TUNE DEC LEVEL'],['PATTERN','pattern 設定','LEN DIV SWG GATE'],['SONG','歌曲排列']],
- GLO:[['GLOBAL','速度（KNOB 1）、搖擺、節拍器','BPM SWING CLICK'],['MASTER','總輸出'],['SYSTEM','系統'],['DRUMS','鼓的整體設定'],['TEXTURE · TEXTURE 2','質感效果'],['MIDI · MIDI 2','MIDI 設定'],['REC','錄音中換軌 STOP / KEEP；從 NOTE 或 CLICK 開始']],
- HOME:[['TRACKS','主畫面','SWING LEVEL STEPS PAN'],['視覺化','在 TRACKS 再點 HOME；SELECT 換 6 種風格']],
- SAVE:[['SONG 1/3','（在主畫面點）pattern 排在鍵上'],['SONG 2/3','歌曲逐行'],['PROJECT 3/3','存、新、載入；會丟資料時多轉一格','SAVE NEW LOAD'],['PRESETS · USER · PATTERNS · TOOLS','（在音色頁點）自存音色 32 格、pattern 存取、清序列 / 初始化']]
+const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SLOOP_HELP;
+/* ---------- 按鈕說明 ---------- */
+const BT={
+ FX:['點：效果頁（FX、FILTER、SLICER、INSERT、DLY、REV/CHO），再點翻頁。','按住＋任一鍵：即時效果（punch-in），按著才作用；按住時點 HOME 鎖住這一層。'],
+ SEL:['點：調性 / 和弦頁（SEL、SEL 2）。','按住＋鍵：把歌曲的調設成那個音；旋鈕調 CHORD、SCALE、KEYS、TRANSP。'],
+ ENV:['點：包絡頁（ENV、ENV DEST）。',''], LFO:['點：LFO 頁（LFO、LFO 2、LFO DEST）。',''],
+ EDIT:['點：音色引擎頁（OSC…VOICE、SOUNDS）；鼓軌是 DRUMS 格狀 / KIT / SOUND。','按住＋鍵：清掉那個音的音符；＋OCT− 復原、＋OCT+ 重做。'],
+ GLO:['點：整體設定頁（GLOBAL 速度、MASTER、SYSTEM、DRUMS、TEXTURE、MIDI、REC）。','按住：MIX 混音層，鍵 1–5 靜音、6–10 獨奏；＋F#3＝MIDI LEARN。'],
+ HOME:['點：回主畫面；在主畫面再點＝視覺化。','按住：白鍵 1 OPEN、3 NEW、5 SAVE；按住 0.7 秒放開＝設定選單。'],
+ SAVE:['點（主畫面）：SONG 與 PROJECT 頁；點（音色頁）：USER、PATTERNS、TOOLS。','按住＋白鍵 1–8：切 pattern（長按 1.5 秒＝存進去並存專案）；13 LOOP/SONG、14 SONG REC、15 本軌 / 全部、16 SONG 畫面。'],
+ ARP:['點：琶音器頁（ARP、ARP 2）。','按住＋按住鍵：以 RATE 連打（roll）。'],
+ SEQ:['點：鋼琴捲簾 NOTES、PATTERN、SONG；鼓軌是 DRUMS 格狀等。','按住：步驟層；再按住某一步可編輯那一步。'],
+ PLAY:['點：開始 / 停止所有軌（song 模式播整首）。','開機時按住：m-bootloader 選單（實機）。'],
+ REC:['點：播放中＝錄音開 / 關；停止中＝待錄（REC READY）；空專案＝自由錄。','按住 2 秒：清除這一軌（EDIT＋OCT− 救回）。'],
+ 'OCT−':['點：合成器軌降八度；鼓格狀頁翻頁。','按住：鼓軌輕擊；EDIT＋OCT−＝復原；開機時按住＝RESCUE。'],
+ 'OCT+':['點：合成器軌升八度；鼓格狀頁翻頁。','按住：NOTES / DRUMS 頁開設定表；鼓軌重擊；EDIT＋OCT+＝重做。']
 };
-const HD={
- FX:['Punch-in 效果層','按住 FX 再按住任一鍵，效果只在按著時作用（27 鍵各一種）。按住 FX 時點 HOME 可鎖住這一層。','FILTER DUST DUCK TRK FILT'],
- SEL:['調性 / 和弦層','按一個鍵設定歌曲的調。','CHORD SCALE KEYS TRANSPOSE'],
- EDIT:['清除層','按鍵清掉那個音的音符（鼓：那個鼓聲）。＋OCT− 復原、＋OCT+ 重做；鼓軌＋黑鍵進 MUTE 模式。','SHIFT LENGTH TRANSPOSE'],
- ARP:['連打層','按住某鍵以 RATE 連打，錄音時寫成 ratchet。','RATE'],
- SEQ:['步驟層','旋鈕調本軌音色 / 音、速率、搖擺、長度；再按住某一步可編輯那一步。','SOUND/NOTE DIV SWING LENGTH'],
- GLO:['MIX 混音層','鍵 1–5 靜音、6–10 獨奏，之後是 FILL、BAR、TAP 16 與速度；ALGORITHM 選軌。GLO＋F#3＝MIDI LEARN。','LVL PAN DLY REV'],
- SAVE:['Pattern / 歌曲層','白鍵 1–8：下一小節切到該 pattern（連點＝串接）；長按 1.5 秒＝存進去並存專案。鍵 13 LOOP/SONG、14 SONG REC、15 本軌 / 全部、16 SONG 畫面。'],
- HOME:['專案鍵 / 設定選單','按住時白鍵 1 OPEN、3 NEW、5 SAVE。按住 0.7 秒放開後是設定選單（SCREEN LIGHTS AUDIO SEQ SYSTEM），SELECT 切分區、HOME 關閉。'],
- REC:['清除這一軌','按住 2 秒清除目前這一軌；EDIT＋OCT− 救回。'],
- 'OCT−':['OCT− 按住','鼓軌彈奏時按住＝輕擊。EDIT 按住＋OCT−＝復原。開機時按住＝RESCUE。'],
- 'OCT+':['OCT+ 按住','NOTES / DRUMS 頁：開音符或擊點設定表（SLIDE/RATCHET、NUDGE、FILL、MOVE、COPY、DELETE）。鼓軌彈奏時按住＝重擊。']
-};
-const TAP={PLAY:'開始 / 停止所有軌（song 模式播整首）。',REC:'播放中：錄音開 / 關。停止中：REC READY（KNOB 4 可設 QUANT OFF）。空專案：自由錄，第一個音開始，在最後一小節後的「1」再按 REC 做成 loop。','OCT−':'合成器軌降八度；鼓格狀頁翻頁。','OCT+':'合成器軌升八度；鼓格狀頁翻頁。'};
-const KN={MASTER:'總音量。',SELECT:'剛點的那顆功能鈕的上一頁 / 下一頁；SOUNDS 翻頁；視覺化換風格；選單切分區。',PRESETS:'換本軌音色並跳出 SOUNDS（4 秒後自動關）；鼓軌換鼓組；NOTES 縮放。',ALGORITHM:'選軌 1–5：1–4 合成器，5 鼓。','KNOB 1':'螢幕底部第 1 個轉盤（主畫面：SWING）。','KNOB 2':'第 2 個轉盤（主畫面：本軌 LEVEL）。','KNOB 3':'第 3 個轉盤（主畫面：本軌 STEPS）。','KNOB 4':'第 4 個轉盤（主畫面：本軌 PAN）。'};
-/* ---------- 面板 ---------- */
+const FULL={FX:'Effects，效果',SEL:'Select，調性與和弦',ENV:'Envelope，包絡',LFO:'Low Frequency Oscillator，低頻振盪器',EDIT:'Edit，音色編輯',GLO:'Global，整體設定',HOME:'Home，主畫面',SAVE:'Save，存檔與歌曲',ARP:'Arpeggiator，琶音器',SEQ:'Sequencer，音序器',PLAY:'Play / Stop，播放與停止',REC:'Record，錄音','OCT−':'Octave down，降八度','OCT+':'Octave up，升八度',MASTER:'Master volume，總音量',SELECT:'Select，翻頁',PRESETS:'Presets，音色',ALGORITHM:'Algorithm（SLOOP 3 拿來選軌）'};
+const KN={MASTER:'總音量（類比電位器）。',SELECT:'剛點的那顆功能鈕的上一頁 / 下一頁；SOUNDS 翻頁；視覺化換風格；選單切分區。',PRESETS:'換本軌音色並跳出 SOUNDS（4 秒後自動關）；鼓軌換鼓組；NOTES 縮放。',ALGORITHM:'選軌 1–5：1–4 合成器，5 鼓。'};
+const KC=['#4aa3ff','#3fd07a','#ffd24a','#ff8a3d'];
+/* ---------- 面板（照原廠配置，座標取自實機照片） ---------- */
 const add=h=>dev.insertAdjacentHTML('beforeend',h);
 const ENC={SELECT:0,ALGORITHM:1,'KNOB 1':2,'KNOB 2':3,'KNOB 3':4,'KNOB 4':5,PRESETS:6};
-const knob=(id,x,y,s,c)=>add(`<button class="kn${s?' s':''}${c||''}" data-k="${id}" style="left:${x}px;top:${y}px" aria-label="${id}"></button><span class="silk" style="left:${x-20}px;top:${y+(s?60:68)}px;width:${(s?56:64)+40}px">${id}</span>`);
-knob('MASTER',40,34,0,' pot');knob('SELECT',144,34);knob('PRESETS',40,136);knob('ALGORITHM',144,136);
-[['KNOB 1',668,40],['KNOB 2',772,40],['KNOB 3',668,144],['KNOB 4',772,144]].forEach(([n,x,y])=>knob(n,x,y,1));
+const knob=(id,x,y,lab,cls)=>add(`<span class="silk" style="left:${x-80}px;top:${y-76}px;width:160px">${lab}</span><button class="kn ${cls||'dot'}" data-k="${id}" style="left:${x}px;top:${y}px" aria-label="${id}"></button>`);
+knob('MASTER',145,112,'MASTER','');knob('SELECT',290,112,'SELECT');knob('PRESETS',140,245,'PRESETS');knob('ALGORITHM',287,245,'ALGORITHM');
+[800,953,1105,1256].forEach((x,i)=>knob('KNOB '+(i+1),x,118,'KNOB'+(i+1)));
+add('<div class="mod" style="left:100px;top:322px;width:218px;height:66px;border-radius:18px"></div>');
+add('<div class="mod" style="left:762px;top:212px;width:548px;height:178px"></div>');
+add('<div class="mod" style="left:64px;top:432px;width:1300px;height:300px;border-radius:44px"></div>');
 const BN=['OCT−','OCT+','FX','SEL','ENV','LFO','EDIT','GLO','HOME','SAVE','ARP','SEQ','PLAY','REC'];
-const bt=(i,x,y,w)=>add(`<button class="bt" data-b="${i}" style="left:${x}px;top:${y}px;width:${w}px" aria-label="${BN[i]}">${BN[i]==='PLAY'?'PLAY/STOP':BN[i]}<i></i></button>`);
-bt(0,248,70,80);bt(1,248,150,80);
-for(let i=0;i<6;i++){bt(2+i,40+i*150,302,130);bt(8+i,40+i*150,356,130)}
-const kb=document.createElement('div');kb.id='kb';dev.appendChild(kb);
-const W=['F','G','A','B','C','D','E'],ww=880/16;let wh='',bh='',kid=0;const KX=[];
-for(let i=0;i<16;i++){const n=W[i%7];KX.push(['w',i]);wh+=`<button class="wk" data-n="${kid}" style="left:${i*ww}px;width:${ww}px" aria-label="${n}"><u></u><b>${i+1}</b></button>`;kid++;
- if(i<15&&n!=='B'&&n!=='E'){bh+=`<button class="bk" data-n="${kid}" style="left:${(i+1)*ww-ww*.32}px;width:${ww*.64}px" aria-label="${n}#"><u></u></button>`;kid++}}
-kb.innerHTML=wh+bh;
-const keyEl=[...dev.querySelectorAll('[data-n]')].sort((a,b)=>a.dataset.n-b.dataset.n);
-const btnEl=[...dev.querySelectorAll('.bt')].sort((a,b)=>a.dataset.b-b.dataset.b);
-const fit=()=>{const s=Math.min(1,stage.clientWidth/960);dev.style.transform=`scale(${s})`;stage.style.height=570*s+'px'};new ResizeObserver(fit).observe(stage);fit();
-/* ---------- 提示卡 ---------- */
-const pop=$('#pop'),pc=$('#pc');let tips=true;
-const dl=a=>a.length?'<dl>'+a.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')+'</dl>':'';
-const show=h=>{if(!tips)return;pc.innerHTML=h;pop.hidden=false};
-$('#x').onclick=()=>pop.hidden=true;
-const pgList=b=>{const a=PG[b];if(!a)return '';const d=PG[b+'d'];
- const f=l=>dl(l.map(([n,u,k])=>[n,u+(k?`<br><span style="color:var(--mute)">旋鈕：${k}</span>`:'')]));
- return `<h3>點按：${b} 的頁面（再點或轉 SELECT 往下翻）</h3>`+(d?'<p class="k">合成器軌（1–4）</p>'+f(a)+'<p class="k" style="margin-top:8px">鼓軌（5）</p>'+f(d):f(a))};
-function tipBtn(name,held){
- const h=HD[name];
- if(held&&h){show(`<h2>${name}：${h[0]}</h2><p class="k">你剛剛按住了 ${name}</p><p>${h[1]}</p>${h[2]?dl([['按住時旋鈕',h[2]]]):''}${PG[name]?pgList(name):''}`);return}
- if(TAP[name]){show(`<h2>${name}</h2><p class="k">點按</p><p>${TAP[name]}</p>${h?`<h3>按住</h3><p>${h[1]}</p>`:''}`);return}
- show(`<h2>${name}</h2>${pgList(name)}${h?`<h3>按住 ${name}：${h[0]}</h3><p>${h[1]}</p>${h[2]?dl([['按住時旋鈕',h[2]]]):''}`:''}`);
+const bt=(i,x,y,c)=>add(`<button class="bt ${c||''}" data-b="${i}" style="left:${x}px;top:${y}px" aria-label="${BN[i]}">${BN[i]==='OCT−'?'OCT-':BN[i]}</button>`);
+bt(0,154,355,'oct');bt(1,263,355,'oct');
+const BX=[821,906,992,1077,1161,1246];
+for(let i=0;i<6;i++){bt(2+i,BX[i],258);bt(8+i,BX[i],342)}
+const WX=[115,194,276,358,437,516,598,677,756,838,917,996,1078,1156,1235,1314];
+const BKX=[161,240,319,476,555,713,792,873,1028,1107,1265];
+const BKL=['OP1','OP2','OP3','OP4','OP5','OP6','PIT','GLO','MONO','POLY',''];
+const WID=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26],BID=[1,3,5,8,10,13,15,17,20,22,25];
+WX.forEach((x,i)=>add(`<button class="k w" data-n="${WID[i]}" style="left:${x}px;top:586px" aria-label="白鍵 ${i+1}"><i></i></button>`));
+BKX.forEach((x,i)=>add(`<button class="k b" data-n="${BID[i]}" style="left:${x}px;top:452px" aria-label="黑鍵 ${i+1}"><i></i><em>${BKL[i]}</em></button>`));
+[3,5,7,9].forEach(i=>{const x=(WX[i]+WX[i+1])/2;});
+const keyEl=[];dev.querySelectorAll('[data-n]').forEach(e=>keyEl[+e.dataset.n]=e);
+const btnEl=[];dev.querySelectorAll('.bt').forEach(e=>btnEl[+e.dataset.b]=e);
+const fit=()=>{const s=Math.min(1,stage.clientWidth/1420);dev.style.transform=`scale(${s})`;stage.style.height=820*s+'px'};new ResizeObserver(fit).observe(stage);fit();
+/* ---------- 說明欄 ---------- */
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lastUi='';
+function readUi(){const p=ex.w_ui(),b=new Uint8Array(mem.buffer,p,512);let n=b.indexOf(0);const s=new TextDecoder().decode(b.subarray(0,n<0?512:n));return s}
+function renderNow(){
+ if(!ex)return;const s=readUi();if(s===lastUi)return;lastUi=s;
+ const a=s.split('\t'),u={page:a[0],name:a[1],title:a[2],trk:+a[3],eng:a[4],sound:a[5]};
+ const kn=a.slice(6).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]});
+ const pg=H.pageOf(u),pd=H.PAGE[pg];if(pg==='SPLASH')return;
+ const shown=u.name||u.title||'';
+ let h=`<h2>${esc(pd?pd[0]:shown||'畫面')}</h2><p class="k2">第 ${u.trk+1} 軌 · ${esc(u.eng)}${u.sound?' · '+esc(u.sound):''}${shown&&pd&&!pd[0].includes(shown)?' · 螢幕：'+esc(shown):''}</p>`;
+ if(pd&&pd[1])h+=`<p>${esc(pd[1])}</p>`;
+ if(pg==='ENGINE')h+=`<p class="k2">目前引擎：${esc(u.eng)}</p>`;
+ const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}（${esc(g[1])}）</i>`:''}${esc(d||'（這一格的說明還沒整理）')}</div></div>`}).join('');
+ h+=rows?`<div class="fields">${rows}</div>`:'<p class="k2">這一頁沒有旋鈕欄位。</p>';
+ $('#now').innerHTML=h;
 }
+function showLast(name,held){
+ let h;
+ if(KN[name])h=`<h2 style="font-size:17px">${esc(name)}</h2><p class="k2">${esc(FULL[name]||'')}</p><p>${esc(KN[name])}</p>`;
+ else if(name.startsWith('KNOB'))h=`<h2 style="font-size:17px">${esc(name)}</h2><p>調螢幕底部第 ${name.slice(-1)} 個轉盤，意思見上面的螢幕說明。</p>`;
+ else{const b=BT[name];if(!b)return;h=`<h2 style="font-size:17px">${esc(name)}${held?'（按住）':''}</h2><p class="k2">${esc(FULL[name]||'')}</p><dl><dt>點</dt><dd>${esc(b[0].replace(/^點[^：]*：?/,'')||b[0])}</dd>${b[1]?`<dt>按住</dt><dd>${esc(b[1].replace(/^按住[^：]*：?/,'')||b[1])}</dd>`:''}</dl>`}
+ $('#last').innerHTML=h;
+}
+const gd=$('#gd');function glist(q){q=(q||'').trim().toLowerCase();const r=Object.entries(H.G).filter(([k,[e,z,x]])=>!q||(k+' '+e+' '+z+' '+x).toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));
+ gd.innerHTML=r.map(([k,[e,z,x]])=>`<dt>${esc(k)}</dt><dd><b>${esc(z)}</b>　${esc(e)}${x?'<br>'+esc(x):''}</dd>`).join('')||'<dd>找不到，換個字試試。</dd>'}
+glist('');$('#gq').addEventListener('input',e=>glist(e.target.value));
 /* ---------- 韌體 ---------- */
-let ex,mem,DATA,ay=0,started=false,ended=0,haveFlash=0,btn=0,latch=0,keys=0,keyLatch=0,actx=null,proc=null,rd=0,lastT=0,gen=-1;
+let ex,mem,DATA,ay=0,started=false,ended=0,haveFlash=0,btn=0,latch=0,keys=0,proc=null,actx=null,rd=0,lastT=0,gen=-1;
 const env={js_yield(){if(ay===2){ex.asyncify_stop_rewind();ay=0;return}ex.asyncify_start_unwind(DATA);ay=1},js_log(){},js_end(c){ended=c||-1}};
-function run(us){ if(ended||!ex)return; ex.w_budget(us);
+function run(us){if(ended||!ex)return;ex.w_budget(us);
  if(!started){started=true;ex.w_main(haveFlash)}else{ex.asyncify_start_rewind(DATA);ay=2;ex.w_main(haveFlash)}
- if(ay===1){ex.asyncify_stop_unwind();ay=0} }
-const push=()=>{if(ex){ex.w_btn(btn|latch);ex.w_keys(keys|keyLatch)}};
-/* 存檔：IndexedDB */
+ if(ay===1){ex.asyncify_stop_unwind();ay=0}}
+const push=()=>{if(ex){ex.w_btn(btn|latch);ex.w_keys(keys)}};
 const DB=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('sloop3-fm1',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
 async function loadFlash(){try{const d=await DB();return await new Promise(ok=>{const q=d.transaction('f').objectStore('f').get('flash');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
-async function saveFlash(){try{const d=await DB();const copy=new Uint8Array(mem.buffer,ex.w_flash(),1<<20).slice();d.transaction('f','readwrite').objectStore('f').put(copy,'flash')}catch(e){}}
+async function saveFlash(){try{if(!ex)return;const d=await DB();const copy=new Uint8Array(mem.buffer,ex.w_flash(),1<<20).slice();d.transaction('f','readwrite').objectStore('f').put(copy,'flash')}catch(e){}}
 async function wipeFlash(){try{const d=await DB();await new Promise(ok=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete('flash');t.oncomplete=ok;t.onerror=ok})}catch(e){}}
 let wasmBytes=null;
 async function boot(opt){
- ended=0;started=false;ay=0;rd=0;gen=-1;
+ ended=0;started=false;ay=0;rd=0;gen=-1;lastUi='';
  if(!wasmBytes){const r=await fetch('fw.wasm');if(!r.ok)throw new Error('fw.wasm '+r.status);wasmBytes=await r.arrayBuffer()}
  const {instance}=await WebAssembly.instantiate(wasmBytes,{env});ex=instance.exports;mem=ex.memory;DATA=ex.w_ay();
  const saved=opt&&opt.fresh?null:await loadFlash();haveFlash=0;
  if(saved&&saved.length===1<<20){new Uint8Array(mem.buffer,ex.w_flash(),1<<20).set(saved);haveFlash=1}
- btn=0;keys=0;latch=opt&&opt.rescue?1:0;keyLatch=0;push();ex.w_pot(pot);
- lastT=performance.now();
- $('#stat').textContent=haveFlash?'已載入你上次的存檔':'原廠狀態';
+ btn=0;keys=0;latch=opt&&opt.rescue?1:0;push();ex.w_pot(pot);paintLatch();
+ lastT=performance.now();$('#stat').textContent=haveFlash?'已載入你上次的存檔':'原廠狀態';
  if(opt&&opt.rescue)setTimeout(()=>{latch=0;push();paintLatch()},1500);
 }
-/* 時間：有聲音時由音訊回呼推進，否則照真實時間 */
-function tick(){
- if(ex&&!ended){const now=performance.now();
-  if(!proc){const us=Math.min(100000,(now-lastT)*1000);if(us>500)run(us);rd=ex.w_ring_w()}
-  lastT=now;
-  if(ex.w_flash_dirty()){clearTimeout(tick.sv);tick.sv=setTimeout(saveFlash,1500)}}
-}
+function tick(){if(ex&&!ended){const now=performance.now();
+ if(!proc){const us=Math.min(100000,(now-lastT)*1000);if(us>500)run(us);rd=ex.w_ring_w()}
+ lastT=now;if(ex.w_flash_dirty()){clearTimeout(tick.sv);tick.sv=setTimeout(saveFlash,1500)}}}
 setInterval(tick,10);
 function startAudio(){
- try{actx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:44100})}catch(e){actx=new (window.AudioContext||window.webkitAudioContext)()}
- const ratio=44117.647/actx.sampleRate;
- proc=actx.createScriptProcessor(1024,0,2);let frac=0;
+ const AC=window.AudioContext||window.webkitAudioContext;try{actx=new AC({sampleRate:44100})}catch(e){actx=new AC()}
+ const ratio=44117.647/actx.sampleRate;proc=actx.createScriptProcessor(1024,0,2);let frac=0;
  proc.onaudioprocess=e=>{const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),n=L.length;
   if(!ex||ended){L.fill(0);R.fill(0);return}
-  const need=Math.ceil(n*ratio)+2;let guard=0;
-  while(ex.w_ring_w()-rd<need+2048&&guard++<40)run(3000);
-  const N=ex.w_ring_n(),ring=new Float32Array(mem.buffer,ex.w_ring(),N*2);
-  if(ex.w_ring_w()-rd>N-2048)rd=ex.w_ring_w()-4096;
-  for(let i=0;i<n;i++){const p=rd%N;L[i]=ring[p*2];R[i]=ring[p*2+1];frac+=ratio;while(frac>=1){frac-=1;rd++}}
- };
+  const need=Math.ceil(n*ratio)+2;let g=0;while(ex.w_ring_w()-rd<need+2048&&g++<40)run(3000);
+  const N=ex.w_ring_n(),ring=new Float32Array(mem.buffer,ex.w_ring(),N*2);if(ex.w_ring_w()-rd>N-2048)rd=ex.w_ring_w()-4096;
+  for(let i=0;i<n;i++){const p=rd%N;L[i]=ring[p*2];R[i]=ring[p*2+1];frac+=ratio;while(frac>=1){frac-=1;rd++}}};
  proc.connect(actx.destination);actx.resume&&actx.resume();
 }
-/* 畫面與燈號 */
 const cv=$('#scr'),cx=cv.getContext('2d'),img=cx.createImageData(240,240),px=new Uint32Array(img.data.buffer);
 const lut=new Uint32Array(65536);for(let v=0;v<65536;v++){const r=(v>>11)<<3|(v>>13),g=((v>>5)&63)<<2|((v>>9)&3),b=(v&31)<<3|((v>>2)&7);lut[v]=0xff000000|b<<16|g<<8|r}
-let ledPrev='';
-function frame(){
+let ledPrev='',uiT=0;
+function frame(t){
  if(ex){const g=ex.w_lcd_gen();if(g!==gen){gen=g;const a=new Uint16Array(mem.buffer,ex.w_lcd(),57600);for(let i=0;i<57600;i++)px[i]=lut[a[i]];cx.putImageData(img,0,0)}
   const led=new Uint8Array(mem.buffer,ex.w_led(),41),lv=new Uint8Array(mem.buffer,ex.w_lvl(),41),gl=new Uint8Array(mem.buffer,ex.w_glow(),41);
   let s='';for(let i=0;i<41;i++)s+=led[i]?4:lv[i]?lv[i]:gl[i]?1:0;
-  if(s!==ledPrev){ledPrev=s;for(let i=0;i<41;i++){const el=i<14?btnEl[i]:keyEl[i-14];if(!el)continue;el.classList.remove('l1','l2','l3','l4');if(+s[i])el.classList.add('l'+s[i])}}}
+  if(s!==ledPrev){ledPrev=s;for(let i=0;i<41;i++){const el=i<14?btnEl[i]:keyEl[i-14];if(!el)continue;el.classList.remove('l1','l2','l3','l4');if(+s[i])el.classList.add('l'+s[i])}}
+  if(t-uiT>120){uiT=t;renderNow()}}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 /* ---------- 輸入 ---------- */
-const downAt={};
-function bDown(i){simAt['b'+i]=ex?ex.w_time_us():0;btn|=1<<i;btnEl[i].classList.add('dn');downAt[i]=performance.now();push();if(!pop.hidden&&tips)pop.hidden=true}
-const simAt={};const later=(t0,min,fn)=>{const f=()=>{if(!ex||ex.w_time_us()-t0>=min)fn();else setTimeout(f,8)};f()};
-function bUp(i){if(!(btn&1<<i))return;const held=performance.now()-downAt[i]>450;later(simAt['b'+i],90000,()=>{btn&=~(1<<i);btnEl[i].classList.remove('dn');push()});tipBtn(BN[i],held)}
+const downAt={},simAt={};
+const later=(t0,min,fn)=>{const f=()=>{if(!ex||ex.w_time_us()-t0>=min)fn();else setTimeout(f,8)};f()};
+function bDown(i){simAt['b'+i]=ex?ex.w_time_us():0;btn|=1<<i;btnEl[i].classList.add('dn');downAt[i]=performance.now();push()}
+function bUp(i){if(!(btn&1<<i))return;const held=performance.now()-downAt[i]>450;later(simAt['b'+i],90000,()=>{btn&=~(1<<i);btnEl[i].classList.remove('dn');push()});showLast(BN[i],held)}
 const paintLatch=()=>btnEl.forEach((e,i)=>e.classList.toggle('latch',!!(latch&1<<i)));
 function kDown(n){simAt['k'+n]=ex?ex.w_time_us():0;keys|=1<<n;keyEl[n].classList.add('dn');push()}
 function kUp(n){later(simAt['k'+n],40000,()=>{keys&=~(1<<n);keyEl[n].classList.remove('dn');push()})}
-dev.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('.bt');if(b){latch^=1<<b.dataset.b;paintLatch();push();if(latch&1<<b.dataset.b)tipBtn(BN[b.dataset.b],true)}});
+dev.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('.bt');if(b){latch^=1<<b.dataset.b;paintLatch();push();if(latch&1<<b.dataset.b)showLast(BN[b.dataset.b],true)}});
 const ptr={};
 dev.addEventListener('pointerdown',e=>{
  const b=e.target.closest('.bt'),k=e.target.closest('[data-n]'),n=e.target.closest('.kn');
  if(b){if(e.button===2)return;if(e.shiftKey){latch^=1<<b.dataset.b;paintLatch();push();return}e.preventDefault();b.setPointerCapture(e.pointerId);ptr[e.pointerId]={b:+b.dataset.b};bDown(+b.dataset.b)}
  else if(k){e.preventDefault();k.releasePointerCapture&&k.releasePointerCapture(e.pointerId);ptr[e.pointerId]={k:+k.dataset.n};kDown(+k.dataset.n)}
- else if(n){e.preventDefault();n.setPointerCapture(e.pointerId);ptr[e.pointerId]={n,y:e.clientY,acc:0,moved:false}}
-});
+ else if(n){e.preventDefault();n.setPointerCapture(e.pointerId);ptr[e.pointerId]={n,y:e.clientY,acc:0,moved:false}}});
 dev.addEventListener('pointermove',e=>{const p=ptr[e.pointerId];if(!p)return;
  if(p.k!==undefined){const t=document.elementFromPoint(e.clientX,e.clientY),k=t&&t.closest&&t.closest('[data-n]');if(k&&+k.dataset.n!==p.k){kUp(p.k);p.k=+k.dataset.n;kDown(p.k)}}
- if(p.n){const s=dev.getBoundingClientRect().width/960;p.acc+=(p.y-e.clientY)/s;p.y=e.clientY;const st=p.n.dataset.k==='MASTER'?4:10;while(Math.abs(p.acc)>=st){const d=Math.sign(p.acc);p.acc-=d*st;p.moved=true;turn(p.n,d)}}});
-const end=e=>{const p=ptr[e.pointerId];if(!p)return;delete ptr[e.pointerId];if(p.b!==undefined)bUp(p.b);if(p.k!==undefined)kUp(p.k);if(p.n&&!p.moved)show(`<h2>${p.n.dataset.k}</h2><p class="k">旋鈕：滾輪或上下拖曳</p><p>${KN[p.n.dataset.k]}</p>`)};
+ if(p.n){const s=dev.getBoundingClientRect().width/1420;p.acc+=(p.y-e.clientY)/s;p.y=e.clientY;const st=p.n.dataset.k==='MASTER'?5:12;while(Math.abs(p.acc)>=st){const d=Math.sign(p.acc);p.acc-=d*st;p.moved=true;turn(p.n,d)}}});
+const end=e=>{const p=ptr[e.pointerId];if(!p)return;delete ptr[e.pointerId];if(p.b!==undefined)bUp(p.b);if(p.k!==undefined)kUp(p.k);if(p.n)showLast(p.n.dataset.k)};
 dev.addEventListener('pointerup',end);dev.addEventListener('pointercancel',end);
 let pot=700,rot={};
-function turn(el,d){const id=el.dataset.k;rot[id]=(rot[id]||0)+d*(id==='MASTER'?6:15);
+function turn(el,d){const id=el.dataset.k;
  if(id==='MASTER'){pot=Math.max(0,Math.min(1023,pot+d*16));if(ex)ex.w_pot(pot);el.style.setProperty('--r',(pot/1023*300-150)+'deg')}
- else{el.style.setProperty('--r',rot[id]+'deg');if(ex)ex.w_enc(ENC[id],d)}}
-dev.addEventListener('wheel',e=>{const n=e.target.closest('.kn');if(!n)return;e.preventDefault();turn(n,e.deltaY<0?1:-1)},{passive:false});
+ else{rot[id]=(rot[id]||0)+d*15;el.style.setProperty('--r',rot[id]+'deg');if(ex)ex.w_enc(ENC[id],d)}}
+dev.addEventListener('wheel',e=>{const n=e.target.closest('.kn');if(!n)return;e.preventDefault();turn(n,e.deltaY<0?1:-1);showLast(n.dataset.k)},{passive:false});
 dev.querySelector('[data-k=MASTER]').style.setProperty('--r',(pot/1023*300-150)+'deg');
-/* 電腦鍵盤 */
 const CK={z:0,s:1,x:2,d:3,c:4,f:5,v:6,b:7,h:8,n:9,j:10,m:11,',':12,l:13,'.':14,';':15,'/':16,'2':17,q:18,w:19,'3':20,e:21,'4':22,r:23,t:24,'6':25,y:26};
 const held={};
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(held[k]){e.preventDefault();return}
- if(k===' '){held[k]=1;e.preventDefault();bDown(12)}else if(k==='enter'){held[k]=1;e.preventDefault();bDown(13)}else if(k==='escape'){pop.hidden=true}else if(CK[k]!==undefined){held[k]=1;e.preventDefault();kDown(CK[k])}});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea')))return;const k=e.key.toLowerCase();if(held[k]){e.preventDefault();return}
+ if(k===' '){held[k]=1;e.preventDefault();bDown(12)}else if(k==='enter'){held[k]=1;e.preventDefault();bDown(13)}else if(CK[k]!==undefined){held[k]=1;e.preventDefault();kDown(CK[k])}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(!held[k])return;delete held[k];if(k===' ')bUp(12);else if(k==='enter')bUp(13);else if(CK[k]!==undefined)kUp(CK[k])});
-/* 控制列 */
-$('#tips').onclick=e=>{tips=!tips;e.target.setAttribute('aria-pressed',tips);e.target.textContent='提示小視窗：'+(tips?'開':'關');if(!tips)pop.hidden=true};
-$('#power').onclick=async()=>{$('#cover').remove();try{startAudio()}catch(e){$('#stat').textContent='這個瀏覽器無法播放聲音，只有畫面'}};
-$('#boot').onclick=async()=>{if(ex&&ex.w_flash_dirty)await saveFlash();await boot({})};
-$('#rescue').onclick=async()=>{await saveFlash();await boot({rescue:1});show('<h2>RESCUE</h2><p class="k">開機時按住 OCT−</p><p>按 PLAY 用空專案啟動（存好的專案保留，按住 HOME＋白鍵 1 可叫回）。實機上按 REC 會進 USB 下載模式，這裡沒有作用。</p>')};
+$('#power').onclick=()=>{$('#cover').remove();try{startAudio()}catch(e){$('#stat').textContent='這個瀏覽器無法播放聲音，只有畫面'}};
+$('#boot').onclick=async()=>{await saveFlash();await boot({})};
+$('#rescue').onclick=async()=>{await saveFlash();await boot({rescue:1});$('#last').innerHTML='<h2 style="font-size:17px">RESCUE</h2><p>開機時按住 OCT−。按 PLAY 用空專案啟動（存好的專案保留，按住 HOME＋白鍵 1 可叫回）。實機上按 REC 會進 USB 下載模式，這裡沒有作用。</p>'};
 let wipeArm=0;$('#wipe').onclick=async e=>{if(!wipeArm){wipeArm=1;e.target.textContent='再點一次確認清除';setTimeout(()=>{wipeArm=0;e.target.textContent='清除存檔，回到原廠'},3000);return}
  wipeArm=0;e.target.textContent='清除存檔，回到原廠';await wipeFlash();await boot({fresh:1})};
 boot({}).catch(err=>{$('#stat').textContent='韌體載入失敗：'+err.message});

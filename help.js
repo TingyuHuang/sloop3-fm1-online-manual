@@ -1,0 +1,169 @@
+/* 每一頁與每個欄位的說明（繁體中文）。來源：SLOOP 3 韌體原始碼裡的頁面與參數名稱（fw/main.c、app/engdesc.c）
+ * 與官方指南；SLOOP 3 的頁面與參數沿用 SLOOP 2.8.5，意思相同。 */
+window.SLOOP_HELP = (() => {
+const PAGE = {
+ TRACKS: ['主畫面 TRACKS', '五軌總覽：每軌的音色、16 步的音符、音量。左上是速度，右上方框是正在播的 pattern。HOME 在這裡再點一次是視覺化畫面。'],
+ FX: ['FX 1/7：效果送出量', '這一軌送到失真、和聲、延遲、殘響的量。'],
+ FILTER: ['FILTER：本軌濾波器', 'FX 裡的 FILTER 是每軌一顆 DJ 式濾波器；EDIT 裡的 FILTER 是 ANALOG 引擎自己的濾波器。'],
+ SLICER: ['SLICER：節奏切片器', '用節奏型把聲音切成一段一段，上方畫出 16 步。'],
+ INSERT: ['INSERT：插入式效果', '只作用在這一軌的效果（接在失真後面）。A、B、C 的意思隨 TYPE 而變。'],
+ 'INSERT 2': ['INSERT 2：插入效果的乾濕比', ''],
+ DLY: ['DLY：延遲（共用）', '所有軌共用的節拍延遲，各軌用 FX 1/7 的 DLY 決定送多少。'],
+ 'REV/CHO': ['REV/CHO：殘響與和聲（共用）', '所有軌共用的殘響和立體聲和聲效果。'],
+ SEL: ['SEL：調性與和弦', '設定歌曲的主音和音階，讓鍵盤只彈音階內的音，或一指彈出和弦。'],
+ 'SEL 2': ['SEL 2：移調與撥弦', ''],
+ ENV: ['ENV：包絡', '一個音從按下到消失，音量隨時間的變化（ADSR）。'],
+ 'ENV DEST': ['ENV DEST：包絡的去向', '讓同一條包絡也去控制亮度、音高或波形。正負值代表方向。'],
+ LFO: ['LFO：低頻振盪器', '一個慢速、會循環的調變來源，用來做顫音、哇哇聲、音量起伏。'],
+ 'LFO 2': ['LFO 2：LFO 的同步與觸發', ''],
+ 'LFO DEST': ['LFO DEST：LFO 的去向', 'LFO 要搖動哪些東西、搖多深。'],
+ VOICE: ['VOICE：發聲方式', '複音或單音、滑音、單音時按多鍵聽哪一個。'],
+ 'VOICE 2': ['VOICE 2：音量微調、走音、聲像', ''],
+ GLOBAL: ['GLOBAL：整首歌的設定', ''],
+ MASTER: ['MASTER：總輸出效果', '作用在整個混音上的效果。'],
+ SYSTEM: ['SYSTEM：MIDI 與系統', 'MIDI 輸出入、時脈同步、CPU 負載。'],
+ DRUMS: ['DRUMS（GLO）：鼓軌的 MIDI 與混音', ''],
+ TEXTURE: ['TEXTURE：背景質感', '在整個混音底下鋪一層循環的環境聲（唱片底噪、磁帶、雨聲…），不佔軌道。'],
+ 'TEXTURE 2': ['TEXTURE 2：質感的呼吸', ''],
+ MIDI: ['MIDI：MIDI 輸入輸出', ''],
+ 'MIDI 2': ['MIDI 2：其他 MIDI 設定', ''],
+ REC: ['REC（GLO）：錄音規則', ''],
+ RECSCR: ['REC 待錄畫面', 'REC 已經按下、等你開始。按 PLAY 會先數拍再錄，或直接彈第一個音開始（依 START 設定）；再按一次 REC 取消。'],
+ PROJECT: ['PROJECT 3/3：專案', '存檔、開新專案、載入已存的專案。要「轉一格」才執行，會丟資料時要再轉一格確認。'],
+ SONG: ['SONG：歌曲', '把各軌的 pattern 排成一首歌。'],
+ ARP: ['ARP：琶音器', '按住和弦，自動一個一個音彈出來。'],
+ 'ARP 2': ['ARP 2：琶音器細節', ''],
+ NOTES: ['NOTES：鋼琴捲簾', '一步一步寫音符。按鍵把音寫進目前這一步；PRESETS 縮放 8/16/32/64 步；按住 OCT+ 開這個音的設定表。'],
+ SHEET: ['SHEET：單一音符 / 擊點的設定表', 'KNOB 1 選一行、KNOB 2 改值、點 OCT+ 套用、OCT− 關閉。'],
+ PATTERN: ['PATTERN：這一軌的 pattern', ''],
+ GRID: ['DRUMS 格狀編輯', '黑鍵選鼓聲，白鍵是這一頁的 16 步（按了不發聲）。OCT−/OCT+ 翻頁；按住 OCT+ 開擊點設定表。'],
+ KIT: ['KIT：鼓組', '16 個 pad，打到會閃。PRESETS 也能換鼓組。'],
+ SOUND: ['SOUND：單一鼓聲', '按鍵或轉 KNOB 1 選鼓聲，再調它的音高、長短、音量。'],
+ SOUNDS: ['SOUNDS：選音色', '16 格音色排在 16 個白鍵上。從 EDIT 進來時白鍵直接選用；從 PRESETS 進來時 4 秒後自動關閉。'],
+ PUNCH: ['PUNCH（按住 FX）：即時效果', '再按住任一鍵，那個鍵的效果在按著時作用在整個混音上。'],
+ KEY: ['KEY（按住 SEL）：調性 / 和弦層', '按一個鍵就把歌曲的調設成那個音。'],
+ ERASE: ['ERASE（按住 EDIT）：清除層', '按一個鍵清掉那個音的所有音符（鼓：那個鼓聲）。＋OCT− 復原、＋OCT+ 重做。'],
+ MIX: ['MIX（按住 GLO）：混音層', '鍵 1–5 靜音第 1–5 軌、鍵 6–10 獨奏；ALGORITHM 選要調的軌。'],
+ ROLL: ['ROLL（按住 ARP）：連打層', '按住某鍵就以 RATE 的速度連打，錄音時寫成 ratchet。'],
+ STEPS: ['STEPS（按住 SEQ）：步驟層', '白鍵是 16 步；再按住某一步可以單獨編輯那一步。'],
+ PSONG: ['SONG（按住 SAVE）：pattern 與歌曲層', '白鍵 1–8 切換 pattern（長按 1.5 秒＝存進去並存專案），13 LOOP/SONG、14 SONG REC、15 本軌 / 全部、16 SONG 畫面。'],
+ MENU: ['設定選單（按住 HOME）', 'SELECT 切換分區，KNOB 1–4 改設定，點 HOME 關閉。'],
+ VIS: ['視覺化畫面', 'SELECT 換 6 種風格；HOME 或任一頁面按鈕關閉。'],
+ ENGINE: ['音色引擎參數', '這一軌音色引擎自己的參數，意思依引擎而定（下面標出目前的引擎）。']
+};
+/* 各頁欄位：'頁:欄位'，找不到再用 '欄位' */
+const F = {
+ 'TRACKS:SWING': '整體搖擺感（反拍延後的程度），0 是完全平均。', 'TRACKS:LEVEL': '目前這一軌的音量。', 'TRACKS:STEPS': '目前這一軌 pattern 的步數（長度）。', 'TRACKS:PAN': '目前這一軌的左右聲像，0 在中間。',
+ 'FX:DST': '失真（drive）的量。', 'FX:CHO': '送到和聲效果的量。', 'FX:DLY': '送到延遲效果的量。', 'FX:REV': '送到殘響效果的量。',
+ 'FILTER:FILT': '一顆旋鈕的 DJ 濾波器：往左是低通（越來越悶），往右是高通（越來越薄），中間 OFF。',
+ 'FILTER:TYPE': 'ANALOG 濾波器型態：LP 低通、BP 帶通、HP 高通。', 'FILTER:CUT': '截止頻率：濾波器從哪裡開始切，越低越悶。', 'FILTER:RES': '共振：在截止頻率附近加強，越高越尖、越有「啾」聲。', 'FILTER:KTR': '鍵盤追蹤：彈越高的音濾波器開得越大。',
+ 'SLICER:SLCR': '切片模式：OFF、GATE（照節奏開關音量）、STUT（重複結巴）。', 'SLICER:PAT': '切片節奏型的編號。', 'SLICER:RATE': '每一格的長度（1/16 等）。', 'SLICER:DEPTH': '切的深淺，100 是完全切斷。',
+ 'INSERT:TYPE': '效果種類：SOFT/HARD 削波、FOLD 折波、FUZZ、CRUSH 降位元、PHASR 相位、FLANG 鑲邊、CHOR 和聲。', 'INSERT:A': '失真類：DRIVE 推力；CRUSH：位元數；PHASR/FLANG/CHOR：速度 RATE。', 'INSERT:B': '失真類：TONE 音色；CRUSH：取樣率；調變類：深度 DEPTH。', 'INSERT:C': '失真類：LEVEL 音量；CRUSH：低通 LPF；調變類：回授 FDBK。',
+ 'INSERT 2:MIX': '插入效果的乾濕比，100 是全濕。',
+ 'DLY:TIME': '延遲時間，用拍子表示（1/8. 是附點八分音符）。', 'DLY:FDBK': '回授：回音重複幾次，越高越多次。', 'DLY:COLR': '回音的音色，越低越暗、越高越亮。', 'DLY:MIX': '延遲效果本身的輸出量。',
+ 'REV/CHO:SIZE': '殘響空間大小。', 'REV/CHO:DAMP': '殘響的高頻衰減，越高越暗。', 'REV/CHO:CRT': '和聲的速度（Hz）。', 'REV/CHO:CDP': '和聲的深度。',
+ 'SEL:ROOT': '主音（歌曲的調）。', 'SEL:SCL': '音階：CHR 是全部 12 個音，其他是大調、小調、五聲等。', 'SEL:QNT': '把鍵盤彈的音修正到音階內：OFF、或只用白鍵彈音階等。', 'SEL:CHORD': '和弦模式：開了以後每個白鍵彈出一整個和弦（三和弦、七和弦等）。',
+ 'SEL 2:TRANS': '整軌移調（半音）。', 'SEL 2:STRUM': '撥弦：和弦的音一個一個出來，數字是每音間隔 ms；右邊由低到高、左邊由高到低。', 'SEL 2:VLEAD': '聲部進行：ON 時每個和弦會挑最靠近前一個和弦的轉位，聽起來比較順。',
+ 'ENV:ATK': 'Attack 起音：按下後音量升到最大要多久。', 'ENV:DEC': 'Decay 衰減：到最大後降到持續音量要多久。', 'ENV:SUS': 'Sustain 持續：按著不放時維持的音量。', 'ENV:REL': 'Release 釋放：放開後聲音多久消失。',
+ 'ENV DEST:FLT': '包絡控制亮度（濾波器），正值越按越亮再變暗。', 'ENV DEST:PIT': '包絡控制音高，像 808 的「咚」一下往下掉。', 'ENV DEST:SHP': '包絡控制引擎的波形 / 音色。', 'ENV DEST:SYNC': 'ON 時 ATK、DEC、REL 用拍子長度表示，跟速度同步。',
+ 'LFO:RATE': 'LFO 的速度（Hz，或同步時的拍子）。', 'LFO:WAVE': 'LFO 的波形：正弦、三角、方波、鋸齒、隨機等。', 'LFO:PHS': '起始相位。', 'LFO:FADE': '按下後 LFO 慢慢淡入的時間。',
+ 'LFO 2:SYNC': 'LFO 速度和節拍同步：OFF 或 4BAR…1/32。', 'LFO 2:TRIG': 'NOTE：每彈一個音 LFO 從頭開始；FREE：一直自由跑。', 'LFO 2:POL': 'BI 上下擺動；UNI 只往一個方向。',
+ 'LFO DEST:PIT': '搖音高＝顫音（vibrato）。', 'LFO DEST:FLT': '搖濾波器＝哇哇聲。', 'LFO DEST:SHP': '搖引擎的波形 / 音色。', 'LFO DEST:AMP': '搖音量＝顫音量（tremolo）。',
+ 'VOICE:VCE': 'POLY 複音、MONO 單音、LEG 圓滑單音（連著彈不重新起音）、UNI 齊奏（多聲部疊在一個音上）。', 'VOICE:GLIDE': '滑音時間：從上一個音滑到下一個音。', 'VOICE:GLMOD': '滑音算法：RATE 固定速度、TIME 固定時間。', 'VOICE:PRIO': '單音時同時按多鍵聽哪個：LAST 最後按的、LOW 最低、HIGH 最高。',
+ 'VOICE 2:TRIM': '音色本身的音量微調（dB）。', 'VOICE 2:DTUNE': '複音 / 齊奏時各聲部之間的走音量，越大越厚。', 'VOICE 2:PAN': '這個音色的左右位置。', 'VOICE 2:MUTE': '把這一軌靜音。',
+ 'GLOBAL:BPM': '速度（每分鐘幾拍）。SLOOP 3 調速度就在這裡。', 'GLOBAL:SWING': '全部軌的搖擺感。', 'GLOBAL:CLICK': '節拍器：OFF 或開啟。',
+ 'MASTER:DUST': '讓整個混音像老取樣機 / 唱片：降位元、降取樣、加一點底噪。', 'MASTER:DUCK': '側鏈壓縮：每下大鼓把合成器軌壓下來再彈回，做出「抽吸」感。', 'MASTER:FILT': '總輸出的 DJ 濾波器：左低通、右高通、中間 OFF。', 'MASTER:ROLL': '按住 ARP＋鍵時的連打速度。',
+ 'SYSTEM:OUT': 'MIDI 輸出：KEYS 只送你彈的音；SEQ 連序列播的音也送。', 'SYSTEM:SYNC': '時脈來源：INT 自己的速度；USB 或 TRS 跟外部 MIDI 時脈。', 'SYSTEM:IN': 'MIDI 輸入：TRACKS 依通道彈各軌、CLOCK 只收時脈、CH n 只收某一通道。', 'SYSTEM:CPU': '目前的 CPU 負載，太高會自動減少發聲數。',
+ 'DRUMS:CH': '鼓軌的 MIDI 通道。', 'DRUMS:LVL': '鼓軌音量。', 'DRUMS:REV': '鼓軌送殘響的量。', 'DRUMS:DLY': '鼓軌送延遲的量。',
+ 'TEXTURE:SRC': '背景聲來源：OFF、VINYL 唱片、TAPE 磁帶、RAIN 雨、WIND 風、RADIO 收音機雜訊、ROOM 房間聲、USR1–4 你的取樣。', 'TEXTURE:LEVEL': '背景聲的音量。', 'TEXTURE:TONE': '背景聲的濾波：左低通、右高通、中間不濾。', 'TEXTURE:MOVE': '背景聲隨 RATE 起伏（呼吸）的程度。',
+ 'TEXTURE 2:RATE': '一次呼吸多長：1、2、4、8、16 小節。', 'TEXTURE 2:WHEN': 'PLAY：播放時才出現；ALWAYS：一直都有。', 'TEXTURE 2:DUCK': 'ON 時大鼓也會把背景聲壓下來。',
+ 'MIDI:IN': 'MIDI 輸入模式（同 SYSTEM 的 IN）。', 'MIDI:GOT': '收到的 MIDI 訊息數，用來確認有接通。', 'MIDI:OUT': 'MIDI 輸出模式（同 SYSTEM 的 OUT）。', 'MIDI:BEND': '彎音輪的範圍（半音）。',
+ 'MIDI 2:FX CH': '用這個 MIDI 通道遠端觸發 punch-in 效果（OFF 或 1–16）。', 'MIDI 2:DR MAP': '外部 MIDI 音符怎麼對到 16 個鼓聲：GM 標準或 1-16 依序。', 'MIDI 2:REMOTE': '用這個通道的 CC 102–115 遠端按 FM-1 的 14 顆按鈕。', 'MIDI 2:CLOCK': 'OUT：FM-1 當主控，從 USB 送出 MIDI 時脈和開始 / 停止。',
+ 'REC:TRACK': '錄音中換軌時：STOP 停止錄音、KEEP 繼續錄新的軌。', 'REC:START': '錄音怎麼開始：NOTE 你彈第一個音時、CLICK 先數一小節拍子。',
+ 'RECSCR:MODE': 'TEMPO：照現在的速度錄；FREE：自由錄，loop 長度和速度由你彈的決定。', 'RECSCR:LENGTH': '要錄幾小節（1、2、4）。', 'RECSCR:START': 'NOTE：第一個音開始；COUNT：按 PLAY 先數四拍。', 'RECSCR:QUANT': 'ON：音符對齊到格子；OFF：保留你實際彈的位置。',
+ 'PROJECT:SAVE': '轉一格＝把現在的專案存起來。', 'PROJECT:NEW': '轉一格＝開新的空專案（會丟資料時再轉一格確認）。', 'PROJECT:LOAD': '轉一格＝載入存好的專案。',
+ 'SONG:LINE': '目前編輯的歌曲行。', 'SONG:PAT': '這一行用哪個 pattern。', 'SONG:BARS': '這一行播幾小節。', 'SONG:LINES': '整首歌有幾行。',
+ 'ARP:MODE': '琶音型態：UP 往上、DN 往下、UPDN、RND 隨機、ORD 按的順序、REPEAT、CHORD 整個和弦等。', 'ARP:RATE': '每個音的長度（1/16 等）。', 'ARP:OCT': '琶音跨幾個八度。', 'ARP:GATE': '每個音實際響多長（百分比）。',
+ 'ARP 2:SWG': '琶音的搖擺感。', 'ARP 2:PROB': '每個音出現的機率，低於 100 會隨機漏掉。', 'ARP 2:HOLD': 'ON：放開鍵後琶音繼續（latch）。', 'ARP 2:ORD': 'NOTE：依音高排序；PLAY：依你按下的順序。',
+ 'NOTES:STEP': '目前編輯哪一步（和弦會一個音一個音選）。', 'NOTES:NOTE': '這個音的音高。', 'NOTES:LEN': '這個音的長度（步數）。', 'NOTES:FORCE': '力度：GHOST、SOFT、NORM、HARD、ACC（重音）。',
+ 'PATTERN:LEN': 'pattern 長度（步數，最多 128）。', 'PATTERN:DIV': '每一步的長度（1/16 等），決定播放速度。', 'PATTERN:SWG': '這一軌自己的搖擺感。', 'PATTERN:GATE': '所有音的長度比例。',
+ 'GRID:SOUND': '要編輯哪一個鼓聲。', 'GRID:STEP': '移到哪一步。', 'GRID:HIT': '右轉在這一步放一擊、左轉清掉。', 'GRID:LEVEL': '這一擊的力度：GHOST、SOFT、NORM、HARD。',
+ 'KIT:KIT': '鼓組（ACOUSTIC、808、909、BOOMBAP…，最後是你的 USR / SYN 鼓組）。', 'KIT:LEVEL': '整組鼓的音量。', 'KIT:REVERB': '整組鼓送殘響的量。', 'KIT:PAN': '整組鼓的左右位置。',
+ 'SOUND:SOUND': '選哪一個鼓聲（也可以直接按鍵）。', 'SOUND:TUNE': '這個鼓聲的音高（半音）。', 'SOUND:DEC': '這個鼓聲的長短。', 'SOUND:LEVEL': '這個鼓聲的音量（−12 到 +6 dB）。',
+ 'SOUNDS:CAT': '音色類別：FAVS 最愛、BASS、KEYS、ORGAN、PAD、LEAD、PLUCK、STAB、FX、YOURS、DX7（鼓軌：KIT）。', 'SOUNDS:PAGE': '這個類別的第幾頁（每頁 16 個）。', 'SOUNDS:MOVE': '在 FAVS 裡把這個最愛往前 / 往後移一格。', 'SOUNDS:FAV': '右轉把目前音色加入最愛、左轉移除。',
+ 'PUNCH:FILTER': '總輸出的 DJ 濾波器。', 'PUNCH:DUST': '老取樣機質感。', 'PUNCH:DUCK': '大鼓側鏈抽吸。', 'PUNCH:TRK FLT': '目前這一軌的濾波器。',
+ 'KEY:CHORD': '和弦模式（同 SEL 的 CHORD）。', 'KEY:SCALE': '音階。', 'KEY:KEYS': '鍵盤怎麼對應音階（同 SEL 的 QNT）。', 'KEY:TRANSP': '移調。',
+ 'ERASE:SHIFT': '把整段音符往前 / 往後平移一步。', 'ERASE:LENGTH': 'pattern 長度。', 'ERASE:TRANSP': '整段音符移調。',
+ 'MIX:LVL': '這一軌的音量。', 'MIX:PAN': '這一軌的左右位置。', 'MIX:DLY': '這一軌送延遲的量。', 'MIX:REV': '這一軌送殘響的量。',
+ 'ROLL:RATE': '連打速度。',
+ 'STEPS:NOTE': '按步驟鍵時寫入的音高。', 'STEPS:SOUND': '按步驟鍵時寫入的鼓聲。', 'STEPS:DIV': '每一步的長度。', 'STEPS:SWING': '這一軌的搖擺感。', 'STEPS:STEPS': 'pattern 長度。', 'STEPS:VEL': '這一步的力度。', 'STEPS:RATCH': '這一步連打幾下（ratchet）。', 'STEPS:NUDGE': '這一步往前 / 往後微移。', 'STEPS:PROB': '這一步出現的機率。', 'STEPS:WHEN': '這一步在什麼條件下播（例如每 2 次一次、FILL 時）。',
+ 'MENU:COLOR': '螢幕配色。', 'MENU:KNOB ACCEL': '旋鈕加速：ON 時轉快一次跳比較多。', 'MENU:LIGHTS': '按鈕 / 鍵燈的亮度。', 'MENU:KEYS': '鍵盤燈：OFF、C 鍵、白鍵、全部。', 'MENU:NOTES': '彈奏時鍵燈跟著亮。', 'MENU:SPEAKER LOWCUT': '用機身喇叭時開 ON，切掉喇叭放不出的低頻並補成泛音，鼓會清楚很多；接耳機要關。', 'MENU:USB AUDIO': 'USB 音訊送什麼：MASTER 總輸出或 FULL。', 'MENU:USB RATE': 'USB 音訊取樣率（下次開機生效）。', 'MENU:FILTER RESO': '每軌濾波器的共振量（0 是乾淨）。', 'MENU:DRUM PREVIEW': 'ON 時在鼓格狀頁轉旋鈕選鼓聲會發聲。', 'MENU:2ND CORE': 'ON 用兩個 CPU 核心算聲音，可用的發聲數約加倍。', 'MENU:HARDWARE CALIBRATION': '按鈕與旋鈕的校準。', 'MENU:MIDI LEARN CLEAR': '清掉 MIDI LEARN 學到的對應。', 'MENU:VERSION': '韌體版本。', 'MENU:STEP ADVANCE': 'NOTES 頁放開鍵後是否自動跳下一步。',
+ 'SHEET:SLIDE': '滑音到下一個音。', 'SHEET:RATCHET': '這一擊連打幾下。', 'SHEET:NUDGE': '往前 / 往後微移。', 'SHEET:FILL': '只在 FILL 時才播。', 'SHEET:MOVE': '把這個音移到別的步。', 'SHEET:COPY': '複製。', 'SHEET:DELETE': '刪除。'
+};
+/* 音色引擎參數：'引擎:欄位' */
+const E = {
+ 'ANALOG:WAVE': '振盪器波形：SAW 鋸齒（亮）、SQR 方波（空）、TRI 三角、SIN 正弦（純）、PWM 脈寬調變。', 'ANALOG:DTN': '第二個振盪器的走音量，越大越厚。', 'ANALOG:MIX': '兩個振盪器的混合比例。', 'ANALOG:NOIS': '加入白噪音的量。', 'ANALOG:CUT': '濾波器截止頻率，越低越悶。', 'ANALOG:RES': '濾波器共振。', 'ANALOG:DRV': '推進濾波器的失真量。', 'ANALOG:KTR': '鍵盤追蹤：高音時濾波器開更大。',
+ 'DIGITAL:ALG': '4 個運算子的連接方式（演算法 1–8）。', 'DIGITAL:R2': '運算子 2 的頻率倍數。', 'DIGITAL:R3': '運算子 3 的頻率倍數。', 'DIGITAL:R4': '運算子 4 的頻率倍數。', 'DIGITAL:IDX': 'FM 調變量，越大越亮、越金屬。', 'DIGITAL:MDEC': '調變的衰減時間：短是一聲「叮」，長是一直亮。', 'DIGITAL:FB': '回授，越大越粗糙。',
+ 'PHASE:WAVE': '相位失真波形。', 'PHASE:WAVE2': '第二個波形（或不用）。', 'PHASE:DCW': '失真量（亮度）。', 'PHASE:ENV': 'DCW 的包絡量。', 'PHASE:DTN': '走音。', 'PHASE:LINE': '兩條線的組合：MIX 混合或 RING 環形調變。', 'PHASE:SUB': '低八度的次振盪器。',
+ 'LOFI:CHIP': '晶片模式：4BIT、4B/2、8BIT、1BIT、STEP。', 'LOFI:WAVE': '波形：PLS 脈衝、TRI、SAW、NOIS 噪音、WRAM 波表。', 'LOFI:DUTY': '脈衝寬度 / 波表位置。', 'LOFI:CRSH': '降解析度的粗糙感。', 'LOFI:SWP': '音高滑掃（遊戲音效感）。', 'LOFI:VIB': '顫音。', 'LOFI:ARP': '晶片琶音：OFF、OCT、MAJ、MIN。', 'LOFI:TONE': '音色明暗。',
+ 'SAMPLE:SET': '取樣組：PIANO、BASS、VIBES、HORNS、STRGS、FLUTE、SCRCH、PERC、USR1–4。', 'SAMPLE:TUNE': '音高（半音）。', 'SAMPLE:BITS': '位元數，越低越粗糙。', 'SAMPLE:LOOP': '長音時是否循環。', 'SAMPLE:CUT': '音色明暗（濾波）。', 'SAMPLE:DRV': '失真。',
+ 'VOICE:VOWL': '母音（人聲共振峰）。', 'VOICE:VOWL2': '第二個母音。', 'VOICE:TALK': '從第一個母音變到第二個的時間。', 'VOICE:SHIFT': '共振峰移動（半音）。', 'VOICE:BUZZ': '聲帶嗡嗡聲。', 'VOICE:BRTH': '氣音。', 'VOICE:Q': '共振峰的尖銳度。', 'VOICE:RAND': '隨機變化。',
+ 'TRIO:WAVE': '三個振盪器的波形組合（16 種）。', 'TRIO:INT2': '振盪器 2 的音程（半音）。', 'TRIO:INT3': '振盪器 3 的音程（半音）。', 'TRIO:DTN': '走音。', 'TRIO:MODE': '濾波器型態：LP、BP、HP、NOT。', 'TRIO:CUT': '截止頻率。', 'TRIO:RES': '共振。', 'TRIO:PW': '脈寬。',
+ 'WHEEL:REG': '風琴音栓組合（16 種）。', 'WHEEL:SUB': '低音音栓群。', 'WHEEL:BODY': '中音音栓群。', 'WHEEL:TOP': '高音音栓群。', 'WHEEL:PERC': '打擊感泛音：2ND、3RD、SOFT、SLOW。', 'WHEEL:CLICK': '按鍵的喀聲。', 'WHEEL:DRV': '失真。', 'WHEEL:ROTR': '旋轉喇叭：OFF、SLOW、FAST。',
+ 'GRAIN:SRC': '顆粒合成的來源取樣。', 'GRAIN:POS': '從取樣的哪個位置取顆粒。', 'GRAIN:SIZE': '顆粒大小。', 'GRAIN:DENS': '顆粒密度。', 'GRAIN:PTCH': '音高（半音）。', 'GRAIN:SPRD': '顆粒的位置散布。', 'GRAIN:RAND': '隨機程度。', 'GRAIN:TONE': '音色明暗。',
+ 'FM6:ALG': '6 運算子演算法：PAT 用音色原本的，或 1–32。', 'FM6:FB': '回授。', 'FM6:MLVL': '調變器音量＝亮度。', 'FM6:MRAT': '調變器頻率比。', 'FM6:MEG': '調變器包絡變快 / 變慢。', 'FM6:VMOD': '力度影響亮度的程度。', 'FM6:DTUN': '載波器的走音散布。', 'FM6:PTCH': 'DX7 音色：F1–F8 原廠、B1–B27 你的音色庫。',
+ 'PHYS:MODEL': '物理模型：MODAL 敲擊、STRNG 弦、MEMB 鼓皮、SYMP 共鳴弦。', 'PHYS:STRC': '結構（材質 / 和弦）。', 'PHYS:BRIT': '亮度。', 'PHYS:DAMP': '阻尼（餘音長短）。', 'PHYS:POS': '敲擊 / 撥弦位置。', 'PHYS:ACC': '重音。', 'PHYS:BOW': '擦弦量。', 'PHYS:EXC': '激發聲的比例。',
+ 'NOISE:MODE': '噪音種類：ANLG 類比、DUST 劈啪、LFSR 數位、META 金屬。', 'NOISE:COLR': '噪音顏色：白 → 粉紅 → 棕。', 'NOISE:FREQ': '濾波頻率。', 'NOISE:RES': '共振。', 'NOISE:TRK': '鍵盤追蹤。', 'NOISE:DENS': '脈衝密度。', 'NOISE:DRFT': '漂移。', 'NOISE:CRSH': '粗糙度。',
+ 'SLICE:SRC': '切片來源：BREAK 內建鼓段或 USR1–4。', 'SLICE:DIV': '切成 4、8、16、32 片，或 AUTO 依打擊自動切。', 'SLICE:STRT': '切片在鍵盤上的起點。', 'SLICE:PTCH': '播放速度＝音高。', 'SLICE:MODE': 'ONE 播完整片、GATE 按著才播、LOOP 按著循環。', 'SLICE:REV': '倒放。', 'SLICE:DCAY': '每片的淡出。', 'SLICE:TONE': '柔和的濾波。',
+ 'DRUMS:KIT': '鼓組。', 'DRUMS:TUNE': '整組鼓的音高。', 'DRUMS:DEC': '整組鼓的長短。', 'DRUMS:DRIVE': '整組鼓的失真。'
+};
+
+/* 縮寫與名詞：螢幕上看到的縮寫 → [英文全名, 中文, 一句話解釋] */
+const G = {
+ BPM:['Beats Per Minute','速度','每分鐘幾拍。數字越大歌越快。'], SWING:['Swing','搖擺','把每兩個音裡的第二個稍微延後，聽起來比較有律動。'], SWG:['Swing','搖擺','同 SWING。'],
+ LEVEL:['Level','音量',''], LVL:['Level','音量',''], PAN:['Panorama','聲像','聲音在左右喇叭之間的位置。'], STEPS:['Steps','步數','pattern 有幾格（步）。'],
+ DST:['Distortion','失真','把聲音推到破音，變得更粗、更兇。'], CHO:['Chorus','和聲效果','把聲音複製幾份並稍微走音，聽起來更寬、更厚。'], DLY:['Delay','延遲','回音效果。'], REV:['Reverb','殘響','模擬房間、大廳的空間迴響。也用在 REV（倒放）。'],
+ FDBK:['Feedback','回授','效果的輸出再送回輸入，回音會重複很多次。'], COLR:['Color','音色明暗',''], CRT:['Chorus Rate','和聲速度',''], CDP:['Chorus Depth','和聲深度',''], DAMP:['Damping','阻尼','讓高頻比較快消失，聲音變暗。'],
+ FILT:['Filter','濾波器','把某些頻率切掉或加強，最常用來讓聲音變亮或變悶。'], FLT:['Filter','濾波器',''], CUT:['Cutoff','截止頻率','濾波器從哪個頻率開始切。'], RES:['Resonance','共振','在截止頻率附近加強，聲音變尖、有「啾」聲。'], KTR:['Key Tracking','鍵盤追蹤','彈越高的音，濾波器跟著開越大。'],
+ LP:['Low Pass','低通','讓低頻通過、切掉高頻，聲音變悶。'], HP:['High Pass','高通','讓高頻通過、切掉低頻，聲音變薄。'], BP:['Band Pass','帶通','只留中間一段頻率，像收音機。'],
+ ENV:['Envelope','包絡','一個音從按下到消失，音量（或音色）隨時間的變化。'], ADSR:['Attack Decay Sustain Release','包絡四階段','起音、衰減、持續、釋放。'],
+ ATK:['Attack','起音','按下後音量升到最大要多久。'], DEC:['Decay','衰減','到最大後降到持續音量要多久。鼓的 DEC 是鼓聲長短。'], SUS:['Sustain','持續','按著不放時維持的音量（是音量，不是時間）。'], REL:['Release','釋放','放開後聲音多久消失。'],
+ LFO:['Low Frequency Oscillator','低頻振盪器','慢到聽不出音高、會循環的波，用來自動搖動音高、音量或亮度。'], RATE:['Rate','速度','LFO、琶音、連打等的快慢。'], PHS:['Phase','相位','波形從哪個位置開始。'], TRIG:['Trigger','觸發','什麼時候讓 LFO 從頭開始。'], POL:['Polarity','極性','BI 上下兩邊擺動、UNI 只往一邊。'],
+ PIT:['Pitch','音高',''], SHP:['Shape','波形 / 形狀',''], AMP:['Amplitude','音量（振幅）',''], DEST:['Destination','去向','調變要送去控制哪個參數。'],
+ OSC:['Oscillator','振盪器','產生聲音的來源，決定基本波形（鋸齒、方波…）。'], WAVE:['Waveform','波形','SAW 鋸齒（亮、像弦樂銅管）、SQR 方波（空、像單簧管）、TRI 三角、SIN 正弦（最純）。'], DTN:['Detune','走音','兩個振盪器稍微不同音高，聲音變厚。'], DTUNE:['Detune','走音',''], NOIS:['Noise','噪音','沒有音高的嘶嘶聲，用來加空氣感或做打擊聲。'], DRV:['Drive','推力 / 失真',''],
+ VCE:['Voice mode','發聲方式','POLY 複音可彈和弦、MONO 單音、LEG 圓滑、UNI 齊奏。'], POLY:['Polyphonic','複音','可以同時發好幾個音（和弦）。'], MONO:['Monophonic','單音','一次只發一個音，適合貝斯、主旋律。'], LEG:['Legato','圓滑','連著彈時不重新起音。'], UNI:['Unison','齊奏','好幾個聲部疊在同一個音上，很厚。'],
+ GLIDE:['Glide / Portamento','滑音','從一個音滑到下一個音。'], GLD:['Glide','滑音',''], GLMOD:['Glide Mode','滑音算法',''], PRIO:['Note Priority','發音優先','單音時同時按多鍵聽哪一個。'], TRIM:['Trim','音量微調',''],
+ SEL:['Select / Scale','調性與和弦','（按鈕）設定調、音階、和弦。'], ROOT:['Root','主音','歌曲的調，例如 C。'], SCL:['Scale','音階','CHR 半音階（全部 12 音）、MAJ 大調、MIN 小調、PENT 五聲等。'], CHR:['Chromatic','半音階','12 個音全部可用。'], QNT:['Quantize','量化','把音修正到音階內或對齊格子。'], QUANT:['Quantize','量化','錄音時把音符對齊到格子上。'],
+ CHORD:['Chord','和弦','一次響好幾個音。'], TRANS:['Transpose','移調','整體升降幾個半音。'], TRANSP:['Transpose','移調',''], TRN:['Transpose','移調',''], STRUM:['Strum','撥弦','和弦的音一個一個出來。'], VLEAD:['Voice Leading','聲部進行','換和弦時挑最近的轉位，聽起來順。'],
+ ARP:['Arpeggiator','琶音器','按住和弦，自動把音一個一個輪流彈出來。'], OCT:['Octave','八度','高八度＝同一個音名但高一倍頻率。'], GATE:['Gate','音長比例','每個音實際響的長度佔一格的百分比。'], PROB:['Probability','機率','每個音出現的機率。'], ORD:['Order','順序',''], HOLD:['Hold / Latch','保持','放開鍵後繼續。'],
+ SEQ:['Sequencer','音序器','自動按格子播放音符的機器，SLOOP 的核心。'], STEP:['Step','步 / 格','pattern 裡的一格，通常是 16 分音符。'], PATTERN:['Pattern','樂句','一段會循環的音符（每軌 8 個，最長 128 步）。'], PAT:['Pattern','樂句',''], LEN:['Length','長度',''], DIV:['Division','步長','每一格的長度：1/16 是十六分音符、1/8 是八分音符、T 是三連音、. 是附點。'],
+ RATCH:['Ratchet','連打','同一格裡快速重複好幾下，常用在 hi-hat。'], RATCHET:['Ratchet','連打',''], NUDGE:['Nudge','微移','把音稍微往前或往後挪，不在格子正中。'], SLIDE:['Slide','滑音',''], FILL:['Fill','過門','只在 FILL 時才播的音，用在段落結尾。'], VEL:['Velocity','力度','彈得多大力（FM-1 的鍵沒有力度感應，用 GHOST/SOFT/NORM/HARD 表示）。'], FORCE:['Force','力度',''], ACC:['Accent','重音',''],
+ HIT:['Hit','一擊',''], KIT:['Drum Kit','鼓組','16 個鼓聲的組合。'], TUNE:['Tune','調音','音高。'], CH:['Channel','MIDI 通道','1–16，讓不同樂器各收各的訊息。'],
+ SLCR:['Slicer','切片器','照節奏把聲音切斷，做出斷奏感。'], STUT:['Stutter','結巴','重複一小段。'], DEPTH:['Depth','深度',''], INSERT:['Insert effect','插入效果','只作用在一軌上的效果（相對於多軌共用的「送出效果」）。'], MIX:['Mix','混合 / 乾濕比','原音和效果聲的比例。'],
+ SEND:['Send','送出','每軌送多少到共用效果（DLY、REV、CHO）。'], DUCK:['Ducking / Sidechain','側鏈壓縮','大鼓一響就把其他聲音壓下來，做出「抽吸」律動。'], DUST:['Dust','老機器質感','降位元、降取樣、加噪音，像老取樣機或唱片。'], ROLL:['Roll','連打','按住時一直重複。'],
+ PUNCH:['Punch-in effect','即時效果','按著才作用、放開就恢復的表演用效果。'], TEXTURE:['Texture','背景質感','鋪在底下的環境聲。'], SRC:['Source','來源',''], MOVE:['Move','起伏 / 移動',''],
+ MIDI:['Musical Instrument Digital Interface','MIDI','樂器之間傳音符、控制訊號的標準，不是聲音本身。'], SYNC:['Sync','同步','跟某個時脈或拍子對齊。'], INT:['Internal','內部',''], CLOCK:['MIDI Clock','時脈','讓多台機器速度一致的訊號。'], USB:['USB','USB',''], TRS:['TRS','3.5mm MIDI 接頭',''], BEND:['Pitch Bend','彎音',''], CC:['Control Change','控制訊息','MIDI 裡用來轉旋鈕的訊息。'],
+ CPU:['CPU load','處理器負載','太高時會自動少發幾個音。'], ALG:['Algorithm','演算法','FM 合成中運算子的連接方式。'], FM:['Frequency Modulation','頻率調變合成','用一個波去快速改變另一個波的頻率，做出鐘聲、電鋼琴等金屬感音色。'], IDX:['Index','調變量','FM 的亮度。'], FB:['Feedback','回授',''], MDEC:['Modulator Decay','調變衰減',''],
+ ANALOG:['Analog (virtual)','類比（模擬）引擎','模擬傳統類比合成器：振盪器→濾波器。'], DIGITAL:['Digital FM','4 運算子 FM 引擎',''], SAMPLE:['Sampler','取樣引擎','播放錄好的真實樂器聲。'], GRAIN:['Granular','顆粒合成','把取樣切成很小的顆粒重組。'], LOFI:['Lo-fi chip','8-bit 晶片引擎','電玩主機的聲音。'], PHYS:['Physical modeling','物理模型','用數學模擬弦、鼓皮、金屬條的振動。'], WHEEL:['Tonewheel','音輪風琴','模擬 Hammond 風琴。'], PHASE:['Phase distortion','相位失真','Casio CZ 風格。'], TRIO:['Three oscillators','三振盪器',''], FM6:['6-operator FM','DX7 式 FM',''],
+ GHOST:['Ghost note','鬼音 / 輕擊','非常輕的音。'], HARD:['Hard','重擊',''], NORM:['Normal','一般',''], LOOP:['Loop','循環',''], SONG:['Song','歌曲模式','依排好的順序播放各段 pattern。'], CHAIN:['Chain','串接','幾個 pattern 依序輪流播。'], LAYER:['Layer','功能層','按住某顆功能鈕時，鍵盤和旋鈕暫時變成別的功能。'],
+ RESCUE:['Rescue','救援模式','開機時按住 OCT−，用空專案啟動。'], FAV:['Favourite','最愛',''], CAT:['Category','類別',''], DR:['Drum','鼓',''], ST:['Semitone','半音',''], ct:['cent','音分','1/100 個半音。']
+};
+function gloss(label) { const l = (label || '').replace(/\s+\d$/, '').trim(); return G[l] || G[l.toUpperCase()] || null; }
+const ENGINE_PAGES = new Set(['OSC', 'FLT', 'OPS', 'MOD', 'PHS', 'LINE', 'CHIP', 'MOTN', 'SET', 'TONE', 'VOWL', 'BARS', 'GRAN', 'SPRY', 'PATCH', 'BODY', 'EXCT', 'SRC', 'MOVE', 'CUT', 'PLAY', 'SOUNDS']);
+const CATS = new Set(['FAVS', 'BASS', 'KEYS', 'ORGAN', 'PAD', 'LEAD', 'PLUCK', 'STAB', 'FX', 'YOURS', 'DX7', 'KIT', 'YOUR KITS']);
+function pageOf(u) {   /* u: {page, name, title, eng} */
+  const id = +u.page, base = (u.name || '').replace(/\s+\d+\/\d+$/, '').replace(/\s+\d+-\d+$/, '').trim();
+  if (id === 0) return 'TRACKS'; if (id === 20) return 'VIS'; if (id === 21) return 'SPLASH'; if (id === 22) return 'RECSCR'; if (id === 23) return 'MENU';
+  if (id === 16) return base === 'SHEET' ? 'SHEET' : 'GRID'; if (id === 18) return base === 'SHEET' ? 'SHEET' : 'NOTES'; if (id === 12) return 'PUNCH'; if (id === 19) return 'SONG';
+  if (base) { if (base === 'REV/CHO' || PAGE[base]) return base; if (ENGINE_PAGES.has(base) || id === 2 || id === 3) return 'ENGINE'; return base; }
+  const t = (u.title || '').trim();
+  if (CATS.has(t)) return 'SOUNDS'; if (t === 'SONG') return 'PSONG'; return t || '?';
+}
+function field(pg, eng, label) {
+  const l = (label || '').replace(/\s+\d$/, '').trim(); if (!l) return null;
+  if (pg === 'ENGINE') return E[eng + ':' + l] || F[l] || null;
+  if ((pg === 'ENV' || pg === 'ENV DEST') && eng === 'DRUMS') return E['DRUMS:' + l] || null;
+  return F[pg + ':' + l] || E[eng + ':' + l] || null;
+}
+return { PAGE, pageOf, field, gloss, G };
+})();

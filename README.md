@@ -1,12 +1,19 @@
 # SLOOP 3 線上 FM-1 · SLOOP 3 online FM-1
 
+**給合成器新手的 FM-1 + SLOOP 3 學習工具。** 它不是要取代 SLOOP 3 或實機，而是讓你在手上的 FM-1 旁邊開著，一邊操作一邊對照：每顆按鈕在做什麼、螢幕上每個欄位是什麼意思、ATK、LFO、DTN 這些縮寫代表什麼。
+
 在瀏覽器裡跑 **真正的 SLOOP 3 韌體**（M-VAVE FM-1 的開源韌體，作者 [isod89](https://github.com/isod89/sloop3-fm1)），做成一台可以操作的 FM-1：照實機佈局的面板，按鈕可以按住、旋鈕可以轉、27 鍵可以彈，螢幕、燈號和聲音都是韌體即時產生。每顆按鈕放開後會跳出小視窗，說明那顆鈕的頁面和按住時的功能，適合一邊操作手上的 FM-1 一邊對照。
 
-**線上版：** https://tingyuhuang.github.io/sloop3-fm1-online/
+**線上版：** https://tingyuhuang.github.io/sloop3-fm1-online-manual/
 
 The real SLOOP 3 firmware (v3.4.4) compiled to WebAssembly, on an FM-1 panel you can play in the browser, with a help card for every button. Not an official product.
 
 ## 怎麼用
+
+- **說明欄**（寬螢幕在右邊、手機在下面，不會蓋住面板）：
+  - **螢幕說明**：跟著螢幕目前的頁面，解釋這一頁在做什麼，以及 KNOB 1–4 每個欄位的意思和縮寫全名。
+  - **剛剛按的**：最後按的按鈕或旋鈕，點按和按住分別做什麼。
+  - **名詞與縮寫**：140 多個合成器名詞和 SLOOP 3 縮寫，可以搜尋。
 
 - 先按「開機（含聲音）」。按著滑鼠＝按住按鈕；右鍵或 Shift＋點＝把按鈕鎖住，用來按組合鍵（例如 SAVE＋白鍵）。觸控螢幕可以多指按。
 - 旋鈕：滾輪或上下拖曳。MASTER 是音量。
@@ -25,8 +32,8 @@ SLOOP 3 的原始碼裡有一個給自動測試用的「PC twin」（`host/`）�
 ## 建置
 
 ```sh
-git clone --recursive https://github.com/TingyuHuang/sloop3-fm1-online
-cd sloop3-fm1-online
+git clone --recursive https://github.com/TingyuHuang/sloop3-fm1-online-manual
+cd sloop3-fm1-online-manual
 ./build.sh        # 需要 clang + wasm-ld（LLVM 18+）、python3、node/npm
 ```
 
