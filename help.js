@@ -2,7 +2,7 @@
  * 與官方指南；SLOOP 3 的頁面與參數沿用 SLOOP 2.8.5，意思相同。 */
 window.SLOOP_HELP = (() => {
 const PAGE = {
- TRACKS: ['主畫面 TRACKS', '五軌總覽：每軌的音色、16 步的音符、音量。左上是速度，右上方框是正在播的 pattern。HOME 在這裡再點一次是視覺化畫面。'],
+ TRACKS: ['主畫面 TRACKS', '五軌總覽：每軌的音色、16 步的音符、音量。左上是速度，右上方框是正在播的 pattern。HOME 在這裡再點一次是視覺化畫面。轉 SELECT 可以直接改速度（BPM）。'],
  FX: ['FX 1/7：效果送出量', '這一軌送到失真、和聲、延遲、殘響的量。'],
  FILTER: ['FILTER：本軌濾波器', 'FX 裡的 FILTER 是每軌一顆 DJ 式濾波器；EDIT 裡的 FILTER 是 ANALOG 引擎自己的濾波器。'],
  SLICER: ['SLICER：節奏切片器', '用節奏型把聲音切成一段一段，上方畫出 16 步。'],
@@ -71,7 +71,7 @@ const F = {
  'LFO DEST:PIT': '搖音高＝顫音（vibrato）。', 'LFO DEST:FLT': '搖濾波器＝哇哇聲。', 'LFO DEST:SHP': '搖引擎的波形 / 音色。', 'LFO DEST:AMP': '搖音量＝顫音量（tremolo）。',
  'VOICE:VCE': 'POLY 複音、MONO 單音、LEG 圓滑單音（連著彈不重新起音）、UNI 齊奏（多聲部疊在一個音上）。', 'VOICE:GLIDE': '滑音時間：從上一個音滑到下一個音。', 'VOICE:GLMOD': '滑音算法：RATE 固定速度、TIME 固定時間。', 'VOICE:PRIO': '單音時同時按多鍵聽哪個：LAST 最後按的、LOW 最低、HIGH 最高。',
  'VOICE 2:TRIM': '音色本身的音量微調（dB）。', 'VOICE 2:DTUNE': '複音 / 齊奏時各聲部之間的走音量，越大越厚。', 'VOICE 2:PAN': '這個音色的左右位置。', 'VOICE 2:MUTE': '把這一軌靜音。',
- 'GLOBAL:BPM': '速度（每分鐘幾拍）。SLOOP 3 調速度就在這裡。', 'GLOBAL:SWING': '全部軌的搖擺感。', 'GLOBAL:CLICK': '節拍器：OFF 或開啟。',
+ 'GLOBAL:BPM': '速度（每分鐘幾拍）。在這裡調，或在主畫面轉 SELECT 也可以。', 'GLOBAL:SWING': '全部軌的搖擺感。', 'GLOBAL:CLICK': '節拍器：OFF 或開啟。',
  'MASTER:DUST': '讓整個混音像老取樣機 / 唱片：降位元、降取樣、加一點底噪。', 'MASTER:DUCK': '側鏈壓縮：每下大鼓把合成器軌壓下來再彈回，做出「抽吸」感。', 'MASTER:FILT': '總輸出的 DJ 濾波器：左低通、右高通、中間 OFF。', 'MASTER:ROLL': '按住 ARP＋鍵時的連打速度。',
  'SYSTEM:OUT': 'MIDI 輸出：KEYS 只送你彈的音；SEQ 連序列播的音也送。', 'SYSTEM:SYNC': '時脈來源：INT 自己的速度；USB 或 TRS 跟外部 MIDI 時脈。', 'SYSTEM:IN': 'MIDI 輸入：TRACKS 依通道彈各軌、CLOCK 只收時脈、CH n 只收某一通道。', 'SYSTEM:CPU': '目前的 CPU 負載，太高會自動減少發聲數。',
  'DRUMS:CH': '鼓軌的 MIDI 通道。', 'DRUMS:LVL': '鼓軌音量。', 'DRUMS:REV': '鼓軌送殘響的量。', 'DRUMS:DLY': '鼓軌送延遲的量。',
@@ -159,11 +159,25 @@ function pageOf(u) {   /* u: {page, name, title, eng} */
   const t = (u.title || '').trim();
   if (CATS.has(t)) return 'SOUNDS'; if (t === 'SONG') return 'PSONG'; return t || '?';
 }
+/* 語言切換：'zh' 用這個檔的中文，'en' 用 help_en.js */
+let lang = 'zh';
+const EN = () => window.SLOOP_HELP_EN || { PAGE: {}, F: {}, E: {}, G: {} };
+function setLang(l) { lang = l === 'en' ? 'en' : 'zh'; }
+function pageText(pg) { return lang === 'en' ? (EN().PAGE[pg] || PAGE[pg]) : PAGE[pg]; }
+function glossList() {
+  if (lang !== 'en') return G;
+  const o = {}, x = EN().G; for (const k in G) o[k] = [G[k][0], '', x[k] || '']; return o;
+}
+function glossAt(label) { const g = gloss(label); if (!g || lang !== 'en') return g; const l = (label || '').replace(/\s+\d$/, '').trim(); const k = G[l] ? l : l.toUpperCase(); return [g[0], '', EN().G[k] || '']; }
 function field(pg, eng, label) {
+  if (lang === 'en') { const en = EN(); const r = fieldIn(en.F, en.E, pg, eng, label); if (r) return r; }
+  return fieldIn(F, E, pg, eng, label);
+}
+function fieldIn(F, E, pg, eng, label) {
   const l = (label || '').replace(/\s+\d$/, '').trim(); if (!l) return null;
   if (pg === 'ENGINE') return E[eng + ':' + l] || F[l] || null;
   if ((pg === 'ENV' || pg === 'ENV DEST') && eng === 'DRUMS') return E['DRUMS:' + l] || null;
   return F[pg + ':' + l] || E[eng + ':' + l] || null;
 }
-return { PAGE, pageOf, field, gloss, G };
+return { PAGE, pageOf, field, gloss: glossAt, G, setLang, pageText, glossList, get lang() { return lang; } };
 })();

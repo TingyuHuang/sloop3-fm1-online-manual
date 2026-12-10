@@ -87,35 +87,68 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 <header>
  <h1>SLOOP 3 線上 FM-1</h1>
  <div class="bar">
-  <button class="tog" id="boot">重新開機</button>
-  <button class="tog" id="rescue">開機按住 OCT−（RESCUE）</button>
-  <button class="tog" id="wipe">清除存檔，回到原廠</button>
+  <button class="tog" id="boot" data-t="boot">重新開機</button>
+  <button class="tog" id="rescue" data-t="rescue">開機按住 OCT−（RESCUE）</button>
+  <button class="tog" id="wipe" data-t="wipe">清除存檔，回到原廠</button>
+  <button class="tog" id="lang" lang="en" aria-label="Switch language / 切換語言">English</button>
   <span id="stat">載入韌體中…</span>
  </div>
 </header>
 <main>
  <div id="stage"><div id="dev" role="application" aria-label="FM-1 面板">
   <div id="bez"><canvas id="scr" width="240" height="240" aria-label="SLOOP 3 螢幕"></canvas></div>
-  <div id="cover"><button id="power">開機（含聲音）</button></div>
+  <div id="cover"><button id="power" data-t="power">開機（含聲音）</button></div>
  </div></div>
  <aside aria-live="polite">
-  <div id="now"><h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p></div>
-  <div id="last" class="sec"><h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p></div>
-  <div class="sec" id="gl"><h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p><input id="gq" type="search" placeholder="輸入縮寫或中文，例如 ATK、濾波" aria-label="搜尋名詞"><dl id="gd"></dl></div>
-  <div class="sec how">
-   <p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p>
-   <p><b>旋鈕：</b>滾輪或上下拖曳。</p>
-   <p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p>
-   <p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>
-  </div>
+  <div id="now" data-t="now"></div>
+  <div id="last" class="sec" data-t="last"></div>
+  <div class="sec" id="gl"><div data-t="glh"></div><input id="gq" type="search"><dl id="gd"></dl></div>
+  <div class="sec how" data-t="how"></div>
  </aside>
 </main>
-<p class="foot">SLOOP 3 是 isod89 寫的開源韌體（GPL-3.0），原始碼在 <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>。這個網頁跑的是它未經修改的 fw/main.c、聲音引擎與介面程式碼，配上改寫自它的 PC 模擬器（host/hal.c）的瀏覽器版硬體層；本頁的原始碼與建置方式在 <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>，同樣以 GPL-3.0 釋出。這不是官方產品，可能和實機有些微差異（沒有 USB MIDI、電池固定 85%）。欄位說明整理自韌體原始碼與官方指南。</p>
+<p class="foot" data-t="foot"></p>
 <script src="help.js"></script>
+<script src="help_en.js"></script>
 <script>{
 const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SLOOP_HELP;
+
+/* ---------- 介面文字（中 / 英） ---------- */
+const TX={zh:{
+ boot:'重新開機',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'開機（含聲音）',langBtn:'English',
+ now:'<h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p>',
+ last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
+ glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
+ gq:'輸入縮寫或中文，例如 ATK、濾波',gqL:'搜尋名詞',onScr:'現在畫面上有的',other:'其他名詞',none:'找不到，換個字試試。',
+ how:'<p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p><p><b>旋鈕：</b>滾輪或上下拖曳。</p><p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p><p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>',
+ foot:'SLOOP 3 是 isod89 寫的開源韌體（GPL-3.0），原始碼在 <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>。這個網頁跑的是它未經修改的 fw/main.c、聲音引擎與介面程式碼，配上改寫自它的 PC 模擬器（host/hal.c）的瀏覽器版硬體層；本頁的原始碼與建置方式在 <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>，同樣以 GPL-3.0 釋出。這不是官方產品，可能和實機有些微差異（沒有 USB MIDI、電池固定 85%）。欄位說明整理自韌體原始碼與官方指南。',
+ loading:'載入韌體中…',saved:'已載入你上次的存檔',factory:'原廠狀態',noAudio:'這個瀏覽器無法播放聲音，只有畫面',fail:'韌體載入失敗：',
+ rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>開機時按住 OCT−。按 PLAY 用空專案啟動（存好的專案保留，按住 HOME＋白鍵 1 可叫回）。實機上按 REC 會進 USB 下載模式，這裡沒有作用。</p>',
+ screen:'畫面',track:n=>`第 ${n} 軌`,onScreen:'螢幕：',engine:'目前引擎：',noDesc:'（這一格的說明還沒整理）',noFields:'這一頁沒有旋鈕欄位。',
+ knobTurn:n=>`調螢幕底部第 ${n} 個轉盤，意思見上面的螢幕說明。`,held:'（按住）',press:'點',hold:'按住',
+ lock:'鎖',unlock:'放',lockT:b=>`鎖住 ${b}（一直按著）`,lockA:b=>`鎖住 ${b}，讓它一直按著`,unhold:'全部放開',
+ holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
+ title:'SLOOP 3 線上 FM-1'
+},en:{
+ boot:'Restart',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Power on (with sound)',langBtn:'中文',
+ now:'<h2>Screen guide</h2><p class="k2">After power-on, this follows the page on the screen and explains every field.</p>',
+ last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
+ glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
+ gq:'Type an abbreviation or word, e.g. ATK, filter',gqL:'Search terms',onScr:'On the screen now',other:'Other terms',none:'Nothing found; try another word.',
+ how:'<p><b>Holding and combos:</b> holding the mouse button holds the button. Buttons with a hold function (FX, SEL, EDIT, GLO, HOME, SAVE, ARP, SEQ, REC, OCT) have a small <b>lock</b> dot: click it and that button stays held (yellow), and a "Held" bar appears below the panel. Then click other buttons or keys to make the combo, e.g. lock SAVE and click white key 1. To let go, click the dot again, click the button itself, or press "Release all". Right-click or <kbd>Shift</kbd>+click a button also locks it.</p><p><b>Knobs:</b> mouse wheel or drag up/down.</p><p><b>Computer keyboard:</b> bottom row <kbd>Z</kbd>…<kbd>/</kbd> are white keys F3–A4, <kbd>S D F H J L ;</kbd> black keys; top row <kbd>Q</kbd>–<kbd>Y</kbd> are B4–G5, <kbd>2 3 4 6</kbd> black keys. <kbd>Space</kbd> = PLAY, <kbd>Enter</kbd> = REC.</p><p><b>Saving:</b> your projects and sounds stay in this browser.</p>',
+ foot:'SLOOP 3 is open-source firmware by isod89 (GPL-3.0), source at <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>. This page runs its unmodified fw/main.c, sound engines and UI code, with a browser hardware layer adapted from its PC twin (host/hal.c). This page\'s source and build are at <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>, also GPL-3.0. Not an official product; it may differ slightly from the real unit (no USB MIDI, battery fixed at 85%). Field descriptions come from the firmware source and the official guide.',
+ loading:'Loading firmware…',saved:'Loaded your last save',factory:'Factory state',noAudio:'This browser cannot play sound; screen only',fail:'Firmware failed to load: ',
+ rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>Hold OCT− at power-on. Press PLAY to start with an empty project (saved projects are kept; hold HOME + white key 1 to open them). On the real unit REC enters USB download mode; it does nothing here.</p>',
+ screen:'Screen',track:n=>`Track ${n}`,onScreen:'Screen: ',engine:'Current engine: ',noDesc:'(No description for this field yet.)',noFields:'This page has no knob fields.',
+ knobTurn:n=>`Knob ${n} under the screen; see the screen guide above for its meaning.`,held:' (held)',press:'Press',hold:'Hold',
+ lock:'🔒',unlock:'✓',lockT:b=>`Lock ${b} (keep it held)`,lockA:b=>`Lock ${b} so it stays held`,unhold:'Release all',
+ holding:l=>`Held: <b>${l}</b>  now click other buttons for the combo`,white:n=>`White key ${n}`,black:n=>`Black key ${n}`,panel:'FM-1 panel',scr:'SLOOP 3 screen',
+ title:'SLOOP 3 online FM-1'
+}};
+let LANG=(()=>{try{const v=localStorage.getItem('sloop3-lang');if(v)return v}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
+const t=(k,...a)=>{const v=TX[LANG][k];return typeof v==='function'?v(...a):v};
+let statKey='loading',statExtra='';const setStat=(k,x)=>{statKey=k;statExtra=x||'';$('#stat').textContent=t(k)+statExtra};
 /* ---------- 按鈕說明 ---------- */
-const BT={
+const BT_ZH={
  FX:['點：效果頁（FX、FILTER、SLICER、INSERT、DLY、REV/CHO），再點翻頁。','按住＋任一鍵：即時效果（punch-in），按著才作用；按住時點 HOME 鎖住這一層。'],
  SEL:['點：調性 / 和弦頁（SEL、SEL 2）。','按住＋鍵：把歌曲的調設成那個音；旋鈕調 CHORD、SCALE、KEYS、TRANSP。'],
  ENV:['點：包絡頁（ENV、ENV DEST）。',''], LFO:['點：LFO 頁（LFO、LFO 2、LFO DEST）。',''],
@@ -130,8 +163,26 @@ const BT={
  'OCT−':['點：合成器軌降八度；鼓格狀頁翻頁。','按住：鼓軌輕擊；EDIT＋OCT−＝復原；開機時按住＝RESCUE。'],
  'OCT+':['點：合成器軌升八度；鼓格狀頁翻頁。','按住：NOTES / DRUMS 頁開設定表；鼓軌重擊；EDIT＋OCT+＝重做。']
 };
-const FULL={FX:'Effects，效果',SEL:'Select，調性與和弦',ENV:'Envelope，包絡',LFO:'Low Frequency Oscillator，低頻振盪器',EDIT:'Edit，音色編輯',GLO:'Global，整體設定',HOME:'Home，主畫面',SAVE:'Save，存檔與歌曲',ARP:'Arpeggiator，琶音器',SEQ:'Sequencer，音序器',PLAY:'Play / Stop，播放與停止',REC:'Record，錄音','OCT−':'Octave down，降八度','OCT+':'Octave up，升八度',MASTER:'Master volume，總音量',SELECT:'Select，翻頁',PRESETS:'Presets，音色',ALGORITHM:'Algorithm（SLOOP 3 拿來選軌）'};
-const KN={MASTER:'總音量（類比電位器）。',SELECT:'剛點的那顆功能鈕的上一頁 / 下一頁；SOUNDS 翻頁；視覺化換風格；選單切分區。',PRESETS:'換本軌音色並跳出 SOUNDS（4 秒後自動關）；鼓軌換鼓組；NOTES 縮放。',ALGORITHM:'選軌 1–5：1–4 合成器，5 鼓。'};
+const FULL_ZH={FX:'Effects，效果',SEL:'Select，調性與和弦',ENV:'Envelope，包絡',LFO:'Low Frequency Oscillator，低頻振盪器',EDIT:'Edit，音色編輯',GLO:'Global，整體設定',HOME:'Home，主畫面',SAVE:'Save，存檔與歌曲',ARP:'Arpeggiator，琶音器',SEQ:'Sequencer，音序器',PLAY:'Play / Stop，播放與停止',REC:'Record，錄音','OCT−':'Octave down，降八度','OCT+':'Octave up，升八度',MASTER:'Master volume，總音量',SELECT:'Select，翻頁',PRESETS:'Presets，音色',ALGORITHM:'Algorithm（SLOOP 3 拿來選軌）'};
+const KN_ZH={MASTER:'總音量（類比電位器）。',SELECT:'主畫面（HOME）上轉＝改速度 BPM。按住任何功能鈕（FX、SEL、EDIT、GLO、SAVE、ARP、SEQ）的時候轉，也是改 BPM。在有好幾頁的功能頁（例如 FX 1/7、ENV）上轉＝上一頁 / 下一頁；SOUNDS 翻頁；視覺化換風格；設定選單切分區。',PRESETS:'換本軌音色並跳出 SOUNDS（4 秒後自動關）；鼓軌換鼓組；NOTES 縮放。',ALGORITHM:'選軌 1–5：1–4 合成器，5 鼓。'};
+const BT_EN={
+ FX:['Press: effect pages (FX, FILTER, SLICER, INSERT, DLY, REV/CHO); press again to turn the page.','Hold + any key: performance effect (punch-in), active only while held; press HOME while holding to lock this layer.'],
+ SEL:['Press: key / chord pages (SEL, SEL 2).','Hold + key: set the song key to that note; knobs set CHORD, SCALE, KEYS, TRANSP.'],
+ ENV:['Press: envelope pages (ENV, ENV DEST).',''], LFO:['Press: LFO pages (LFO, LFO 2, LFO DEST).',''],
+ EDIT:['Press: sound engine pages (OSC…VOICE, SOUNDS); on the drum track, DRUMS grid / KIT / SOUND.','Hold + key: erase that note; +OCT− undo, +OCT+ redo.'],
+ GLO:['Press: global pages (GLOBAL tempo, MASTER, SYSTEM, DRUMS, TEXTURE, MIDI, REC).','Hold: MIX layer, keys 1–5 mute, 6–10 solo; +F#3 = MIDI LEARN.'],
+ HOME:['Press: back to the home screen; press again there for the visualizer.','Hold: white key 1 OPEN, 3 NEW, 5 SAVE; hold 0.7 s and release = settings menu.'],
+ SAVE:['Press (home screen): SONG and PROJECT pages; press (sound pages): USER, PATTERNS, TOOLS.','Hold + white keys 1–8: switch pattern (hold 1.5 s = store and save project); 13 LOOP/SONG, 14 SONG REC, 15 this track / all, 16 SONG screen.'],
+ ARP:['Press: arpeggiator pages (ARP, ARP 2).','Hold + hold a key: roll at RATE.'],
+ SEQ:['Press: piano roll NOTES, PATTERN, SONG; on the drum track, the DRUMS grid etc.','Hold: step layer; also hold a step to edit that step.'],
+ PLAY:['Press: start / stop all tracks (song mode plays the whole song).','Hold at power-on: m-bootloader menu (real unit).'],
+ REC:['Press: while playing = recording on / off; stopped = arm (REC READY); empty project = free recording.','Hold 2 s: clear this track (EDIT + OCT− brings it back).'],
+ 'OCT−':['Press: synth track down an octave; turn page on the drum grid.','Hold: soft hit on the drum track; EDIT + OCT− = undo; hold at power-on = RESCUE.'],
+ 'OCT+':['Press: synth track up an octave; turn page on the drum grid.','Hold: open the settings sheet on NOTES / DRUMS; hard hit on the drum track; EDIT + OCT+ = redo.']
+};
+const FULL_EN={FX:'Effects',SEL:'Select: key and chords',ENV:'Envelope',LFO:'Low Frequency Oscillator',EDIT:'Edit the sound',GLO:'Global settings',HOME:'Home screen',SAVE:'Save, patterns and song',ARP:'Arpeggiator',SEQ:'Sequencer',PLAY:'Play / Stop',REC:'Record','OCT−':'Octave down','OCT+':'Octave up',MASTER:'Master volume',SELECT:'Select: page',PRESETS:'Presets: sounds',ALGORITHM:'Algorithm (SLOOP 3 uses it to pick the track)'};
+const KN_EN={MASTER:'Master volume (analog pot).',SELECT:'On the home screen (HOME): turn = change tempo (BPM). While holding any function button (FX, SEL, EDIT, GLO, SAVE, ARP, SEQ) it also changes BPM. On a function with several pages (e.g. FX 1/7, ENV): previous / next page; pages in SOUNDS; visualizer style; settings-menu section.',PRESETS:'Change this track\'s sound and pop up SOUNDS (closes after 4 s); drum kit on the drum track; zoom in NOTES.',ALGORITHM:'Pick track 1–5: 1–4 synths, 5 drums.'};
+let BT=BT_ZH,FULL=FULL_ZH,KN=KN_ZH;
 const KC=['#4aa3ff','#3fd07a','#ffd24a','#ff8a3d'];
 /* ---------- 面板（照原廠配置，座標取自實機照片） ---------- */
 const add=h=>dev.insertAdjacentHTML('beforeend',h);
@@ -150,14 +201,14 @@ for(let i=0;i<6;i++){bt(2+i,BX[i],258);bt(8+i,BX[i],342)}
 /* 可以按住的鍵：旁邊加一顆「鎖」小圓鈕，點一下就一直按著，好讓你再去點別的鍵組合 */
 const BPOS=[[154,355,1],[263,355,1]];for(let i=0;i<6;i++){BPOS[2+i]=[BX[i],258];BPOS[8+i]=[BX[i],342]}
 BPOS.forEach(([x,y,w],i)=>{const b=BT[BN[i]];if(!b||!b[1]||BN[i]==='PLAY')return;
- add(`<button class="pin" data-pin="${i}" style="left:${x+(w?50:34)}px;top:${y-(w?30:30)}px" title="鎖住 ${BN[i]}（一直按著）" aria-label="鎖住 ${BN[i]}，讓它一直按著" aria-pressed="false">鎖</button>`)});
-add('<div id="holdbar" role="status"><span></span><button id="unhold">全部放開</button></div>');
+ add(`<button class="pin" data-pin="${i}" style="left:${x+(w?50:34)}px;top:${y-(w?30:30)}px" aria-pressed="false"></button>`)});
+add('<div id="holdbar" role="status"><span></span><button id="unhold"></button></div>');
 const WX=[115,194,276,358,437,516,598,677,756,838,917,996,1078,1156,1235,1314];
 const BKX=[161,240,319,476,555,713,792,873,1028,1107,1265];
 const BKL=['OP1','OP2','OP3','OP4','OP5','OP6','PIT','GLO','MONO','POLY',''];
 const WID=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26],BID=[1,3,5,8,10,13,15,17,20,22,25];
-WX.forEach((x,i)=>add(`<button class="k w" data-n="${WID[i]}" style="left:${x}px;top:586px" aria-label="白鍵 ${i+1}"><i></i></button>`));
-BKX.forEach((x,i)=>add(`<button class="k b" data-n="${BID[i]}" style="left:${x}px;top:452px" aria-label="黑鍵 ${i+1}"><i></i><em>${BKL[i]}</em></button>`));
+WX.forEach((x,i)=>add(`<button class="k w" data-n="${WID[i]}" style="left:${x}px;top:586px" data-wk="${i+1}"><i></i></button>`));
+BKX.forEach((x,i)=>add(`<button class="k b" data-n="${BID[i]}" style="left:${x}px;top:452px" data-bk="${i+1}"><i></i><em>${BKL[i]}</em></button>`));
 [3,5,7,9].forEach(i=>{const x=(WX[i]+WX[i+1])/2;});
 const keyEl=[];dev.querySelectorAll('[data-n]').forEach(e=>keyEl[+e.dataset.n]=e);
 const btnEl=[];dev.querySelectorAll('.bt').forEach(e=>btnEl[+e.dataset.b]=e);
@@ -170,32 +221,33 @@ function renderNow(){
  if(!ex)return;const s=readUi();if(s===lastUi)return;lastUi=s;
  const a=s.split('\t'),u={page:a[0],name:a[1],title:a[2],trk:+a[3],eng:a[4],sound:a[5]};
  const kn=a.slice(6).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]});
- const pg=H.pageOf(u),pd=H.PAGE[pg];if(pg==='SPLASH')return;
+ const pg=H.pageOf(u),pd=H.pageText(pg);if(pg==='SPLASH')return;
  const shown=u.name||u.title||'';
- let h=`<h2>${esc(pd?pd[0]:shown||'畫面')}</h2><p class="k2">第 ${u.trk+1} 軌 · ${esc(u.eng)}${u.sound?' · '+esc(u.sound):''}${shown&&pd&&!pd[0].includes(shown)?' · 螢幕：'+esc(shown):''}</p>`;
+ let h=`<h2>${esc(pd?pd[0]:shown||t('screen'))}</h2><p class="k2">${t('track',u.trk+1)} · ${esc(u.eng)}${u.sound?' · '+esc(u.sound):''}${shown&&pd&&!pd[0].includes(shown)?' · '+t('onScreen')+esc(shown):''}</p>`;
  if(pd&&pd[1])h+=`<p>${esc(pd[1])}</p>`;
- if(pg==='ENGINE')h+=`<p class="k2">目前引擎：${esc(u.eng)}</p>`;
- const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}（${esc(g[1])}）</i>`:''}${esc(d||'（這一格的說明還沒整理）')}</div></div>`}).join('');
- h+=rows?`<div class="fields">${rows}</div>`:'<p class="k2">這一頁沒有旋鈕欄位。</p>';
- $('#now').innerHTML=h;
+ if(pg==='ENGINE')h+=`<p class="k2">${t('engine')}${esc(u.eng)}</p>`;
+ const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}${g[1]?'（'+esc(g[1])+'）':''}</i>`:''}${esc(d||t('noDesc'))}</div></div>`}).join('');
+ h+=rows?`<div class="fields">${rows}</div>`:`<p class="k2">${t('noFields')}</p>`;
+ $('#now').innerHTML=h;$('#now').dataset.live=1;
  /* 收集畫面上出現的字，名詞表把它們排最前面 */
  const seen=new Set(),tryT=t=>{t=(t||'').trim();if(!t)return;const k=gkey(t);if(k)seen.add(k)};
  [u.name,u.title,u.eng,...kn.flatMap(([l,v])=>[l,v])].forEach(x=>{tryT(x);(x||'').split(/[^A-Za-z0-9#+]+/).forEach(tryT)});
  onScr=seen;glist($('#gq').value);
 }
+let lastShown=null;
 function showLast(name,held){
  let h;
  if(KN[name])h=`<h2 style="font-size:17px">${esc(name)}</h2><p class="k2">${esc(FULL[name]||'')}</p><p>${esc(KN[name])}</p>`;
- else if(name.startsWith('KNOB'))h=`<h2 style="font-size:17px">${esc(name)}</h2><p>調螢幕底部第 ${name.slice(-1)} 個轉盤，意思見上面的螢幕說明。</p>`;
- else{const b=BT[name];if(!b)return;h=`<h2 style="font-size:17px">${esc(name)}${held?'（按住）':''}</h2><p class="k2">${esc(FULL[name]||'')}</p><dl><dt>點</dt><dd>${esc(b[0].replace(/^點[^：]*：?/,'')||b[0])}</dd>${b[1]?`<dt>按住</dt><dd>${esc(b[1].replace(/^按住[^：]*：?/,'')||b[1])}</dd>`:''}</dl>`}
- $('#last').innerHTML=h;
+ else if(name.startsWith('KNOB'))h=`<h2 style="font-size:17px">${esc(name)}</h2><p>${t('knobTurn',name.slice(-1))}</p>`;
+ else{const b=BT[name];if(!b)return;h=`<h2 style="font-size:17px">${esc(name)}${held?t('held'):''}</h2><p class="k2">${esc(FULL[name]||'')}</p><dl><dt>${t('press')}</dt><dd>${esc(b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')||b[0])}</dd>${b[1]?`<dt>${t('hold')}</dt><dd>${esc(b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'')||b[1])}</dd>`:''}</dl>`}
+ $('#last').innerHTML=h;$('#last').dataset.live=1;lastShown=[name,held];
 }
 let onScr=new Set();
 const gkey=t=>{const l=t.replace(/\s+\d$/,'').trim();return H.G[l]?l:H.G[l.toUpperCase()]?l.toUpperCase():null};
-const gd=$('#gd');function glist(q){q=(q||'').trim().toLowerCase();const r=Object.entries(H.G).filter(([k,[e,z,x]])=>!q||(k+' '+e+' '+z+' '+x).toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));
- const row=([k,[e,z,x]],on)=>`<dt${on?' class="on"':''}>${esc(k)}</dt><dd><b>${esc(z)}</b>　${esc(e)}${x?'<br>'+esc(x):''}</dd>`;
+const gd=$('#gd');function glist(q){q=(q||'').trim().toLowerCase();const r=Object.entries(H.glossList()).filter(([k,[e,z,x]])=>!q||(k+' '+e+' '+z+' '+x).toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));
+ const row=([k,[e,z,x]],on)=>`<dt${on?' class="on"':''}>${esc(k)}</dt><dd>${z?`<b>${esc(z)}</b>　${esc(e)}`:`<b>${esc(e)}</b>`}${x?'<br>'+esc(x):''}</dd>`;
  const a=r.filter(([k])=>onScr.has(k)),b=r.filter(([k])=>!onScr.has(k));
- gd.innerHTML=r.length?(a.length?`<div class="gh">現在畫面上有的（${a.length}）</div>`+a.map(x=>row(x,1)).join('')+`<div class="gh">其他名詞</div>`:'')+b.map(x=>row(x,0)).join(''):'<dd>找不到，換個字試試。</dd>'}
+ gd.innerHTML=r.length?(a.length?`<div class="gh">${t('onScr')}${LANG==='en'?` (${a.length})`:`（${a.length}）`}</div>`+a.map(x=>row(x,1)).join('')+`<div class="gh">${t('other')}</div>`:'')+b.map(x=>row(x,0)).join(''):`<dd>${t('none')}</dd>`}
 glist('');$('#gq').addEventListener('input',e=>glist(e.target.value));
 /* ---------- 韌體 ---------- */
 let ex,mem,DATA,ay=0,started=false,ended=0,haveFlash=0,btn=0,latch=0,keys=0,proc=null,actx=null,rd=0,lastT=0,gen=-1;
@@ -216,7 +268,7 @@ async function boot(opt){
  const saved=opt&&opt.fresh?null:await loadFlash();haveFlash=0;
  if(saved&&saved.length===1<<20){new Uint8Array(mem.buffer,ex.w_flash(),1<<20).set(saved);haveFlash=1}
  btn=0;keys=0;latch=opt&&opt.rescue?1:0;push();ex.w_pot(pot);paintLatch();
- lastT=performance.now();$('#stat').textContent=haveFlash?'已載入你上次的存檔':'原廠狀態';
+ lastT=performance.now();setStat(haveFlash?'saved':'factory');
  if(opt&&opt.rescue)setTimeout(()=>{latch=0;push();paintLatch()},1500);
 }
 function tick(){if(ex&&!ended){const now=performance.now();
@@ -249,8 +301,8 @@ const downAt={},simAt={};
 const later=(t0,min,fn)=>{const f=()=>{if(!ex||ex.w_time_us()-t0>=min)fn();else setTimeout(f,8)};f()};
 function bDown(i){simAt['b'+i]=ex?ex.w_time_us():0;btn|=1<<i;btnEl[i].classList.add('dn');downAt[i]=performance.now();push()}
 function bUp(i){if(!(btn&1<<i))return;const held=performance.now()-downAt[i]>450;later(simAt['b'+i],90000,()=>{btn&=~(1<<i);btnEl[i].classList.remove('dn');push()});showLast(BN[i],held)}
-const paintLatch=()=>{const on=[];btnEl.forEach((e,i)=>{const l=!!(latch&1<<i);e.classList.toggle('latch',l);if(l)on.push(BN[i]);const p=dev.querySelector(`[data-pin="${i}"]`);if(p){p.classList.toggle('on',l);p.setAttribute('aria-pressed',l);p.textContent=l?'放':'鎖'}});
- const hb=$('#holdbar');hb.classList.toggle('on',on.length>0);hb.querySelector('span').innerHTML=on.length?`鎖住中（一直按著）：<b>${on.join(' ＋ ')}</b>　現在可以點其他鍵組合`:''};
+const paintLatch=()=>{const on=[];btnEl.forEach((e,i)=>{const l=!!(latch&1<<i);e.classList.toggle('latch',l);if(l)on.push(BN[i]);const p=dev.querySelector(`[data-pin="${i}"]`);if(p){p.classList.toggle('on',l);p.setAttribute('aria-pressed',l);p.textContent=l?t('unlock'):t('lock');p.title=t('lockT',BN[i]);p.setAttribute('aria-label',t('lockA',BN[i]))}});
+ const hb=$('#holdbar');hb.classList.toggle('on',on.length>0);hb.querySelector('span').innerHTML=on.length?t('holding',on.join(' ＋ ')):''};
 function setLatch(i,v){const was=!!(latch&1<<i);if(was===v)return;if(v){latch|=1<<i;simAt['l'+i]=ex?ex.w_time_us():0;showLast(BN[i],true)}else latch&=~(1<<i);paintLatch();push()}
 const toggleLatch=i=>setLatch(i,!(latch&1<<i));
 function kDown(n){simAt['k'+n]=ex?ex.w_time_us():0;keys|=1<<n;keyEl[n].classList.add('dn');push()}
@@ -281,12 +333,25 @@ const held={};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea')))return;const k=e.key.toLowerCase();if(held[k]){e.preventDefault();return}
  if(k===' '){held[k]=1;e.preventDefault();bDown(12)}else if(k==='enter'){held[k]=1;e.preventDefault();bDown(13)}else if(CK[k]!==undefined){held[k]=1;e.preventDefault();kDown(CK[k])}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(!held[k])return;delete held[k];if(k===' ')bUp(12);else if(k==='enter')bUp(13);else if(CK[k]!==undefined)kUp(CK[k])});
-$('#power').onclick=()=>{$('#cover').remove();try{startAudio()}catch(e){$('#stat').textContent='這個瀏覽器無法播放聲音，只有畫面'}};
+$('#power').onclick=()=>{$('#cover').remove();try{startAudio()}catch(e){setStat('noAudio')}};
 $('#boot').onclick=async()=>{await saveFlash();await boot({})};
-$('#rescue').onclick=async()=>{await saveFlash();await boot({rescue:1});$('#last').innerHTML='<h2 style="font-size:17px">RESCUE</h2><p>開機時按住 OCT−。按 PLAY 用空專案啟動（存好的專案保留，按住 HOME＋白鍵 1 可叫回）。實機上按 REC 會進 USB 下載模式，這裡沒有作用。</p>'};
-let wipeArm=0;$('#wipe').onclick=async e=>{if(!wipeArm){wipeArm=1;e.target.textContent='再點一次確認清除';setTimeout(()=>{wipeArm=0;e.target.textContent='清除存檔，回到原廠'},3000);return}
- wipeArm=0;e.target.textContent='清除存檔，回到原廠';await wipeFlash();await boot({fresh:1})};
-boot({}).catch(err=>{$('#stat').textContent='韌體載入失敗：'+err.message});
+$('#rescue').onclick=async()=>{await saveFlash();await boot({rescue:1});$('#last').innerHTML=t('rescueTxt')};
+let wipeArm=0;$('#wipe').onclick=async e=>{if(!wipeArm){wipeArm=1;e.target.textContent=t('wipe2');setTimeout(()=>{wipeArm=0;e.target.textContent=t('wipe')},3000);return}
+ wipeArm=0;e.target.textContent=t('wipe');await wipeFlash();await boot({fresh:1})};
+function applyLang(){
+ BT=LANG==='en'?BT_EN:BT_ZH;FULL=LANG==='en'?FULL_EN:FULL_ZH;KN=LANG==='en'?KN_EN:KN_ZH;H.setLang(LANG);
+ document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');$('h1').textContent=t('title');
+ document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if((k==='now'||k==='last')&&e.dataset.live)return;e.innerHTML=t(k)});
+ $('#lang').textContent=t('langBtn');$('#lang').lang=LANG==='en'?'zh-Hant':'en';
+ $('#gq').placeholder=t('gq');$('#gq').setAttribute('aria-label',t('gqL'));$('#unhold').textContent=t('unhold');
+ dev.setAttribute('aria-label',t('panel'));$('#scr').setAttribute('aria-label',t('scr'));
+ dev.querySelectorAll('[data-wk]').forEach(e=>e.setAttribute('aria-label',t('white',e.dataset.wk)));dev.querySelectorAll('[data-bk]').forEach(e=>e.setAttribute('aria-label',t('black',e.dataset.bk)));
+ $('#stat').textContent=t(statKey)+statExtra;paintLatch();lastUi='';if(ex)renderNow();
+ if($('#last').dataset.live&&lastShown)showLast(...lastShown);glist($('#gq').value);
+}
+$('#lang').onclick=()=>{LANG=LANG==='en'?'zh':'en';try{localStorage.setItem('sloop3-lang',LANG)}catch(e){}applyLang()};
+applyLang();
+boot({}).catch(err=>setStat('fail',err.message));
 }</script>
 </body>
 </html>
