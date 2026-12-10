@@ -195,7 +195,44 @@ const PARTS = {
   15: ['琶音預覽', '照目前的設定，按住的和弦會被彈成哪些音：每格一步，越高的方塊音越高。'],
   24: ['16 格切片', '一小節 16 格：實心＝聲音通過，空的＝切掉，斜線＝STUT 重複；底下白線是正在播的那一格。'],
   big: ['中間的大字', '把上面四個欄位放大再顯示一次：左上 KNOB 1、右上 KNOB 2、左下 KNOB 3、右下 KNOB 4，意思和上面一樣。只有一個欄位時置中。']
- }
+ } ,
+ LAYER: [
+  ['大標題與旁邊的小字', '這一層（或這一頁）的名稱，例如 STEPS、MIX；旁邊的小字是提示或目前狀態。右上角出現 LOCK＝這一層被鎖住了（按住時點 HOME 可鎖住 / 解鎖）。'],
+  ['16 個方塊', '對應鍵盤上的 16 個白鍵：左上是白鍵 1，往右、往下數到右下的白鍵 16。每格寫著按那個鍵會做什麼；亮的格子＝目前選中或開啟，白框＝正在播。']
+ ],
+ PUNCH: [
+  ['大標題與旁邊的小字', 'PUNCH 即時效果層；旁邊是提示。'],
+  ['鍵盤圖', '把鍵盤畫成四排：下面的長條是白鍵，上面的小框是黑鍵，每個鍵上寫著它的效果名稱。按著的那個鍵會變白，效果只在按著時作用。']
+ ],
+ GRID: [
+  ['DRUMS 與右邊的名字', '左：頁名；右：目前選中的鼓聲（按黑鍵或轉 KNOB 1 選）。'],
+  ['16×16 格子', '每一橫排是一個鼓聲（共 16 個），每一直行是一步（16 步）。亮的格子＝那一步會打。選中的那一排用這一軌的顏色，顏色深淺是力度，格子裡的小缺口是連打次數；白框是目前選的步，最上面的白線是播放位置。']
+ ],
+ NOTES: [
+  ['頁名與右上的數字', '頁名（NOTES）；右上的彩色方塊是目前的軌號。'],
+  ['左邊的音名', '標出每個 C（例如 C4、C5）的位置；白色的是目前選的那個音。'],
+  ['鋼琴捲簾', '橫向是時間（一步一步），縱向是音高。色塊＝音符，越長響越久。空心＝GHOST 輕音，淡色＝SOFT，上緣白線＝重音，右邊小橫線＝滑音，白框＝目前選的音。綠色直線是播放位置，較亮的直條是現在要寫入的那一步。']
+ ],
+ SONG: [
+  ['大標題', 'SONG 歌曲頁；旁邊是提示。'],
+  ['歌曲的每一行', '左：行號；彩色方塊：這一行播哪個 pattern；BARS：播幾小節；MIX＝這一行有自己的混音；紅色 OFF＝這一行靜音；底下白線＝正在播這一行。沒有內容時會提示 SAVE＋14 再按 PLAY 錄一首。']
+ ],
+ REC: [
+  ['中間的指示', '照字做：PLAY A NOTE＝彈第一個音就開始錄、PRESS PLAY＝按 PLAY 先數四拍、PLAY FREELY＝自由彈。COUNT-IN 時的大數字是倒數。FREE TAKE（自由錄）顯示已錄秒數，以及會變成幾小節、多少 BPM。'],
+  ['軌道列表', '五軌；紅框那一軌就是要錄進去的軌。']
+ ],
+ MENU: [
+  ['MENU 與右邊的字', '設定選單；右邊是目前分區和它是第幾個（例如 SCREEN 1/5）。'],
+  ['分區標籤', '五個分區：SCREEN 螢幕、LIGHTS 燈光、AUDIO 聲音、SEQ 音序器、SYSTEM 系統。亮的是目前分區，轉 SELECT 切換，點 HOME 關閉選單。']
+ ],
+ KITP: [
+  ['鼓組名與 GRID / KIT / SOUND', '左：鼓組名稱；右：鼓軌 EDIT 的三頁，旁邊有色條的是現在這一頁（再點 EDIT 換頁）。'],
+  ['16 個 pad', '鼓組的 16 個鼓聲，打到時會亮；白框＝目前選的鼓聲（SOUND 頁），紅點＝這個鼓聲被靜音。']
+ ],
+ VIS: [
+  ['整個畫面', '視覺化動畫，跟著音樂動。轉 SELECT 換風格，點 HOME 或任一頁面按鈕回去。']
+ ]
+
 };
 /* 每個東西在 240×240 螢幕上的位置（照 app/ui.c） */
 const R5 = f => [0, 1, 2, 3, 4].map(f);
@@ -206,14 +243,34 @@ const RECT = {
   FOOT: [[[0,198,240,18]],[[0,216,240,24]]],
   GRAPH: [[0,72,240,126]]
 };
+const R4 = f => [0, 1, 2, 3].map(f);
+Object.assign(RECT, {
+  LAYER: [[[0,0,240,40]], [[0,40,240,144]]],
+  PUNCH: [[[0,0,240,40]], [[0,40,240,144]]],
+  GRID: [[[0,0,240,43]], [[0,44,240,132]]],
+  NOTES: [[[0,0,200,43],[202,4,36,34]], [[0,45,30,131]], [[30,45,208,131]]],
+  SONG: [[[0,0,240,40]], [0,1,2,3,4].map(i=>[0,44+27*i,240,26])],
+  REC: [[[0,42,240,64]], [[0,106,240,78]]],
+  MENU: [[[0,0,240,21]], [[0,21,240,24]]],
+  KITP: [[[0,40,240,44]], [[0,84,240,100]]],
+  VIS: [[[0,0,240,240]]]
+});
 const FRAME = new Set([2,3,4,5,6,7,9,10,11,13,14,15,17,24]), GRAPHED = new Set([5,7,10,15,24]);
-/* 回傳 {list:[[名稱, 說明, 位置]], knobs:[y,h] 上面四欄的位置, big:是否有放大的四格} */
+/* 回傳 {list:[[名稱, 說明, 位置]], knobs:[y,h] 四個旋鈕欄的位置（橫排）或 rows:true（設定選單直排）, big:是否有放大的四格} */
 function parts(u, pg) {
-  const id = +u.page, P = lang === 'en' && EN().PARTS && EN().PARTS.FOOT ? EN().PARTS : PARTS;
+  const id = +u.page, P = lang === 'en' && EN().PARTS && EN().PARTS.VIS ? EN().PARTS : PARTS;
   const zip = (k) => P[k].map((e, j) => [e[0], e[1], RECT[k][j]]);
   if (pg === 'TRACKS') return { list: zip('LIVE').concat(zip('TRACKS')), knobs: [184, 56] };
-  if (pg === 'RECSCR' || pg === 'KIT' || pg === 'SOUND') return { list: zip('LIVE'), knobs: [184, 56] };
-  if (FRAME.has(id) || (id === 8 && pg !== 'KIT' && pg !== 'SOUND')) {
+  if (id === 22) return { list: zip('LIVE').concat(zip('REC')), knobs: [184, 56] };
+  if (id === 8 && (pg === 'KIT' || pg === 'SOUND')) return { list: zip('LIVE').concat(zip('KITP')), knobs: [184, 56] };
+  if (id === 23) return { list: zip('MENU'), rows: true };
+  if (id === 20) return { list: zip('VIS'), knobs: null };
+  if (id === 12) return { list: zip('PUNCH'), knobs: [184, 56] };
+  if (id === 16) return { list: zip('GRID'), knobs: [180, 60] };
+  if (id === 18) return { list: zip('NOTES'), knobs: [180, 60] };
+  if (id === 19) return { list: zip('SONG'), knobs: [184, 56] };
+  if (id === 1) return { list: zip('LAYER'), knobs: [180, 60] };
+  if (FRAME.has(id) || id === 8) {
     const gk = GRAPHED.has(id) ? id : 'big', g = P.GRAPH[gk];
     return { list: zip('HEAD').concat([[g[0], g[1], RECT.GRAPH]]).concat(zip('FOOT')), knobs: [22, 50], big: gk === 'big' };
   }

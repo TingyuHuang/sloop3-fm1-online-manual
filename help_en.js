@@ -179,7 +179,44 @@ const PARTS = {
   15: ['Arp preview', 'Which notes the held chord turns into with the current settings: one cell per step, higher blocks are higher notes.'],
   24: ['16 slicer cells', 'One bar in 16 cells: solid = sound passes, empty = cut, hatched = STUT repeat; the white line under is the cell playing.'],
   big: ['Big text in the middle', 'The four fields above shown again, larger: top left KNOB 1, top right KNOB 2, bottom left KNOB 3, bottom right KNOB 4. Same meaning as above. Centred when there is only one field.']
- }
+ } ,
+ LAYER: [
+  ['Big title and small text', 'The name of this layer (or page), e.g. STEPS, MIX; the small text is a hint or the current state. LOCK at top right = this layer is locked (press HOME while holding to lock / unlock).'],
+  ['16 tiles', 'One per white key: top left is white key 1, counting right and down to white key 16 at bottom right. Each tile says what that key does; lit = selected or on, white frame = playing.']
+ ],
+ PUNCH: [
+  ['Big title and small text', 'The PUNCH performance-effect layer, with a hint.'],
+  ['Keyboard picture', 'The keyboard in four rows: long bars are white keys, small boxes above are black keys, each labelled with its effect. The key you hold turns white; the effect only works while held.']
+ ],
+ GRID: [
+  ['DRUMS and the name on the right', 'Left: the page; right: the selected drum sound (pick with a black key or KNOB 1).'],
+  ['16×16 grid', 'Each row is a drum sound (16 of them), each column a step (16 steps). A lit cell = that step plays. The selected row is in the track colour, its shade is the velocity, small notches are ratchets; the white frame is the selected step, the white line on top is the playhead.']
+ ],
+ NOTES: [
+  ['Page name and number, top right', 'The page name (NOTES); the coloured box at top right is the current track.'],
+  ['Note names on the left', 'Marks each C (e.g. C4, C5); the white one is the selected note.'],
+  ['Piano roll', 'Left to right is time (steps), bottom to top is pitch. Blocks are notes; longer sounds longer. Outline = GHOST, faint = SOFT, white top edge = accent, small line on the right = slide, white frame = selected note. The green line is the playhead; the brighter column is the step being written.']
+ ],
+ SONG: [
+  ['Big title', 'The SONG page, with a hint.'],
+  ['Each song line', 'Left: line number; coloured box: the pattern this line plays; BARS: how many bars; MIX = this line has its own mix; red OFF = muted; white line under = playing. When empty it suggests SAVE + 14, then PLAY, to record one.']
+ ],
+ REC: [
+  ['Instructions in the middle', 'Do what it says: PLAY A NOTE = recording starts on your first note, PRESS PLAY = PLAY counts four beats first, PLAY FREELY = play freely. During COUNT-IN the big number counts down. FREE TAKE shows the seconds recorded and the bars and BPM it will become.'],
+  ['Track list', 'The five tracks; the one in the red frame is the track being recorded.']
+ ],
+ MENU: [
+  ['MENU and the text on the right', 'The settings menu; on the right, the current section and its number (e.g. SCREEN 1/5).'],
+  ['Section tabs', 'Five sections: SCREEN, LIGHTS, AUDIO, SEQ (sequencer), SYSTEM. The lit one is current; turn SELECT to switch, press HOME to close.']
+ ],
+ KITP: [
+  ['Kit name and GRID / KIT / SOUND', 'Left: the kit name; right: the drum track\'s three EDIT pages, the one with a colour mark is current (press EDIT again to change).'],
+  ['16 pads', 'The kit\'s 16 sounds, lit when hit; white frame = selected sound (SOUND page), red dot = that sound is muted.']
+ ],
+ VIS: [
+  ['Whole screen', 'The visualizer, moving with the music. Turn SELECT to change style; press HOME or any page button to go back.']
+ ]
+
 };
 return { PAGE, F, E, G, PARTS };
 })();

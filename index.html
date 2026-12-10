@@ -237,8 +237,8 @@ function renderNow(){
  const PT=H.parts(u,pg),pt=PT&&PT.list;if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b],j)=>`<dt data-r="p${j}">${esc(a)}</dt><dd data-r="p${j}">${esc(b)}</dd>`).join('')}</dl>`;
  regions={};
  if(PT){pt.forEach((e,j)=>regions['p'+j]=e[2]);
-  const [ky,kh]=PT.knobs,lab=kn.map(([l])=>!!l.trim()),nl=lab.filter(Boolean).length;
-  kn.forEach((_,c)=>{if(!lab[c])return;const r=[[c*60,ky,60,kh]];
+  const lab=kn.map(([l])=>!!l.trim()),nl=lab.filter(Boolean).length;
+  if(PT.knobs||PT.rows)kn.forEach((_,c)=>{if(!lab[c])return;const r=PT.rows?[[0,46+50*c,240,50]]:[[c*60,PT.knobs[0],60,PT.knobs[1]]];
    if(PT.big)r.push(nl===1?[0,74,240,124]:[c&1?120:0,74+(c&2?62:0),120,62]);regions['k'+c]=r})}
  regText={};kn.forEach(([l,v],i)=>{if(l.trim())regText['k'+i]=[`KNOB ${i+1}：${l} ${v}`,H.field(pg,u.eng,l)||'']});if(pt)pt.forEach(([a,b],j)=>regText['p'+j]=[a,b]);
  $('#now').innerHTML=h;$('#now').dataset.live=1;
