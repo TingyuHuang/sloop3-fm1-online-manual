@@ -77,6 +77,8 @@ aside p{margin:0 0 8px;font-size:15px}
 #gq{width:100%;min-height:44px;font:16px "Noto Sans TC",sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);margin:4px 0 6px}
 #gd{max-height:320px;overflow:auto}
 #gd dt{color:var(--ink)}#gd dd{color:var(--mute)}
+#gd .gh{grid-column:1/-1;font:700 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:10px 0 4px;border-bottom:1px solid var(--rule);padding-bottom:3px}#gd .gh:first-child{margin-top:2px}
+#gd dt.on{color:#1b1c1f;background:#ffd24a55;border-radius:6px;padding:0 6px;align-self:start;justify-self:start}
 .how p{margin:0 0 6px;font-size:14px}
 kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 4px;background:var(--card)}
 .foot{color:var(--mute);font-size:13px;padding:0 max(2vw,12px) 24px;max-width:1100px}.foot a{color:inherit}
@@ -99,7 +101,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
  <aside aria-live="polite">
   <div id="now"><h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p></div>
   <div id="last" class="sec"><h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p></div>
-  <div class="sec" id="gl"><h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上看到看不懂的字，在這裡找。</p><input id="gq" type="search" placeholder="輸入縮寫或中文，例如 ATK、濾波" aria-label="搜尋名詞"><dl id="gd"></dl></div>
+  <div class="sec" id="gl"><h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p><input id="gq" type="search" placeholder="輸入縮寫或中文，例如 ATK、濾波" aria-label="搜尋名詞"><dl id="gd"></dl></div>
   <div class="sec how">
    <p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p>
    <p><b>旋鈕：</b>滾輪或上下拖曳。</p>
@@ -176,6 +178,10 @@ function renderNow(){
  const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}（${esc(g[1])}）</i>`:''}${esc(d||'（這一格的說明還沒整理）')}</div></div>`}).join('');
  h+=rows?`<div class="fields">${rows}</div>`:'<p class="k2">這一頁沒有旋鈕欄位。</p>';
  $('#now').innerHTML=h;
+ /* 收集畫面上出現的字，名詞表把它們排最前面 */
+ const seen=new Set(),tryT=t=>{t=(t||'').trim();if(!t)return;const k=gkey(t);if(k)seen.add(k)};
+ [u.name,u.title,u.eng,...kn.flatMap(([l,v])=>[l,v])].forEach(x=>{tryT(x);(x||'').split(/[^A-Za-z0-9#+]+/).forEach(tryT)});
+ onScr=seen;glist($('#gq').value);
 }
 function showLast(name,held){
  let h;
@@ -184,8 +190,12 @@ function showLast(name,held){
  else{const b=BT[name];if(!b)return;h=`<h2 style="font-size:17px">${esc(name)}${held?'（按住）':''}</h2><p class="k2">${esc(FULL[name]||'')}</p><dl><dt>點</dt><dd>${esc(b[0].replace(/^點[^：]*：?/,'')||b[0])}</dd>${b[1]?`<dt>按住</dt><dd>${esc(b[1].replace(/^按住[^：]*：?/,'')||b[1])}</dd>`:''}</dl>`}
  $('#last').innerHTML=h;
 }
+let onScr=new Set();
+const gkey=t=>{const l=t.replace(/\s+\d$/,'').trim();return H.G[l]?l:H.G[l.toUpperCase()]?l.toUpperCase():null};
 const gd=$('#gd');function glist(q){q=(q||'').trim().toLowerCase();const r=Object.entries(H.G).filter(([k,[e,z,x]])=>!q||(k+' '+e+' '+z+' '+x).toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));
- gd.innerHTML=r.map(([k,[e,z,x]])=>`<dt>${esc(k)}</dt><dd><b>${esc(z)}</b>　${esc(e)}${x?'<br>'+esc(x):''}</dd>`).join('')||'<dd>找不到，換個字試試。</dd>'}
+ const row=([k,[e,z,x]],on)=>`<dt${on?' class="on"':''}>${esc(k)}</dt><dd><b>${esc(z)}</b>　${esc(e)}${x?'<br>'+esc(x):''}</dd>`;
+ const a=r.filter(([k])=>onScr.has(k)),b=r.filter(([k])=>!onScr.has(k));
+ gd.innerHTML=r.length?(a.length?`<div class="gh">現在畫面上有的（${a.length}）</div>`+a.map(x=>row(x,1)).join('')+`<div class="gh">其他名詞</div>`:'')+b.map(x=>row(x,0)).join(''):'<dd>找不到，換個字試試。</dd>'}
 glist('');$('#gq').addEventListener('input',e=>glist(e.target.value));
 /* ---------- 韌體 ---------- */
 let ex,mem,DATA,ay=0,started=false,ended=0,haveFlash=0,btn=0,latch=0,keys=0,proc=null,actx=null,rd=0,lastT=0,gen=-1;
