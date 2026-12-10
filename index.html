@@ -77,6 +77,10 @@ aside p{margin:0 0 8px;font-size:15px}
 #gq{width:100%;min-height:44px;font:16px "Noto Sans TC",sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);margin:4px 0 6px}
 #gd{max-height:320px;overflow:auto}
 #now .ph{font:700 15px "Noto Sans TC",sans-serif;margin:14px 0 4px}#now .parts{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 10px;margin:0;font-size:14px}#now .parts dt{font-weight:700}#now .parts dd{margin:0}
+#tip{position:fixed;z-index:60;pointer-events:none;max-width:300px;padding:10px 14px;border-radius:12px;background:rgba(20,21,24,.82);backdrop-filter:blur(3px);color:#f2f2f2;font:14px/1.5 "Noto Sans TC",sans-serif;box-shadow:0 6px 20px #0005;display:none}
+#tip b{display:block;color:#ffd24a;font:700 15px "Noto Sans TC",sans-serif;margin-bottom:2px}
+#lead{position:fixed;inset:0;width:100vw;height:100vh;z-index:59;pointer-events:none}
+#now [data-r]{border-radius:8px;transition:background .12s}#now [data-r].hl{background:#ffd24a40}
 #gd dt{color:var(--ink)}#gd dd{color:var(--mute)}
 #gd .gh{grid-column:1/-1;font:700 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:10px 0 4px;border-bottom:1px solid var(--rule);padding-bottom:3px}#gd .gh:first-child{margin-top:2px}
 #gd dt.on{color:#1b1c1f;background:#ffd24a55;border-radius:6px;padding:0 6px;align-self:start;justify-self:start}
@@ -107,6 +111,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <div class="sec how" data-t="how"></div>
  </aside>
 </main>
+<div id="tip" role="tooltip"></div><svg id="lead" aria-hidden="true"></svg>
 <p class="foot" data-t="foot"></p>
 <script src="help.js"></script>
 <script src="help_en.js"></script>
@@ -120,7 +125,7 @@ const TX={zh:{
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
  gq:'輸入縮寫或中文，例如 ATK、濾波',gqL:'搜尋名詞',onScr:'現在畫面上有的',other:'其他名詞',none:'找不到，換個字試試。',
- how:'<p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p><p><b>旋鈕：</b>滾輪或上下拖曳。</p><p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p><p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>',
+ how:'<p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p><p><b>看懂螢幕：</b>滑鼠移到螢幕上的任何東西，旁邊會浮出半透明說明（不會擋到按鈕）；滑到右側的說明，會畫一條線指到螢幕上的位置。觸控螢幕用點的。</p><p><b>旋鈕：</b>滾輪或上下拖曳。</p><p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p><p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>',
  foot:'SLOOP 3 是 isod89 寫的開源韌體（GPL-3.0），原始碼在 <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>。這個網頁跑的是它未經修改的 fw/main.c、聲音引擎與介面程式碼，配上改寫自它的 PC 模擬器（host/hal.c）的瀏覽器版硬體層；本頁的原始碼與建置方式在 <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>，同樣以 GPL-3.0 釋出。這不是官方產品，可能和實機有些微差異（沒有 USB MIDI、電池固定 85%）。欄位說明整理自韌體原始碼與官方指南。',
  loading:'載入韌體中…',saved:'已載入你上次的存檔',factory:'原廠狀態',noAudio:'這個瀏覽器無法播放聲音，只有畫面',fail:'韌體載入失敗：',
  rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>開機時按住 OCT−。按 PLAY 用空專案啟動（存好的專案保留，按住 HOME＋白鍵 1 可叫回）。實機上按 REC 會進 USB 下載模式，這裡沒有作用。</p>',
@@ -135,7 +140,7 @@ const TX={zh:{
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
  gq:'Type an abbreviation or word, e.g. ATK, filter',gqL:'Search terms',onScr:'On the screen now',other:'Other terms',none:'Nothing found; try another word.',
- how:'<p><b>Holding and combos:</b> holding the mouse button holds the button. Buttons with a hold function (FX, SEL, EDIT, GLO, HOME, SAVE, ARP, SEQ, REC, OCT) have a small <b>lock</b> dot: click it and that button stays held (yellow), and a "Held" bar appears below the panel. Then click other buttons or keys to make the combo, e.g. lock SAVE and click white key 1. To let go, click the dot again, click the button itself, or press "Release all". Right-click or <kbd>Shift</kbd>+click a button also locks it.</p><p><b>Knobs:</b> mouse wheel or drag up/down.</p><p><b>Computer keyboard:</b> bottom row <kbd>Z</kbd>…<kbd>/</kbd> are white keys F3–A4, <kbd>S D F H J L ;</kbd> black keys; top row <kbd>Q</kbd>–<kbd>Y</kbd> are B4–G5, <kbd>2 3 4 6</kbd> black keys. <kbd>Space</kbd> = PLAY, <kbd>Enter</kbd> = REC.</p><p><b>Saving:</b> your projects and sounds stay in this browser.</p>',
+ how:'<p><b>Holding and combos:</b> holding the mouse button holds the button. Buttons with a hold function (FX, SEL, EDIT, GLO, HOME, SAVE, ARP, SEQ, REC, OCT) have a small <b>lock</b> dot: click it and that button stays held (yellow), and a "Held" bar appears below the panel. Then click other buttons or keys to make the combo, e.g. lock SAVE and click white key 1. To let go, click the dot again, click the button itself, or press "Release all". Right-click or <kbd>Shift</kbd>+click a button also locks it.</p><p><b>Reading the screen:</b> hover over anything on the screen and a see-through note appears beside it (it never blocks the buttons); hover over an explanation on the right and a line points to it on the screen. On touch screens, tap.</p><p><b>Knobs:</b> mouse wheel or drag up/down.</p><p><b>Computer keyboard:</b> bottom row <kbd>Z</kbd>…<kbd>/</kbd> are white keys F3–A4, <kbd>S D F H J L ;</kbd> black keys; top row <kbd>Q</kbd>–<kbd>Y</kbd> are B4–G5, <kbd>2 3 4 6</kbd> black keys. <kbd>Space</kbd> = PLAY, <kbd>Enter</kbd> = REC.</p><p><b>Saving:</b> your projects and sounds stay in this browser.</p>',
  foot:'SLOOP 3 is open-source firmware by isod89 (GPL-3.0), source at <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>. This page runs its unmodified fw/main.c, sound engines and UI code, with a browser hardware layer adapted from its PC twin (host/hal.c). This page\'s source and build are at <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>, also GPL-3.0. Not an official product; it may differ slightly from the real unit (no USB MIDI, battery fixed at 85%). Field descriptions come from the firmware source and the official guide.',
  loading:'Loading firmware…',saved:'Loaded your last save',factory:'Factory state',noAudio:'This browser cannot play sound; screen only',fail:'Firmware failed to load: ',
  rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>Hold OCT− at power-on. Press PLAY to start with an empty project (saved projects are kept; hold HOME + white key 1 to open them). On the real unit REC enters USB download mode; it does nothing here.</p>',
@@ -227,9 +232,19 @@ function renderNow(){
  let h=`<h2>${esc(pd?pd[0]:shown||t('screen'))}</h2><p class="k2">${t('track',u.trk+1)} · ${esc(u.eng)}${u.sound?' · '+esc(u.sound):''}${shown&&pd&&!pd[0].includes(shown)?' · '+t('onScreen')+esc(shown):''}</p>`;
  if(pd&&pd[1])h+=`<p>${esc(pd[1])}</p>`;
  if(pg==='ENGINE')h+=`<p class="k2">${t('engine')}${esc(u.eng)}</p>`;
- const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}${g[1]?'（'+esc(g[1])+'）':''}</i>`:''}${esc(d||t('noDesc'))}</div></div>`}).join('');
+ const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f" data-r="k${i}"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}${g[1]?'（'+esc(g[1])+'）':''}</i>`:''}${esc(d||t('noDesc'))}</div></div>`}).join('');
  h+=rows?`<div class="fields">${rows}</div>`:`<p class="k2">${t('noFields')}</p>`;
- const pt=H.parts(u,pg);if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+ const pt=H.parts(u,pg);if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b],j)=>`<dt data-r="p${j}">${esc(a)}</dt><dd data-r="p${j}">${esc(b)}</dd>`).join('')}</dl>`;
+ /* 螢幕上每個東西的位置（240×240 韌體座標，照 app/ui.c） */
+ regions={};const KR=(y,h)=>[0,1,2,3].forEach(c=>{regions['k'+c]=[[c*60,y,60,h]]});
+ const R5=(f)=>[0,1,2,3,4].map(f);
+ if(pt){const set=pg==='TRACKS'?'T':(pg==='RECSCR'||pg==='KIT'||pg==='SOUND')?'L':'H';
+  const LIVE=[[[2,2,62,34]],[[102,4,16,16]],[[120,3,58,18]],[[102,24,38,11]],[[208,0,32,24]],[[217,24,23,14]],[[172,2,66,20]]];
+  const TR=[R5(i=>[0,40+28*i,30,28]),R5(i=>[32,40+28*i,166,15]),R5(i=>[32,56+28*i,162,10]),R5(i=>[196,56+28*i,42,10])];
+  const HD=[[[2,2,26,16]],[[32,0,34,20]],[[62,0,100,20]],[[166,0,16,20]],[[215,0,23,16]],[[0,0,240,20]]];
+  const arr=set==='T'?LIVE.concat(TR):set==='L'?LIVE:HD;arr.forEach((r,j)=>regions['p'+j]=r);
+  if(set==='H')KR(22,50);else KR(184,56)}
+ regText={};kn.forEach(([l,v],i)=>{if(l.trim())regText['k'+i]=[`KNOB ${i+1}：${l} ${v}`,H.field(pg,u.eng,l)||'']});if(pt)pt.forEach(([a,b],j)=>regText['p'+j]=[a,b]);
  $('#now').innerHTML=h;$('#now').dataset.live=1;
  /* 收集畫面上出現的字，名詞表把它們排最前面 */
  const seen=new Set(),tryT=t=>{t=(t||'').trim();if(!t)return;const k=gkey(t);if(k)seen.add(k)};
@@ -340,6 +355,33 @@ $('#boot').onclick=async()=>{await saveFlash();await boot({})};
 $('#rescue').onclick=async()=>{await saveFlash();await boot({rescue:1});$('#last').innerHTML=t('rescueTxt')};
 let wipeArm=0;$('#wipe').onclick=async e=>{if(!wipeArm){wipeArm=1;e.target.textContent=t('wipe2');setTimeout(()=>{wipeArm=0;e.target.textContent=t('wipe')},3000);return}
  wipeArm=0;e.target.textContent=t('wipe');await wipeFlash();await boot({fresh:1})};
+/* ---------- 螢幕旁的半透明說明＋連線 ---------- */
+let regions={},regText={};
+const tip=$('#tip'),lead=$('#lead');
+const scrBox=()=>cv.getBoundingClientRect();
+function toPage(r){const b=scrBox(),k=b.width/240;return[b.left+r[0]*k,b.top+r[1]*k,r[2]*k,r[3]*k]}
+function drawHL(key,item){
+ const rs=regions[key];let h='';if(!rs){lead.innerHTML='';return}
+ const ps=rs.map(toPage);ps.forEach(([x,y,w,hh])=>h+=`<rect x="${x-2}" y="${y-2}" width="${w+4}" height="${hh+4}" rx="4" fill="#ffd24a33" stroke="#ffd24a" stroke-width="2"/>`);
+ if(item){const ib=item.getBoundingClientRect();if(ib.bottom>0&&ib.top<innerHeight){
+  const [x,y,w,hh]=ps.reduce((a,b)=>b[1]<a[1]?b:a);const sx=x+w,sy=y+hh/2,ex=ib.left-6,ey=ib.top+Math.min(ib.height/2,14);
+  h+=`<path d="M${sx} ${sy} C ${sx+80} ${sy}, ${ex-80} ${ey}, ${ex} ${ey}" fill="none" stroke="#ffd24a" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="${sx}" cy="${sy}" r="4" fill="#ffd24a"/><circle cx="${ex}" cy="${ey}" r="4" fill="#ffd24a"/>`}}
+ lead.innerHTML=h}
+function clearHL(){lead.innerHTML='';tip.style.display='none';document.querySelectorAll('#now .hl').forEach(e=>e.classList.remove('hl'))}
+function hitAt(cx_,cy_){const b=scrBox(),x=(cx_-b.left)*240/b.width,y=(cy_-b.top)*240/b.height;let best=null,ba=1e9;
+ for(const k in regions)for(const [rx,ry,rw,rh] of regions[k])if(x>=rx&&x<rx+rw&&y>=ry&&y<ry+rh&&rw*rh<ba){ba=rw*rh;best=k}return best}
+function showTip(key){const tx=regText[key];if(!tx){clearHL();return}
+ document.querySelectorAll('#now .hl').forEach(e=>e.classList.remove('hl'));document.querySelectorAll(`#now [data-r="${key}"]`).forEach(e=>e.classList.add('hl'));
+ drawHL(key,null);const b=scrBox(),r=toPage(regions[key].reduce((a,c)=>c[1]<a[1]?c:a));
+ tip.innerHTML=`<b>${esc(tx[0])}</b>${esc(tx[1])}`;tip.style.display='block';
+ let left=b.right+14,top=Math.max(8,r[1]-6);if(left+300>innerWidth)left=Math.max(8,b.left-314);tip.style.left=left+'px';tip.style.top=Math.min(top,innerHeight-tip.offsetHeight-8)+'px'}
+cv.addEventListener('pointermove',e=>{const k=hitAt(e.clientX,e.clientY);if(k)showTip(k);else clearHL()});
+cv.addEventListener('pointerdown',e=>{const k=hitAt(e.clientX,e.clientY);if(k)showTip(k)});
+cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clearHL()});
+$('#now').addEventListener('pointerover',e=>{const it=e.target.closest('[data-r]');if(!it){clearHL();return}const k=it.dataset.r;
+ document.querySelectorAll('#now .hl').forEach(x=>x.classList.remove('hl'));document.querySelectorAll(`#now [data-r="${k}"]`).forEach(x=>x.classList.add('hl'));tip.style.display='none';drawHL(k,it)});
+$('#now').addEventListener('pointerleave',clearHL);
+addEventListener('scroll',()=>{if(lead.innerHTML)clearHL()},true);addEventListener('resize',clearHL);
 function applyLang(){
  BT=LANG==='en'?BT_EN:BT_ZH;FULL=LANG==='en'?FULL_EN:FULL_ZH;KN=LANG==='en'?KN_EN:KN_ZH;H.setLang(LANG);
  document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');$('h1').textContent=t('title');
