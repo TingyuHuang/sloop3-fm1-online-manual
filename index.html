@@ -81,6 +81,7 @@ aside p{margin:0 0 8px;font-size:15px}
 #tip b{display:block;color:#ffd24a;font:700 15px "Noto Sans TC",sans-serif;margin-bottom:2px}
 #lead{position:fixed;inset:0;width:100vw;height:100vh;z-index:59;pointer-events:none}
 #now [data-r]{border-radius:8px;transition:background .12s}#now [data-r].hl{background:#ffd24a40}
+aside p,aside dd{white-space:pre-line}
 #gd dt{color:var(--ink)}#gd dd{color:var(--mute)}
 #gd .gh{grid-column:1/-1;font:700 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:10px 0 4px;border-bottom:1px solid var(--rule);padding-bottom:3px}#gd .gh:first-child{margin-top:2px}
 #gd dt.on{color:#1b1c1f;background:#ffd24a55;border-radius:6px;padding:0 6px;align-self:start;justify-self:start}
@@ -159,9 +160,9 @@ const BT_ZH={
  SEL:['點：調性 / 和弦頁（SEL、SEL 2）。','按住＋鍵：把歌曲的調設成那個音；旋鈕調 CHORD、SCALE、KEYS、TRANSP。'],
  ENV:['點：包絡頁（ENV、ENV DEST）。',''], LFO:['點：LFO 頁（LFO、LFO 2、LFO DEST）。',''],
  EDIT:['點：音色引擎頁（OSC…VOICE、SOUNDS）；鼓軌是 DRUMS 格狀 / KIT / SOUND。','按住＋鍵：清掉那個音的音符；＋OCT− 復原、＋OCT+ 重做。'],
- GLO:['點：整體設定頁（GLOBAL 速度、MASTER、SYSTEM、DRUMS、TEXTURE、MIDI、REC）。','按住：MIX 混音層，鍵 1–5 靜音、6–10 獨奏；＋F#3＝MIDI LEARN。'],
- HOME:['點：回主畫面；在主畫面再點＝視覺化。','按住：白鍵 1 OPEN、3 NEW、5 SAVE；按住 0.7 秒放開＝設定選單。'],
- SAVE:['點（主畫面）：SONG 與 PROJECT 頁；點（音色頁）：USER、PATTERNS、TOOLS。','按住＋白鍵 1–8：切 pattern（長按 1.5 秒＝存進去並存專案）；13 LOOP/SONG、14 SONG REC、15 本軌 / 全部、16 SONG 畫面。'],
+ GLO:['點：整體設定頁（GLOBAL 速度、MASTER、SYSTEM、DRUMS、TEXTURE、MIDI、REC）。','按住：MIX 混音層\n鍵 1–5：靜音\n鍵 6–10：獨奏\n＋F#3：MIDI LEARN'],
+ HOME:['點：回主畫面；在主畫面再點＝視覺化。','按住：\n＋白鍵 1：OPEN 開啟專案\n＋白鍵 3：NEW 新專案\n＋白鍵 5：SAVE 存專案\n按住 0.7 秒再放開：設定選單'],
+ SAVE:['點（主畫面）：SONG 與 PROJECT 頁；點（音色頁）：USER、PATTERNS、TOOLS。','按住：\n＋白鍵 1–8：切 pattern（長按 1.5 秒＝存進去並存專案）\n＋白鍵 13：LOOP / SONG\n＋白鍵 14：SONG REC\n＋白鍵 15：本軌 / 全部\n＋白鍵 16：SONG 畫面'],
  ARP:['點：琶音器頁（ARP、ARP 2）。','按住＋按住鍵：以 RATE 連打（roll）。'],
  SEQ:['點：鋼琴捲簾 NOTES、PATTERN、SONG；鼓軌是 DRUMS 格狀等。','按住：步驟層；再按住某一步可編輯那一步。'],
  PLAY:['點：開始 / 停止所有軌（song 模式播整首）。','開機時按住：m-bootloader 選單（實機）。'],
@@ -176,9 +177,9 @@ const BT_EN={
  SEL:['Press: key / chord pages (SEL, SEL 2).','Hold + key: set the song key to that note; knobs set CHORD, SCALE, KEYS, TRANSP.'],
  ENV:['Press: envelope pages (ENV, ENV DEST).',''], LFO:['Press: LFO pages (LFO, LFO 2, LFO DEST).',''],
  EDIT:['Press: sound engine pages (OSC…VOICE, SOUNDS); on the drum track, DRUMS grid / KIT / SOUND.','Hold + key: erase that note; +OCT− undo, +OCT+ redo.'],
- GLO:['Press: global pages (GLOBAL tempo, MASTER, SYSTEM, DRUMS, TEXTURE, MIDI, REC).','Hold: MIX layer, keys 1–5 mute, 6–10 solo; +F#3 = MIDI LEARN.'],
- HOME:['Press: back to the home screen; press again there for the visualizer.','Hold: white key 1 OPEN, 3 NEW, 5 SAVE; hold 0.7 s and release = settings menu.'],
- SAVE:['Press (home screen): SONG and PROJECT pages; press (sound pages): USER, PATTERNS, TOOLS.','Hold + white keys 1–8: switch pattern (hold 1.5 s = store and save project); 13 LOOP/SONG, 14 SONG REC, 15 this track / all, 16 SONG screen.'],
+ GLO:['Press: global pages (GLOBAL tempo, MASTER, SYSTEM, DRUMS, TEXTURE, MIDI, REC).','Hold: MIX layer\nkeys 1–5: mute\nkeys 6–10: solo\n+F#3: MIDI LEARN'],
+ HOME:['Press: back to the home screen; press again there for the visualizer.','Hold:\n+ white key 1: OPEN a project\n+ white key 3: NEW project\n+ white key 5: SAVE project\nHold 0.7 s and release: settings menu'],
+ SAVE:['Press (home screen): SONG and PROJECT pages; press (sound pages): USER, PATTERNS, TOOLS.','Hold:\n+ white keys 1–8: switch pattern (hold 1.5 s = store and save project)\n+ white key 13: LOOP / SONG\n+ white key 14: SONG REC\n+ white key 15: this track / all\n+ white key 16: SONG screen'],
  ARP:['Press: arpeggiator pages (ARP, ARP 2).','Hold + hold a key: roll at RATE.'],
  SEQ:['Press: piano roll NOTES, PATTERN, SONG; on the drum track, the DRUMS grid etc.','Hold: step layer; also hold a step to edit that step.'],
  PLAY:['Press: start / stop all tracks (song mode plays the whole song).','Hold at power-on: m-bootloader menu (real unit).'],
@@ -252,7 +253,7 @@ function showLast(name,held){
  let h;
  if(KN[name])h=`<h2 style="font-size:17px">${esc(name)}</h2><p class="k2">${esc(FULL[name]||'')}</p><p>${esc(KN[name])}</p>`;
  else if(name.startsWith('KNOB'))h=`<h2 style="font-size:17px">${esc(name)}</h2><p>${t('knobTurn',name.slice(-1))}</p>`;
- else{const b=BT[name];if(!b)return;h=`<h2 style="font-size:17px">${esc(name)}${held?t('held'):''}</h2><p class="k2">${esc(FULL[name]||'')}</p><dl><dt>${t('press')}</dt><dd>${esc(b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')||b[0])}</dd>${b[1]?`<dt>${t('hold')}</dt><dd>${esc(b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'')||b[1])}</dd>`:''}</dl>`}
+ else{const b=BT[name];if(!b)return;h=`<h2 style="font-size:17px">${esc(name)}${held?t('held'):''}</h2><p class="k2">${esc(FULL[name]||'')}</p><dl><dt>${t('press')}</dt><dd>${esc(b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')||b[0])}</dd>${b[1]?`<dt>${t('hold')}</dt><dd>${esc(b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'').replace(/^\s+/,'')||b[1])}</dd>`:''}</dl>`}
  $('#last').innerHTML=h;$('#last').dataset.live=1;lastShown=[name,held];
 }
 let onScr=new Set();
