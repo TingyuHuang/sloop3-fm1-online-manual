@@ -376,7 +376,7 @@ function showTip(key){const tx=regText[key];if(!tx){clearHL();return}
 let ctlT=0,ctlEl=null;
 function ctlTip(el){
  let ttl='',body='';
- if(el.classList.contains('bt')){const n=BN[+el.dataset.b],b=BT[n];ttl=`${n}　${FULL[n]||''}`;if(b)const C=LANG==='en'?': ':'：';body=`${t('press')}${C}${b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')}`+(b[1]?`\n\n${t('hold')}${C}${b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'').replace(/^\s+/,'')}`:'')}
+ if(el.classList.contains('bt')){const n=BN[+el.dataset.b],b=BT[n];ttl=`${n}　${FULL[n]||''}`;const C=LANG==='en'?': ':'：';if(b)body=`${t('press')}${C}${b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')}`+(b[1]?`\n\n${t('hold')}${C}${b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'').replace(/^\s+/,'')}`:'')}
  else if(el.classList.contains('kn')){const n=el.dataset.k;
   if(n.startsWith('KNOB')){const k='k'+(+n.slice(-1)-1),tx=regText[k];ttl=tx?tx[0]:n;body=tx?tx[1]:t('knobTurn',n.slice(-1))}
   else{ttl=`${n}　${FULL[n]||''}`;body=KN[n]||''}}
