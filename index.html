@@ -86,7 +86,7 @@ aside p{margin:0 0 8px;font-size:15px}
 .f strong span{font-weight:500;color:var(--mute);margin-left:6px}
 .f div{color:var(--ink);white-space:pre-line}
 .sec{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
-@media(min-width:901px){#lesson{max-height:42vh;overflow:auto;padding-bottom:0}#lesson .lb{position:sticky;bottom:0;background:light-dark(#fffbea,#25221a);padding:10px 0 12px;margin-top:4px}}
+@media(min-width:901px){#lesson:not([hidden]){display:flex;flex-direction:column;max-height:42vh}#lesson .lbody{flex:1 1 auto;min-height:0;overflow:auto}#lesson .lb{flex:none}}
 #lesson{border:2px solid #ffd24a;border-radius:14px;padding:14px 20px;margin-top:14px;background:light-dark(#fffbea,#25221a);color:var(--ink)}
 .col{min-width:0}#lesson p{white-space:pre-line;margin:0 0 8px;font-size:16px;max-width:78ch}#lesson h2{font:800 21px/1.25 Archivo,"Noto Sans TC",sans-serif}#lesson .k2{font-size:14px;color:var(--mute)}#lesson ol{columns:2;column-gap:32px}
 #lesson .lh{font:700 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:0 0 2px}#lesson h2{margin:0 0 8px}
@@ -481,12 +481,12 @@ function lcoach(sel){document.querySelectorAll('.coach').forEach(e=>e.classList.
 function lnext(){const L=LS[LM.li];if(LM.si+1<L.steps.length)lgo(LM.li,LM.si+1);else{LP.done[L.id]=1;LM.fin=true;lsave();lrender()}}
 function lrender(){const el=$('#lesson');if(!LM.on){el.hidden=true;lcoach(null);return}el.hidden=false;const zh=LANG!=='en',tt=o=>zh?o.zh:o.en;
  if(LM.toc){lcoach(null);const all=LS.every(L=>LP.done[L.id]);
-  el.innerHTML=`<h2>${t('lsTocH')}</h2><p class="k2">${all?t('lsAll'):t('lsTocP')}</p><ol>${LS.map((L,i)=>`<li class="${LP.done[L.id]?'d':''}"><button data-l="${i}">${esc(tt(L.t))}</button></li>`).join('')}</ol><div class="lb"><button data-a="reset">${t('lsReset')}</button><button data-a="exit">${t('lsExit')}</button></div>`;return}
+  el.innerHTML=`<div class="lbody"><h2>${t('lsTocH')}</h2><p class="k2">${all?t('lsAll'):t('lsTocP')}</p><ol>${LS.map((L,i)=>`<li class="${LP.done[L.id]?'d':''}"><button data-l="${i}">${esc(tt(L.t))}</button></li>`).join('')}</ol></div><div class="lb"><button data-a="reset">${t('lsReset')}</button><button data-a="exit">${t('lsExit')}</button></div>`;return}
  const L=LS[LM.li];
  if(LM.fin){lcoach(null);const nx=LM.li+1<LS.length;
-  el.innerHTML=`<p class="lh">${t('lsn',LM.li+1,LS.length)}</p><h2>${esc(t('lsDone',tt(L.t)))}</h2><div class="lb">${nx?`<button class="pri" data-a="nextl">${t('lsNextL')}${zh?'：':': '}${esc(tt(LS[LM.li+1].t))}</button>`:''}<button data-a="toc">${t('lsToc')}</button><button data-a="exit">${t('lsExit')}</button></div>`;return}
+  el.innerHTML=`<div class="lbody"><p class="lh">${t('lsn',LM.li+1,LS.length)}</p><h2>${esc(t('lsDone',tt(L.t)))}</h2></div><div class="lb">${nx?`<button class="pri" data-a="nextl">${t('lsNextL')}${zh?'：':': '}${esc(tt(LS[LM.li+1].t))}</button>`:''}<button data-a="toc">${t('lsToc')}</button><button data-a="exit">${t('lsExit')}</button></div>`;return}
  const st=lstep(),needOn=st.done&&!lstate().on&&!(st.hl||[]).includes('#power');
- el.innerHTML=`<p class="lh">${t('lsn',LM.li+1,LS.length)} · ${t('lsStep',LM.si+1,L.steps.length)}</p><h2>${esc(tt(L.t))}</h2><div class="dots">${L.steps.map((_,i)=>`<i class="${i<LM.si?'d':i===LM.si?'c':''}"></i>`).join('')}</div><p>${esc(tt(st))}</p>${needOn?`<p class="todo">${t('lsOn')}</p>`:''}${st.done?(LM.ok?`<p class="ok">${t('lsOk')}</p>`:`<p class="todo">${t('lsTodo')}</p>`):''}<div class="lb">${LM.li||LM.si?`<button data-a="prev">${t('lsPrev')}</button>`:''}<button class="pri" data-a="next">${st.done&&!LM.ok?t('lsSkip'):t('lsNext')}</button><button data-a="toc">${t('lsToc')}</button><button data-a="exit">${t('lsExit')}</button></div>`;
+ el.innerHTML=`<div class="lbody"><p class="lh">${t('lsn',LM.li+1,LS.length)} · ${t('lsStep',LM.si+1,L.steps.length)}</p><h2>${esc(tt(L.t))}</h2><div class="dots">${L.steps.map((_,i)=>`<i class="${i<LM.si?'d':i===LM.si?'c':''}"></i>`).join('')}</div><p>${esc(tt(st))}</p>${needOn?`<p class="todo">${t('lsOn')}</p>`:''}${st.done?(LM.ok?`<p class="ok">${t('lsOk')}</p>`:`<p class="todo">${t('lsTodo')}</p>`):''}</div><div class="lb">${LM.li||LM.si?`<button data-a="prev">${t('lsPrev')}</button>`:''}<button class="pri" data-a="next">${st.done&&!LM.ok?t('lsSkip'):t('lsNext')}</button><button data-a="toc">${t('lsToc')}</button><button data-a="exit">${t('lsExit')}</button></div>`;
  lcoach(needOn?['#power']:st.hl)}
 function lpoll(){if(!LM.on||LM.toc||LM.fin)return;const st=lstep();if(!st.done||LM.ok)return;const S=lstate();S.s0=LM.s0;let ok=false;try{ok=!!st.done(S)}catch(e){}
  if(ok){LM.ok=true;lrender();LM.adv=setTimeout(lnext,1400)}}
