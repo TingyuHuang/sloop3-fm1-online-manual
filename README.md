@@ -22,7 +22,7 @@ cd sloop3-fm1-online-manual
 
 `sloop3-fm1/` is the upstream source as a submodule, pinned to v3.4.4 (commit `c49c4b9`). `index.html`, `help.js`, `help_en.js`, `keys.js`, `lessons.js`, `sounds.js` and `fw.wasm` are the whole site and can go on any static host (GitHub Pages: Settings → Pages → Deploy from branch → `main` / root).
 
-`sounds.js`（「說明 ▾ > 樂器 / 音色縮寫一覽」：每個原廠音色與鼓組名稱的意思）由 `python3 tools/mksounds.py` 產生：名稱、類別、引擎和順序直接讀韌體的 `app/preset_data.c` 與 `engine/drumkits.c`，說明文字寫在腳本裡；韌體多了沒有說明的音色時腳本會報錯。
+`sounds.js`（「說明 ▾ > 樂器 / 音色 縮寫一覽」：每個原廠音色與鼓組名稱的意思）由 `python3 tools/mksounds.py` 產生：名稱、類別、引擎和順序直接讀韌體的 `app/preset_data.c` 與 `engine/drumkits.c`，說明文字寫在腳本裡；韌體多了沒有說明的音色時腳本會報錯。
 
 `sounds.js` (Help ▾ > Instrument (sound) names explained: what every factory sound and kit name means) is written by `python3 tools/mksounds.py`, which reads the names, categories, engines and order from the firmware's `app/preset_data.c` and `engine/drumkits.c`; the explanations live in the script, and it fails if the firmware has a sound it does not explain.
 
