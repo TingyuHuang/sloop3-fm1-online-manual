@@ -65,6 +65,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16
 /* 說明欄 */
 aside{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
 @media(max-width:900px){aside{position:static;max-height:none}}
+aside .tabs{position:sticky;top:-16px;z-index:2;display:flex;gap:4px;margin:-16px -18px 12px;padding:10px 10px 0;background:var(--card);border-bottom:1px solid var(--rule)}
+aside .tabs button{flex:1;min-height:40px;padding:0 6px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:600 14px "Noto Sans TC",sans-serif;cursor:pointer;position:relative;white-space:nowrap}
+aside .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#ffb400}
+aside .tabs button.new::after{content:"";position:absolute;top:8px;right:6px;width:7px;height:7px;border-radius:50%;background:#ffb400}
+aside .pane[hidden]{display:none}aside .pane.sec{border-top:0;margin-top:0;padding-top:0}
 aside h2{font:800 20px/1.25 Archivo,"Noto Sans TC",sans-serif;margin:0 0 4px}
 aside .k2{font-size:13px;color:var(--mute);margin:0 0 6px}
 aside p{margin:0 0 8px;font-size:15px}
@@ -126,10 +131,11 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <div id="lesson" hidden></div>
  </div>
  <aside aria-live="polite">
-  <div id="now" data-t="now"></div>
-  <div id="last" class="sec" data-t="last"></div>
-  <div class="sec" id="gl"><div data-t="glh"></div><input id="gq" type="search"><dl id="gd"></dl></div>
-  <div class="sec how" data-t="how"></div>
+  <div class="tabs" role="tablist"><button role="tab" data-tab="now" data-t="tabNow"></button><button role="tab" data-tab="last" data-t="tabLast"></button><button role="tab" data-tab="gl" data-t="tabGl"></button><button role="tab" data-tab="how" data-t="tabHow"></button></div>
+  <div id="now" class="pane" data-t="now"></div>
+  <div id="last" class="pane sec" data-t="last"></div>
+  <div class="pane sec" id="gl"><div data-t="glh"></div><input id="gq" type="search"><dl id="gd"></dl></div>
+  <div class="pane sec how" id="how" data-t="how"></div>
  </aside>
 </main>
 <div id="big" hidden><div class="bh"><span data-t="bigT">放大螢幕</span><button data-z="-1" type="button">−</button><button data-z="1" type="button">＋</button><button data-z="x" type="button">×</button></div><canvas id="bigc" width="240" height="240"></canvas></div>
@@ -144,7 +150,7 @@ const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SL
 
 /* ---------- 介面文字（中 / 英） ---------- */
 const TX={zh:{
- boot:'重新開機',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點紅色的「點一下開始」。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
+ boot:'重新開機',tabNow:'螢幕',tabLast:'剛剛按的',tabGl:'名詞',tabHow:'怎麼操作',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點紅色的「點一下開始」。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
  now:'<h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p>',
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
@@ -159,7 +165,7 @@ const TX={zh:{
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
  title:'SLOOP 3 Online FM-1'
 },en:{
- boot:'Restart',bigT:'Big screen (drag to move)',zoomA:'Enlarge the screen',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Click the red "Click to start" first.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
+ boot:'Restart',tabNow:'Screen',tabLast:'Last pressed',tabGl:'Terms',tabHow:'How to use',bigT:'Big screen (drag to move)',zoomA:'Enlarge the screen',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Click the red "Click to start" first.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
  now:'<h2>Screen guide</h2><p class="k2">After power-on, this follows the page on the screen and explains every field.</p>',
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
@@ -281,7 +287,7 @@ function showLast(name,held){
  if(KN[name])h=`<h2 style="font-size:17px">${esc(name)}</h2><p class="k2">${esc(FULL[name]||'')}</p><p>${esc(KN[name])}</p>`;
  else if(name.startsWith('KNOB'))h=`<h2 style="font-size:17px">${esc(name)}</h2><p>${t('knobTurn',name.slice(-1))}</p>`;
  else{const b=BT[name];if(!b)return;h=`<h2 style="font-size:17px">${esc(name)}${held?t('held'):''}</h2><p class="k2">${esc(FULL[name]||'')}</p><dl><dt>${t('press')}</dt><dd>${esc(b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')||b[0])}</dd>${b[1]?`<dt>${t('hold')}</dt><dd>${esc(b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'').replace(/^\s+/,'')||b[1])}</dd>`:''}</dl>`}
- $('#last').innerHTML=h;$('#last').dataset.live=1;lastShown=[name,held];
+ $('#last').innerHTML=h;$('#last').dataset.live=1;lastShown=[name,held];if(curTab!=='last')$('[data-tab=last]').classList.add('new');
 }
 let onScr=new Set();
 const gkey=t=>{const l=t.replace(/\s+\d$/,'').trim();return H.G[l]?l:H.G[l.toUpperCase()]?l.toUpperCase():null};
@@ -480,6 +486,13 @@ function lset(v){LM.on=v;$('#learn').classList.toggle('on',v);$('#learn').setAtt
   if(!started)lgo(0,0);else if(all){LM.toc=true;lrender()}else lgo(Math.min(LP.li||0,LS.length-1),Math.min(LP.si||0,LS[Math.min(LP.li||0,LS.length-1)].steps.length-1))}
  else lrender()}
 $('#learn').onclick=()=>lset(!LM.on);
+/* 右側說明分頁 */
+let curTab=(()=>{try{return localStorage.getItem('sloop3-tab')||'now'}catch(e){return'now'}})();
+function setTab(k){curTab=k;try{localStorage.setItem('sloop3-tab',k)}catch(e){}
+ document.querySelectorAll('aside [data-tab]').forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)b.classList.remove('new')});
+ document.querySelectorAll('aside .pane').forEach(p=>p.hidden=p.id!==k);$('aside').scrollTop=0}
+document.querySelector('aside .tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
+setTab(curTab);
 function applyLang(){
  BT=LANG==='en'?BT_EN:BT_ZH;FULL=LANG==='en'?FULL_EN:FULL_ZH;KN=LANG==='en'?KN_EN:KN_ZH;H.setLang(LANG);
  document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');$('h1').textContent=t('title');
