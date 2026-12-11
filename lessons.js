@@ -24,7 +24,7 @@ const L = [
    en:'Structure\n\n5 tracks: 1–4 synths, 5 drums\n8 patterns per track (a phrase that loops)\nA pattern is 1–128 steps, up to 8 bars at 1/16 a step (DIV changes a step\'s length)\nTracks can have different lengths, so loops drift against each other\nA song = in order, which pattern each track plays and for how many bars, up to 96 lines\nOne project is stored in the unit' }
 ]},
 { id:'start', t:{zh:'開機與第一個聲音', en:'Power on and first sounds'}, steps:[
- { zh:'開機：在 FM-1 上的歡迎畫面點「開始教學」（或「略過教學」）。瀏覽器要你點一下才允許發出聲音；已經開機的話，這一步會自動打勾。', en:'Power on: on the welcome card over the FM-1, click "Start the lessons" (or "Skip"). Browsers need a click before they play sound; if it is already on, this step ticks itself.', hl:['#power'], done:S => S.on },
+ { zh:'開機：在一打開網頁時的歡迎卡點「開始教學」（或「略過教學」）。瀏覽器要你點一下才允許發出聲音；已經開機的話，這一步會自動打勾。', en:'Power on: on the welcome card shown when the page opens, click "Start the lessons" (or "Skip"). Browsers need a click before they play sound; if it is already on, this step ticks itself.', hl:['#power'], done:S => S.on },
  { zh:'這是主畫面 TRACKS：5 條橫列就是 5 軌。\n\n左邊＝軌號\n中間＝音色名稱\n下面的細條＝這一軌的 pattern 長度與播放位置\n\n滑鼠移到螢幕上任何東西都會跳出說明。', en:'This is the home screen, TRACKS: the 5 rows are the 5 tracks.\n\nLeft = track number\nMiddle = sound name\nThin bar below = the pattern\'s length and play position\n\nHover anything on the screen for an explanation.', hl:['#bez'] },
  { zh:'彈幾個鍵盤上的鍵（白鍵、黑鍵都可以）。', en:'Play a few keys on the keyboard (white or black).', hl:[wk(5), wk(6), wk(7), wk(8)], done:S => evs(S, e => e.t === 'k') >= 3 },
  { zh:'點 OCT+ 升一個八度，再彈幾個鍵。OCT− 降回來。', en:'Press OCT+ to go up an octave and play again. OCT− brings it back down.', hl:[bt(B.OCTp), bt(B.OCTm)], done:S => pressed(S, B.OCTp) || pressed(S, B.OCTm) },
