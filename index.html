@@ -69,7 +69,8 @@ aside p{margin:0 0 8px;font-size:15px}
 .f strong span{font-weight:500;color:var(--mute);margin-left:6px}
 .f div{color:var(--ink);white-space:pre-line}
 .sec{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
-#lesson{border:2px solid #ffd24a;border-radius:12px;padding:12px 14px;margin-bottom:14px;background:light-dark(#fffbea,#25221a);color:var(--ink)}
+#lesson{border:2px solid #ffd24a;border-radius:14px;padding:14px 20px;margin-top:14px;background:light-dark(#fffbea,#25221a);color:var(--ink)}
+.col{min-width:0}#lesson p{white-space:pre-line;margin:0 0 8px;font-size:16px;max-width:78ch}#lesson h2{font:800 21px/1.25 Archivo,"Noto Sans TC",sans-serif}#lesson .k2{font-size:14px;color:var(--mute)}#lesson ol{columns:2;column-gap:32px}
 #lesson .lh{font:700 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:0 0 2px}#lesson h2{margin:0 0 8px}
 #lesson .dots{display:flex;gap:5px;margin:0 0 10px}#lesson .dots i{width:18px;height:6px;border-radius:3px;background:light-dark(#e2dccb,#4a4d55)}#lesson .dots i.d{background:#3aa55d}#lesson .dots i.c{background:#ffb400}
 #lesson .ok{color:light-dark(#2f8a4b,#7fdc9a);font-weight:700;margin:6px 0}#lesson .todo{color:var(--mute);font-size:13px;margin:6px 0}
@@ -112,12 +113,13 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
  </div>
 </header>
 <main>
- <div id="stage"><div id="dev" role="application" aria-label="FM-1 面板">
+ <div class="col"><div id="stage"><div id="dev" role="application" aria-label="FM-1 面板">
   <div id="bez"><canvas id="scr" width="240" height="240" aria-label="SLOOP 3 螢幕"></canvas></div>
   <div id="cover"><button id="power" data-t="power">點一下開始（開啟聲音）</button></div>
  </div></div>
- <aside aria-live="polite">
   <div id="lesson" hidden></div>
+ </div>
+ <aside aria-live="polite">
   <div id="now" data-t="now"></div>
   <div id="last" class="sec" data-t="last"></div>
   <div class="sec" id="gl"><div data-t="glh"></div><input id="gq" type="search"><dl id="gd"></dl></div>
@@ -425,7 +427,7 @@ function lev(e){try{if(LM.on)LM.ev.push(e)}catch(_){}}
 function lstate(){const on=!!ex&&!$('#cover');let u={page:-1,name:'',title:'',trk:-1},T={w:Array(16).fill([0,'']),b:Array(11).fill([0,'']),sub:'',drum:false,playing:false};
  if(on){const a=readUi().split('\t');u={page:a[0],name:a[1],title:a[2],trk:+a[3]};T=KS.parse(readTiles())}return{on,u,T,latch,ev:LM.ev}}
 const lstep=()=>LS[LM.li].steps[LM.si];
-function lgo(li,si){clearTimeout(LM.adv);LM.li=li;LM.si=si;LM.toc=false;LM.fin=false;LM.ok=false;LM.ev=[];LM.s0=lstate();lsave();lrender();$('aside').scrollTop=0}
+function lgo(li,si){clearTimeout(LM.adv);LM.li=li;LM.si=si;LM.toc=false;LM.fin=false;LM.ok=false;LM.ev=[];LM.s0=lstate();lsave();lrender()}
 function lcoach(sel){document.querySelectorAll('.coach').forEach(e=>e.classList.remove('coach'));(sel||[]).forEach(q=>document.querySelectorAll(q).forEach(e=>e.classList.add('coach')))}
 function lnext(){const L=LS[LM.li];if(LM.si+1<L.steps.length)lgo(LM.li,LM.si+1);else{LP.done[L.id]=1;LM.fin=true;lsave();lrender()}}
 function lrender(){const el=$('#lesson');if(!LM.on){el.hidden=true;lcoach(null);return}el.hidden=false;const zh=LANG!=='en',tt=o=>zh?o.zh:o.en;

@@ -16,8 +16,8 @@ const page = S => +S.u.page;
 
 const L = [
 { id:'idea', t:{zh:'SLOOP 3 是什麼', en:'What SLOOP 3 is'}, steps:[
- { zh:'SLOOP 3 把 FM-1 變成一台「循環音序器＋合成器」。\n\n你彈或點出一小段，它會一直循環；你再一層一層疊上去，最後把幾段串成一首歌。\n\n這個教學會帶你實際操作一遍。右邊亮黃框的地方就是這一步要動的東西；做對了會自動打勾，也可以隨時按「下一步」跳過。',
-   en:'SLOOP 3 turns the FM-1 into a looping sequencer plus synth.\n\nPlay or tap in a short phrase and it keeps looping; layer more on top, then chain the parts into a song.\n\nThis tutorial walks you through it hands-on. The part outlined in yellow is what to use in each step; doing it ticks the step, and you can always press Next to skip.' },
+ { zh:'SLOOP 3 把 FM-1 變成一台「循環音序器＋合成器」。\n\n你彈或點出一小段，它會一直循環；你再一層一層疊上去，最後把幾段串成一首歌。\n\n這個教學會帶你實際操作一遍。上面 FM-1 上亮黃框的地方，就是這一步要動的東西；做對了會自動打勾，也可以隨時按「下一步」跳過。',
+   en:'SLOOP 3 turns the FM-1 into a looping sequencer plus synth.\n\nPlay or tap in a short phrase and it keeps looping; layer more on top, then chain the parts into a song.\n\nThis tutorial walks you through it hands-on. The part of the FM-1 above outlined in yellow is what to use in each step; doing it ticks the step, and you can always press Next to skip.' },
  { zh:'格子與時間\n\n一步（一格）＝1/16 音符\n16 步＝一小節（4/4）\n\n即時彈進去的音會保留原本的時間點（每一步再細分成 96 份），QUANT 決定要對齊格子多少。',
    en:'Grid and timing\n\nOne step = a 1/16 note\n16 steps = one bar (4/4)\n\nNotes played live keep their timing (each step is split into 96 ticks); QUANT sets how much they snap to the grid.' },
  { zh:'結構\n\n5 軌：1–4 合成器，5 鼓\n每軌 8 個 pattern（一段可循環的樂句）\n一個 pattern 1–128 步，用 1/16 一步時最長 8 小節（DIV 可以改一步的長度）\n每軌長度可以不同，循環會錯開\n一首歌＝依序排「每軌播哪個 pattern、播幾小節」，最多 96 行\n機器裡存一個專案',
