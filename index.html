@@ -144,7 +144,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <button class="tog" id="learn" data-t="learnBtn">教學模式</button>
   <div class="dd"><button class="tog" id="helpBtn" data-t="helpMenu" aria-haspopup="true" aria-expanded="false">說明 ▾</button><div class="menu" id="helpMenu" hidden>
    <button class="mi" id="howBtn" data-t="tabHow">怎麼操作</button>
-   <button class="mi" id="sndBtn" data-t="sndT">樂器（音色）縮寫一覽</button>
+   <button class="mi" id="sndBtn" data-t="sndT">樂器 / 音色縮寫一覽</button>
    <button class="mi" id="aboutBtn" data-t="aboutT">關於本站與授權</button>
   </div></div>
   <button class="tog" id="lang" lang="en" aria-label="Switch language / 切換語言">English</button>
@@ -178,7 +178,7 @@ const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SL
 
 /* ---------- 介面文字（中 / 英） ---------- */
 const TX={zh:{
- boot:'重新開機',helpMenu:'說明 ▾',sndT:'樂器（音色）縮寫一覽',sndIntro:'SLOOP 3 每一個原廠音色和鼓組的名稱是什麼意思。名稱、類別、引擎和排列順序都直接取自 SLOOP 3 v3.4.4 韌體，順序就是轉 PRESETS 時出現的順序。',sndQ:'搜尋，例如 STR、鋼琴、PAD',sndParts:'名稱裡常見的縮寫',sndEng:'音色引擎（螢幕左下角的白字）',sndKits:'鼓組（第 5 軌）',sndNone:'找不到，換個字試試。',sndNow:'目前音色',sndPage:'這一頁的音色',sndMore:'完整列表：上方「說明 ▾」>「樂器（音色）縮寫一覽」。',sndUser:'這是你自己存的或匯入的音色，名字是你取的。',aboutT:'關於本站與授權',devMenu:'開機與重置 ▾',tabNow:'螢幕',tabLast:'剛剛按的',tabGl:'名詞',tabHow:'怎麼操作',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點「開始教學」或「略過教學」開機。',welTag:'互動教學',welH:'一步一步學會 FM-1 ＋ SLOOP 3',welP:'跟著 12 堂課，直接在這台 FM-1 上動手做：從彈第一個音，到錄一段循環、存成專案。',welGo:'開始教學',welRes:n=>`繼續教學（第 ${n} 課）`,welRev:'複習教學',welSkip:'略過教學，直接開始',welSm:'兩個按鈕都會開啟聲音。之後隨時可以按上方的「教學模式」回來上課。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
+ boot:'重新開機',helpMenu:'說明 ▾',sndT:'樂器 / 音色縮寫一覽',sndIntro:'SLOOP 3 每一個原廠音色和鼓組的名稱是什麼意思。名稱、類別、引擎和排列順序都直接取自 SLOOP 3 v3.4.4 韌體，順序就是轉 PRESETS 時出現的順序。',sndQ:'搜尋，例如 STR、鋼琴、PAD',sndParts:'名稱裡常見的縮寫',sndEng:'音色引擎（螢幕左下角的白字）',sndKits:'鼓組（第 5 軌）',sndNone:'找不到，換個字試試。',sndNow:'目前音色',sndPage:'這一頁的音色',sndMore:'完整列表：上方「說明 ▾」>「樂器 / 音色縮寫一覽」。',sndUser:'這是你自己存的或匯入的音色，名字是你取的。',aboutT:'關於本站與授權',devMenu:'開機與重置 ▾',tabNow:'螢幕',tabLast:'剛剛按的',tabGl:'名詞',tabHow:'怎麼操作',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點「開始教學」或「略過教學」開機。',welTag:'互動教學',welH:'一步一步學會 FM-1 ＋ SLOOP 3',welP:'跟著 12 堂課，直接在這台 FM-1 上動手做：從彈第一個音，到錄一段循環、存成專案。',welGo:'開始教學',welRes:n=>`繼續教學（第 ${n} 課）`,welRev:'複習教學',welSkip:'略過教學，直接開始',welSm:'兩個按鈕都會開啟聲音。之後隨時可以按上方的「教學模式」回來上課。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
  now:'<h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p>',
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
@@ -553,7 +553,7 @@ setTab(curTab);
 const fitAside=()=>{const a=$('aside');if(innerWidth<=900){a.style.maxHeight='';return}const top=Math.max(10,a.getBoundingClientRect().top);a.style.maxHeight=Math.max(280,innerHeight-top-17)+'px'};
 addEventListener('resize',fitAside);addEventListener('scroll',fitAside,{passive:true});fitAside();
 new ResizeObserver(()=>{fit();fitAside()}).observe($('#lesson'));
-/* 樂器（音色）縮寫一覽：sounds.js（由韌體產生） */
+/* 樂器 / 音色縮寫一覽：sounds.js（由韌體產生） */
 const SN=window.SLOOP_SOUNDS;
 const SC={BASS:'#3d8bff',KEYS:'#f0a020',ORGAN:'#c0602a',PAD:'#8a6cff',LEAD:'#ff4d6a',PLUCK:'#20b8a8',STAB:'#ff8a3d',VOICE:'#e05cc0',FX:'#7f8c99',KIT:'#e5412d','YOUR KITS':'#d4a017',FAVS:'#d4a017',parts:'#e5412d',eng:'#3fb06a'};
 const SE={ANALOG:'#3d8bff',DIGITAL:'#20b8a8',PHASE:'#8a6cff',LOFI:'#3fb06a',SAMPLE:'#f0a020',VOICE:'#e05cc0',TRIO:'#ff8a3d',WHEEL:'#c0602a',GRAIN:'#6c8cff',FM6:'#14a0c8',PHYS:'#a0782a',NOISE:'#7f8c99',DRUMS:'#e5412d',SLICE:'#ff4d6a'};
