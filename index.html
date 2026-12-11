@@ -69,6 +69,9 @@ aside .tabs{position:sticky;top:-16px;z-index:2;display:flex;gap:4px;margin:-16p
 aside .tabs button{flex:1;min-height:40px;padding:0 6px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:600 14px "Noto Sans TC",sans-serif;cursor:pointer;position:relative;white-space:nowrap}
 aside .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#ffb400}
 aside .tabs button.new::after{content:"";position:absolute;top:8px;right:6px;width:7px;height:7px;border-radius:50%;background:#ffb400}
+#howDlg{max-width:min(640px,92vw);max-height:85vh;border:1px solid var(--rule);border-radius:16px;background:var(--card);color:var(--ink);padding:0 22px 18px;box-shadow:0 30px 70px -20px #000b}
+#howDlg .how,#howDlg .how p{color:var(--ink);font-size:15px;line-height:1.65}#howDlg::backdrop{background:#0007}#howDlg .dh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--card);padding:16px 0 8px}#howDlg h2{margin:0;font:800 20px Archivo,"Noto Sans TC",sans-serif}
+#howX{width:44px;height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:700 24px/1 sans-serif;cursor:pointer}#howDlg p{font-size:15px;margin:0 0 10px}
 aside .pane[hidden]{display:none}aside .pane.sec{border-top:0;margin-top:0;padding-top:0}
 aside h2{font:800 20px/1.25 Archivo,"Noto Sans TC",sans-serif;margin:0 0 4px}
 aside .k2{font-size:13px;color:var(--mute);margin:0 0 6px}
@@ -119,6 +122,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <button class="tog" id="rescue" data-t="rescue">開機按住 OCT−（RESCUE）</button>
   <button class="tog" id="wipe" data-t="wipe">清除存檔，回到原廠</button>
   <button class="tog" id="learn" data-t="learnBtn">教學模式</button>
+  <button class="tog" id="howBtn" data-t="tabHow">怎麼操作</button>
   <button class="tog" id="lang" lang="en" aria-label="Switch language / 切換語言">English</button>
   <span id="stat">載入韌體中…</span>
  </div>
@@ -131,14 +135,14 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <div id="lesson" hidden></div>
  </div>
  <aside aria-live="polite">
-  <div class="tabs" role="tablist"><button role="tab" data-tab="now" data-t="tabNow"></button><button role="tab" data-tab="last" data-t="tabLast"></button><button role="tab" data-tab="gl" data-t="tabGl"></button><button role="tab" data-tab="how" data-t="tabHow"></button></div>
+  <div class="tabs" role="tablist"><button role="tab" data-tab="now" data-t="tabNow"></button><button role="tab" data-tab="last" data-t="tabLast"></button><button role="tab" data-tab="gl" data-t="tabGl"></button></div>
   <div id="now" class="pane" data-t="now"></div>
   <div id="last" class="pane sec" data-t="last"></div>
   <div class="pane sec" id="gl"><div data-t="glh"></div><input id="gq" type="search"><dl id="gd"></dl></div>
-  <div class="pane sec how" id="how" data-t="how"></div>
  </aside>
 </main>
 <div id="big" hidden><div class="bh"><span data-t="bigT">放大螢幕</span><button data-z="-1" type="button">−</button><button data-z="1" type="button">＋</button><button data-z="x" type="button">×</button></div><canvas id="bigc" width="240" height="240"></canvas></div>
+<dialog id="howDlg"><div class="dh"><h2 data-t="tabHow"></h2><button type="button" id="howX" aria-label="close">×</button></div><div class="how" data-t="how"></div></dialog>
 <div id="tip" role="tooltip"></div><svg id="lead" aria-hidden="true"></svg>
 <p class="foot" data-t="foot"></p>
 <script src="help.js"></script>
@@ -155,7 +159,7 @@ const TX={zh:{
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
  gq:'輸入縮寫或中文，例如 ATK、濾波',gqL:'搜尋名詞',onScr:'現在畫面上有的',other:'其他名詞',none:'找不到，換個字試試。',
- how:'<p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p><p><b>看懂螢幕和按鈕：</b>滑鼠移到螢幕上的任何東西，或任何按鈕、旋鈕，旁邊會浮出半透明說明（不會擋到按鈕）；滑到右側的說明，會畫一條線指到螢幕上的位置。觸控螢幕用點的。</p><p><b>旋鈕：</b>滾輪或上下拖曳。</p><p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p><p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>',
+ how:'<p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p><p><b>看懂螢幕和按鈕：</b>滑鼠移到螢幕上的任何東西，或任何按鈕、旋鈕，旁邊會浮出半透明說明（不會擋到按鈕）；滑到右側的說明，會畫一條線指到螢幕上的位置。觸控螢幕用點的。</p><p><b>旋鈕：</b>滾輪或上下拖曳。</p><p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p><p><b>放大螢幕：</b>點螢幕右下角的 ⤢，會開一個可拖曳的大螢幕，＋ / − 調大小。</p><p><b>觸控：</b>點、按住、在琴鍵上滑、上下拖旋鈕都可以；按下的東西會短暫顯示說明。</p><p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>',
  foot:'SLOOP 3 是 isod89 寫的開源韌體（GPL-3.0），原始碼在 <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>。這個網頁跑的是它未經修改的 fw/main.c、聲音引擎與介面程式碼，配上改寫自它的 PC 模擬器（host/hal.c）的瀏覽器版硬體層；本頁的原始碼與建置方式在 <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>，同樣以 GPL-3.0 釋出。這不是官方產品，可能和實機有些微差異（沒有 USB MIDI、電池固定 85%）。欄位說明整理自韌體原始碼與官方指南。',
  loading:'載入韌體中…',saved:'已載入你上次的存檔',factory:'原廠狀態',noAudio:'這個瀏覽器無法播放聲音，只有畫面',fail:'韌體載入失敗：',
  rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>開機時按住 OCT−。按 PLAY 用空專案啟動（存好的專案保留，按住 HOME＋白鍵 1 可叫回）。實機上按 REC 會進 USB 下載模式，這裡沒有作用。</p>',
@@ -170,7 +174,7 @@ const TX={zh:{
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
  gq:'Type an abbreviation or word, e.g. ATK, filter',gqL:'Search terms',onScr:'On the screen now',other:'Other terms',none:'Nothing found; try another word.',
- how:'<p><b>Holding and combos:</b> holding the mouse button holds the button. Buttons with a hold function (FX, SEL, EDIT, GLO, HOME, SAVE, ARP, SEQ, REC, OCT) have a small <b>lock</b> dot: click it and that button stays held (yellow), and a "Held" bar appears below the panel. Then click other buttons or keys to make the combo, e.g. lock SAVE and click white key 1. To let go, click the dot again, click the button itself, or press "Release all". Right-click or <kbd>Shift</kbd>+click a button also locks it.</p><p><b>Reading the screen and buttons:</b> hover over anything on the screen, or any button or knob, and a see-through note appears beside it (it never blocks the buttons); hover over an explanation on the right and a line points to it on the screen. On touch screens, tap.</p><p><b>Knobs:</b> mouse wheel or drag up/down.</p><p><b>Computer keyboard:</b> bottom row <kbd>Z</kbd>…<kbd>/</kbd> are white keys F3–A4, <kbd>S D F H J L ;</kbd> black keys; top row <kbd>Q</kbd>–<kbd>Y</kbd> are B4–G5, <kbd>2 3 4 6</kbd> black keys. <kbd>Space</kbd> = PLAY, <kbd>Enter</kbd> = REC.</p><p><b>Saving:</b> your projects and sounds stay in this browser.</p>',
+ how:'<p><b>Holding and combos:</b> holding the mouse button holds the button. Buttons with a hold function (FX, SEL, EDIT, GLO, HOME, SAVE, ARP, SEQ, REC, OCT) have a small <b>lock</b> dot: click it and that button stays held (yellow), and a "Held" bar appears below the panel. Then click other buttons or keys to make the combo, e.g. lock SAVE and click white key 1. To let go, click the dot again, click the button itself, or press "Release all". Right-click or <kbd>Shift</kbd>+click a button also locks it.</p><p><b>Reading the screen and buttons:</b> hover over anything on the screen, or any button or knob, and a see-through note appears beside it (it never blocks the buttons); hover over an explanation on the right and a line points to it on the screen. On touch screens, tap.</p><p><b>Knobs:</b> mouse wheel or drag up/down.</p><p><b>Computer keyboard:</b> bottom row <kbd>Z</kbd>…<kbd>/</kbd> are white keys F3–A4, <kbd>S D F H J L ;</kbd> black keys; top row <kbd>Q</kbd>–<kbd>Y</kbd> are B4–G5, <kbd>2 3 4 6</kbd> black keys. <kbd>Space</kbd> = PLAY, <kbd>Enter</kbd> = REC.</p><p><b>Big screen:</b> click ⤢ at the bottom-right of the screen for a draggable enlarged screen; + / − resize it.</p><p><b>Touch:</b> tap, hold, slide across keys and drag knobs up and down; whatever you press shows its help briefly.</p><p><b>Saving:</b> your projects and sounds stay in this browser.</p>',
  foot:'SLOOP 3 is open-source firmware by isod89 (GPL-3.0), source at <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>. This page runs its unmodified fw/main.c, sound engines and UI code, with a browser hardware layer adapted from its PC twin (host/hal.c). This page\'s source and build are at <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>, also GPL-3.0. Not an official product; it may differ slightly from the real unit (no USB MIDI, battery fixed at 85%). Field descriptions come from the firmware source and the official guide.',
  loading:'Loading firmware…',saved:'Loaded your last save',factory:'Factory state',noAudio:'This browser cannot play sound; screen only',fail:'Firmware failed to load: ',
  rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>Hold OCT− at power-on. Press PLAY to start with an empty project (saved projects are kept; hold HOME + white key 1 to open them). On the real unit REC enters USB download mode; it does nothing here.</p>',
@@ -487,12 +491,13 @@ function lset(v){LM.on=v;$('#learn').classList.toggle('on',v);$('#learn').setAtt
  else lrender()}
 $('#learn').onclick=()=>lset(!LM.on);
 /* 右側說明分頁 */
-let curTab=(()=>{try{return localStorage.getItem('sloop3-tab')||'now'}catch(e){return'now'}})();
+let curTab=(()=>{try{const v=localStorage.getItem('sloop3-tab');return ['now','last','gl'].includes(v)?v:'now'}catch(e){return'now'}})();
 function setTab(k){curTab=k;try{localStorage.setItem('sloop3-tab',k)}catch(e){}
  document.querySelectorAll('aside [data-tab]').forEach(b=>{const on=b.dataset.tab===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on)b.classList.remove('new')});
  document.querySelectorAll('aside .pane').forEach(p=>p.hidden=p.id!==k);$('aside').scrollTop=0}
 document.querySelector('aside .tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 setTab(curTab);
+$('#howBtn').onclick=()=>$('#howDlg').showModal();$('#howX').onclick=()=>$('#howDlg').close();$('#howDlg').addEventListener('click',e=>{if(e.target.id==='howDlg')$('#howDlg').close()});
 function applyLang(){
  BT=LANG==='en'?BT_EN:BT_ZH;FULL=LANG==='en'?FULL_EN:FULL_ZH;KN=LANG==='en'?KN_EN:KN_ZH;H.setLang(LANG);
  document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');$('h1').textContent=t('title');
@@ -507,7 +512,7 @@ function applyLang(){
 }
 /* 中英兩種文字取較寬的那個當固定寬度，切換語言時上排不會移動 */
 function lockWidths(){
- const items=[[$('h1'),'title'],[$('#boot'),'boot'],[$('#learn'),'learnBtn'],[$('#rescue'),'rescue'],[$('#wipe'),'wipe'],[$('#lang'),'langBtn']];
+ const items=[[$('h1'),'title'],[$('#boot'),'boot'],[$('#learn'),'learnBtn'],[$('#howBtn'),'tabHow'],[$('#rescue'),'rescue'],[$('#wipe'),'wipe'],[$('#lang'),'langBtn']];
  items.forEach(([el,k])=>{el.style.minWidth='';el.style.display=el.tagName==='H1'?'inline-block':'';const keep=el.textContent;let w=0;
   for(const L of ['zh','en']){el.textContent=TX[L][k];w=Math.max(w,el.getBoundingClientRect().width)}
   if(k==='wipe')for(const L of ['zh','en']){el.textContent=TX[L].wipe2;w=Math.max(w,el.getBoundingClientRect().width)}
