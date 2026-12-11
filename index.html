@@ -86,6 +86,7 @@ aside p{margin:0 0 8px;font-size:15px}
 .f strong span{font-weight:500;color:var(--mute);margin-left:6px}
 .f div{color:var(--ink);white-space:pre-line}
 .sec{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
+@media(min-width:901px){#lesson{max-height:42vh;overflow:auto;padding-bottom:0}#lesson .lb{position:sticky;bottom:0;background:light-dark(#fffbea,#25221a);padding:10px 0 12px;margin-top:4px}}
 #lesson{border:2px solid #ffd24a;border-radius:14px;padding:14px 20px;margin-top:14px;background:light-dark(#fffbea,#25221a);color:var(--ink)}
 .col{min-width:0}#lesson p{white-space:pre-line;margin:0 0 8px;font-size:16px;max-width:78ch}#lesson h2{font:800 21px/1.25 Archivo,"Noto Sans TC",sans-serif}#lesson .k2{font-size:14px;color:var(--mute)}#lesson ol{columns:2;column-gap:32px}
 #lesson .lh{font:700 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:0 0 2px}#lesson h2{margin:0 0 8px}
@@ -115,7 +116,7 @@ aside p,aside dd{white-space:pre-line}
 #gd dt.on{color:#1b1c1f;background:#ffd24a55;border-radius:6px;padding:0 6px;align-self:start;justify-self:start}
 .how p{margin:0 0 6px;font-size:14px}
 kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 4px;background:var(--card)}
-.foot{color:var(--mute);font-size:13px;padding:0 max(2vw,12px) 24px;max-width:1100px}.foot a{color:inherit}
+.foot{color:var(--mute);font-size:13px;padding:10px 0 0;margin:10px 0 0;border-top:1px solid var(--rule)}.foot a{color:inherit}
 </style></head>
 <body>
 <header>
@@ -147,9 +148,8 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
  </aside>
 </main>
 <div id="big" hidden><div class="bh"><span data-t="bigT">放大螢幕</span><button data-z="-1" type="button">−</button><button data-z="1" type="button">＋</button><button data-z="x" type="button">×</button></div><canvas id="bigc" width="240" height="240"></canvas></div>
-<dialog id="howDlg"><div class="dh"><h2 data-t="tabHow"></h2><button type="button" id="howX" aria-label="close">×</button></div><div class="how" data-t="how"></div></dialog>
+<dialog id="howDlg"><div class="dh"><h2 data-t="tabHow"></h2><button type="button" id="howX" aria-label="close">×</button></div><div class="how" data-t="how"></div><p class="foot" data-t="foot"></p></dialog>
 <div id="tip" role="tooltip"></div><svg id="lead" aria-hidden="true"></svg>
-<p class="foot" data-t="foot"></p>
 <script src="help.js"></script>
 <script src="help_en.js"></script>
 <script src="keys.js"></script>
@@ -257,7 +257,11 @@ BKX.forEach((x,i)=>add(`<button class="k b" data-n="${BID[i]}" style="left:${x}p
 [3,5,7,9].forEach(i=>{const x=(WX[i]+WX[i+1])/2;});
 const keyEl=[];dev.querySelectorAll('[data-n]').forEach(e=>keyEl[+e.dataset.n]=e);
 const btnEl=[];dev.querySelectorAll('.bt').forEach(e=>btnEl[+e.dataset.b]=e);
-const fit=()=>{const s=Math.min(1,stage.clientWidth/1420);dev.style.transform=`scale(${s})`;stage.style.height=820*s+'px'};new ResizeObserver(fit).observe(stage);fit();
+/* 寬螢幕：FM-1 依寬度和高度縮放，讓整頁（含教學面板）放得進視窗，不必捲動 */
+const fit=()=>{const w=stage.clientWidth;let s=Math.min(1,w/1420);
+ if(innerWidth>900){const ls=$('#lesson'),lh=ls&&!ls.hidden?ls.offsetHeight+14:0,top=stage.getBoundingClientRect().top+scrollY;s=Math.min(s,Math.max(.3,(innerHeight-top-lh-17)/820))}
+ dev.style.transform=`scale(${s})`;dev.style.left=Math.max(0,(w-1420*s)/2)+'px';stage.style.height=820*s+'px'};
+new ResizeObserver(fit).observe(stage);addEventListener('resize',fit);fit();
 /* ---------- 說明欄 ---------- */
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lastUi='';
@@ -506,8 +510,9 @@ document.querySelector('aside .tabs').addEventListener('click',e=>{const b=e.tar
 setTab(curTab);
 ['#stage','#big'].forEach(q=>$(q).addEventListener('selectstart',e=>e.preventDefault()));
 /* 右側說明高度：剛好到視窗底部，不必捲整頁就看得到最下面 */
-const fitAside=()=>{const a=$('aside');if(innerWidth<=900){a.style.maxHeight='';return}const top=Math.max(10,a.getBoundingClientRect().top);a.style.maxHeight=Math.max(280,innerHeight-top-12)+'px'};
+const fitAside=()=>{const a=$('aside');if(innerWidth<=900){a.style.maxHeight='';return}const top=Math.max(10,a.getBoundingClientRect().top);a.style.maxHeight=Math.max(280,innerHeight-top-17)+'px'};
 addEventListener('resize',fitAside);addEventListener('scroll',fitAside,{passive:true});fitAside();
+new ResizeObserver(()=>{fit();fitAside()}).observe($('#lesson'));
 $('#howBtn').onclick=()=>$('#howDlg').showModal();$('#howX').onclick=()=>$('#howDlg').close();$('#howDlg').addEventListener('click',e=>{if(e.target.id==='howDlg')$('#howDlg').close()});
 function applyLang(){
  BT=LANG==='en'?BT_EN:BT_ZH;FULL=LANG==='en'?FULL_EN:FULL_ZH;KN=LANG==='en'?KN_EN:KN_ZH;H.setLang(LANG);
