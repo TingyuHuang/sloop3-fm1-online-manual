@@ -75,6 +75,7 @@ aside .tabs button.new::after{content:"";position:absolute;top:8px;right:6px;wid
 #howDlg .how,#howDlg .how p{color:var(--ink);font-size:15px;line-height:1.65}#howDlg::backdrop{background:#0007}#howDlg .dh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--card);padding:16px 0 8px}#howDlg h2{margin:0;font:800 20px Archivo,"Noto Sans TC",sans-serif}
 #howX{width:44px;height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:700 24px/1 sans-serif;cursor:pointer}#howDlg p{font-size:15px;margin:0 0 10px}
 @media (pointer:coarse){body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}}
+.lbl{font-weight:700;color:light-dark(#a35a00,#ffc94a)}#tip .lbl{color:#ffd24a}
 aside .pane[hidden]{display:none}aside .pane.sec{border-top:0;margin-top:0;padding-top:0}
 aside h2{font:800 20px/1.25 Archivo,"Noto Sans TC",sans-serif;margin:0 0 4px}
 aside .k2{font-size:13px;color:var(--mute);margin:0 0 6px}
@@ -267,6 +268,8 @@ const fit=()=>{const w=stage.clientWidth;let s=Math.min(1,w/1420);
 new ResizeObserver(fit).observe(stage);addEventListener('resize',fit);fit();
 /* ---------- 說明欄 ---------- */
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 每行開頭的「名稱：說明」：把名稱突顯出來 */
+const fx=t=>esc(t).replace(/(^|\n)([^：:\n。，,.!?！？]{1,26}?)([：:])(?=[ \t]?\S)/g,(m,a,b,c)=>/[　-鿿]/.test(b)&&b.length>12||c===':'&&/^[A-Z0-9 \-\/+]+$/.test(b)&&/[A-Z]{2}/.test(b)?m:`${a}<span class="lbl">${b}${c}</span>`);
 let lastUi='';
 function readUi(){const p=ex.w_ui(),b=new Uint8Array(mem.buffer,p,512);let n=b.indexOf(0);const s=new TextDecoder().decode(b.subarray(0,n<0?512:n));return s}
 function readTiles(){const p=ex.w_tiles(),b=new Uint8Array(mem.buffer,p,560);let n=b.indexOf(0);return new TextDecoder().decode(b.subarray(0,n<0?560:n))}
@@ -278,12 +281,12 @@ function renderNow(){
  const pg=H.pageOf(u),pd=H.pageText(pg);if(pg==='SPLASH')return;
  const shown=u.name||u.title||'';
  let h=`<h2>${esc(pd?pd[0]:shown||t('screen'))}</h2><p class="k2">${t('track',u.trk+1)} · ${esc(u.eng)}${u.sound?' · '+esc(u.sound):''}${shown&&pd&&!pd[0].includes(shown)?' · '+t('onScreen')+esc(shown):''}</p>`;
- if(pd&&pd[1])h+=`<p>${esc(pd[1])}</p>`;
+ if(pd&&pd[1])h+=`<p>${fx(pd[1])}</p>`;
  if(pg==='ENGINE')h+=`<p class="k2">${t('engine')}${esc(u.eng)}</p>`;
- const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f" data-r="k${i}"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}${g[1]?'（'+esc(g[1])+'）':''}</i>`:''}${esc(d||t('noDesc'))}</div></div>`}).join('');
+ const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f" data-r="k${i}"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}${g[1]?'（'+esc(g[1])+'）':''}</i>`:''}${fx(d||t('noDesc'))}</div></div>`}).join('');
  h+=rows?`<div class="fields">${rows}</div>`:`<p class="k2">${t('noFields')}</p>`;
  const PT=H.parts(u,pg),pt=PT&&PT.list,KT=KS.parse(ts);curK=KS.kind(u,pg);
- if(curK&&pt&&(+u.page===1||+u.page===23)){const tt=KS.title(curK,KT,LANG);if(tt)pt[0]=[tt[0],tt[1],pt[0][2]]}if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b],j)=>`<dt data-r="p${j}">${esc(a)}</dt><dd data-r="p${j}">${esc(b)}</dd>`).join('')}</dl>`;
+ if(curK&&pt&&(+u.page===1||+u.page===23)){const tt=KS.title(curK,KT,LANG);if(tt)pt[0]=[tt[0],tt[1],pt[0][2]]}if(pt)h+=`<h3 class="ph">${t('partsH')}</h3><dl class="parts">${pt.map(([a,b],j)=>`<dt data-r="p${j}">${esc(a)}</dt><dd data-r="p${j}">${fx(b)}</dd>`).join('')}</dl>`;
  regions={};
  if(PT){pt.forEach((e,j)=>regions['p'+j]=e[2]);
   const lab=kn.map(([l])=>!!l.trim()),nl=lab.filter(Boolean).length;
@@ -300,9 +303,9 @@ function renderNow(){
 let lastShown=null;
 function showLast(name,held){
  let h;
- if(KN[name])h=`<h2 style="font-size:17px">${esc(name)}</h2><p class="k2">${esc(FULL[name]||'')}</p><p>${esc(KN[name])}</p>`;
+ if(KN[name])h=`<h2 style="font-size:17px">${esc(name)}</h2><p class="k2">${esc(FULL[name]||'')}</p><p>${fx(KN[name])}</p>`;
  else if(name.startsWith('KNOB'))h=`<h2 style="font-size:17px">${esc(name)}</h2><p>${t('knobTurn',name.slice(-1))}</p>`;
- else{const b=BT[name];if(!b)return;h=`<h2 style="font-size:17px">${esc(name)}${held?t('held'):''}</h2><p class="k2">${esc(FULL[name]||'')}</p><dl><dt>${t('press')}</dt><dd>${esc(b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')||b[0])}</dd>${b[1]?`<dt>${t('hold')}</dt><dd>${esc(b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'').replace(/^\s+/,'')||b[1])}</dd>`:''}</dl>`}
+ else{const b=BT[name];if(!b)return;h=`<h2 style="font-size:17px">${esc(name)}${held?t('held'):''}</h2><p class="k2">${esc(FULL[name]||'')}</p><dl><dt>${t('press')}</dt><dd>${fx(b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')||b[0])}</dd>${b[1]?`<dt>${t('hold')}</dt><dd>${fx(b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'').replace(/^\s+/,'')||b[1])}</dd>`:''}</dl>`}
  $('#last').innerHTML=h;$('#last').dataset.live=1;lastShown=[name,held];if(curTab!=='last')$('[data-tab=last]').classList.add('new');
 }
 let onScr=new Set();
@@ -425,7 +428,7 @@ function hitAt(cx_,cy_){const b=scrBox(),x=(cx_-b.left)*240/b.width,y=(cy_-b.top
 function showTip(key){const tx=regText[key];if(!tx){clearHL();return}
  document.querySelectorAll('#now .hl').forEach(e=>e.classList.remove('hl'));document.querySelectorAll(`#now [data-r="${key}"]`).forEach(e=>e.classList.add('hl'));
  drawHL(key,null);const b=scrBox(),r=toPage(regions[key].reduce((a,c)=>c[1]<a[1]?c:a));
- tip.innerHTML=`<b>${esc(tx[0])}</b>${esc(tx[1])}`;tip.style.display='block';
+ tip.innerHTML=`<b>${esc(tx[0])}</b>${fx(tx[1])}`;tip.style.display='block';
  let left=b.right+14,top=Math.max(8,r[1]-6);if(left+300>innerWidth)left=Math.max(8,b.left-314);tip.style.left=left+'px';tip.style.top=Math.min(top,innerHeight-tip.offsetHeight-8)+'px'}
 /* 按鈕、旋鈕：滑過去也浮出說明（不吃點擊，不擋操作） */
 let ctlT=0,ctlEl=null;
@@ -440,7 +443,7 @@ function ctlTip(el){
  if(!ttl)return;
  const r=el.getBoundingClientRect(),sb=cv.getBoundingClientRect(),leftSide=r.right<=sb.left+4;
  tip.style.maxWidth=leftSide?Math.max(180,sb.left-16)+'px':'';
- tip.innerHTML=`<b>${esc(ttl)}</b>${esc(body)}`;tip.style.display='block';
+ tip.innerHTML=`<b>${esc(ttl)}</b>${fx(body)}`;tip.style.display='block';
  const w=tip.offsetWidth,h=tip.offsetHeight;
  let x=leftSide?8:Math.min(Math.max(sb.right+8,r.left),innerWidth-w-8),y=r.bottom+10;
  if(y+h>innerHeight-8)y=Math.max(8,r.top-h-10);
@@ -492,7 +495,7 @@ function lrender(){const el=$('#lesson');if(!LM.on){el.hidden=true;lcoach(null);
  if(LM.fin){lcoach(null);const nx=LM.li+1<LS.length;
   el.innerHTML=`<div class="lbody"><p class="lh">${t('lsn',LM.li+1,LS.length)}</p><h2>${esc(t('lsDone',tt(L.t)))}</h2></div><div class="lb">${nx?`<button class="pri" data-a="nextl">${t('lsNextL')}${zh?'：':': '}${esc(tt(LS[LM.li+1].t))}</button>`:''}<button data-a="toc">${t('lsToc')}</button><button data-a="exit">${t('lsExit')}</button></div>`;return}
  const st=lstep(),needOn=st.done&&!lstate().on&&!(st.hl||[]).includes('#power');
- el.innerHTML=`<div class="lbody"><p class="lh">${t('lsn',LM.li+1,LS.length)} · ${t('lsStep',LM.si+1,L.steps.length)}</p><h2>${esc(tt(L.t))}</h2><div class="dots">${L.steps.map((_,i)=>`<i class="${i<LM.si?'d':i===LM.si?'c':''}"></i>`).join('')}</div><p>${esc(tt(st))}</p>${needOn?`<p class="todo">${t('lsOn')}</p>`:''}${st.done?(LM.ok?`<p class="ok">${t('lsOk')}</p>`:`<p class="todo">${t('lsTodo')}</p>`):''}</div><div class="lb">${LM.li||LM.si?`<button data-a="prev">${t('lsPrev')}</button>`:''}<button class="pri" data-a="next">${st.done&&!LM.ok?t('lsSkip'):t('lsNext')}</button><button data-a="toc">${t('lsToc')}</button><button data-a="exit">${t('lsExit')}</button></div>`;
+ el.innerHTML=`<div class="lbody"><p class="lh">${t('lsn',LM.li+1,LS.length)} · ${t('lsStep',LM.si+1,L.steps.length)}</p><h2>${esc(tt(L.t))}</h2><div class="dots">${L.steps.map((_,i)=>`<i class="${i<LM.si?'d':i===LM.si?'c':''}"></i>`).join('')}</div><p>${fx(tt(st))}</p>${needOn?`<p class="todo">${t('lsOn')}</p>`:''}${st.done?(LM.ok?`<p class="ok">${t('lsOk')}</p>`:`<p class="todo">${t('lsTodo')}</p>`):''}</div><div class="lb">${LM.li||LM.si?`<button data-a="prev">${t('lsPrev')}</button>`:''}<button class="pri" data-a="next">${st.done&&!LM.ok?t('lsSkip'):t('lsNext')}</button><button data-a="toc">${t('lsToc')}</button><button data-a="exit">${t('lsExit')}</button></div>`;
  lcoach(needOn?['#power']:st.hl)}
 function lpoll(){if(!LM.on||LM.toc||LM.fin)return;const st=lstep();if(!st.done||LM.ok)return;const S=lstate();S.s0=LM.s0;let ok=false;try{ok=!!st.done(S)}catch(e){}
  if(ok){LM.ok=true;lrender();LM.adv=setTimeout(lnext,1400)}}
