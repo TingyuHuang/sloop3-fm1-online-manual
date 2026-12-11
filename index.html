@@ -338,14 +338,17 @@ async function boot(opt){
  if(opt&&opt.rescue)setTimeout(()=>{latch=0;push();paintLatch()},1500);
 }
 function tick(){if(ex&&!ended){const now=performance.now();
- if(!proc){const us=Math.min(100000,(now-lastT)*1000);if(us>500)run(us);rd=ex.w_ring_w()}
+ if(!proc||now-audT>250){const us=Math.min(100000,(now-lastT)*1000);if(us>500)run(us);rd=ex.w_ring_w()}
  lastT=now;if(ex.w_flash_dirty()){clearTimeout(tick.sv);tick.sv=setTimeout(saveFlash,1500)}}}
 setInterval(tick,10);
+/* 手機（特別是 iPhone）有時會把聲音暫停（suspended / interrupted）：那時改由計時器推動韌體，並在下一次觸碰時把聲音叫回來 */
+let audT=0;const wake=()=>{if(actx&&actx.state!=='running'&&actx.resume)actx.resume().catch(()=>{})};
+addEventListener('pointerdown',wake,true);addEventListener('touchend',wake,true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 function startAudio(){
  const AC=window.AudioContext||window.webkitAudioContext;try{actx=new AC({sampleRate:44100})}catch(e){actx=new AC()}
  const ratio=44117.647/actx.sampleRate;proc=actx.createScriptProcessor(1024,0,2);let frac=0;
  proc.onaudioprocess=e=>{const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),n=L.length;
-  if(!ex||ended){L.fill(0);R.fill(0);return}
+  audT=performance.now();if(!ex||ended){L.fill(0);R.fill(0);return}
   const need=Math.ceil(n*ratio)+2;let g=0;while(ex.w_ring_w()-rd<need+2048&&g++<40)run(3000);
   const N=ex.w_ring_n(),ring=new Float32Array(mem.buffer,ex.w_ring(),N*2);if(ex.w_ring_w()-rd>N-2048)rd=ex.w_ring_w()-4096;
   for(let i=0;i<n;i++){const p=rd%N;L[i]=ring[p*2];R[i]=ring[p*2+1];frac+=ratio;while(frac>=1){frac-=1;rd++}}};
