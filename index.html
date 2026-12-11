@@ -84,6 +84,7 @@ aside .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#ffb
 aside .tabs button.new::after{content:"";position:absolute;top:8px;right:6px;width:7px;height:7px;border-radius:50%;background:#ffb400}
 #howDlg{max-width:min(640px,92vw);max-height:85vh;border:1px solid var(--rule);border-radius:16px;background:var(--card);color:var(--ink);padding:0 22px 18px;box-shadow:0 30px 70px -20px #000b}
 #howDlg .how,#howDlg .how p{color:var(--ink);font-size:15px;line-height:1.65}#howDlg::backdrop{background:#0007}#howDlg .dh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--card);padding:16px 0 8px}#howDlg h2{margin:0;font:800 20px Archivo,"Noto Sans TC",sans-serif}
+#sq{width:100%;box-sizing:border-box;margin:4px 0 8px;padding:8px 10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:15px}#sl h3{font:800 16px Archivo,"Noto Sans TC",sans-serif;margin:18px 0 4px;border-bottom:1px solid var(--rule);padding-bottom:4px}#sl .k2{margin:0 0 6px}.sref{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px;line-height:1.5}.sref dt{font:700 13px ui-monospace,Menlo,monospace;padding-top:2px}.sref dd{margin:0}.sref dt[hidden],.sref dd[hidden]{display:none}.sf{font-weight:400;color:var(--mute)}.se{font:600 11px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:5px;padding:0 4px;vertical-align:1px}#now .snd{margin:8px 0;padding:8px 10px;border-radius:10px;background:#ffd24a1f;font-size:14px}#now .snd>div{margin:3px 0}#now .snd .cur{background:#ffd24a55;border-radius:6px;padding:2px 6px;margin:3px -6px}#now .snd b{font-family:ui-monospace,Menlo,monospace}
 #howX{width:44px;height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:700 24px/1 sans-serif;cursor:pointer}#howDlg p{font-size:15px;margin:0 0 10px}
 @media (pointer:coarse){body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}}
 .lbl{font-weight:700;color:light-dark(#a35a00,#ffc94a)}#tip .lbl{color:#ffd24a}
@@ -142,6 +143,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <button class="tog" id="learn" data-t="learnBtn">教學模式</button>
   <div class="dd"><button class="tog" id="helpBtn" data-t="helpMenu" aria-haspopup="true" aria-expanded="false">說明 ▾</button><div class="menu" id="helpMenu" hidden>
    <button class="mi" id="howBtn" data-t="tabHow">怎麼操作</button>
+   <button class="mi" id="sndBtn" data-t="sndT">樂器（音色）縮寫一覽</button>
    <button class="mi" id="aboutBtn" data-t="aboutT">關於本站與授權</button>
   </div></div>
   <button class="tog" id="lang" lang="en" aria-label="Switch language / 切換語言">English</button>
@@ -167,6 +169,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 <div id="tip" role="tooltip"></div><svg id="lead" aria-hidden="true"></svg>
 <script src="help.js"></script>
 <script src="help_en.js"></script>
+<script src="sounds.js"></script>
 <script src="keys.js"></script>
 <script src="lessons.js"></script>
 <script>{
@@ -174,7 +177,7 @@ const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SL
 
 /* ---------- 介面文字（中 / 英） ---------- */
 const TX={zh:{
- boot:'重新開機',helpMenu:'說明 ▾',aboutT:'關於本站與授權',devMenu:'開機與重置 ▾',tabNow:'螢幕',tabLast:'剛剛按的',tabGl:'名詞',tabHow:'怎麼操作',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點「開始教學」或「略過教學」開機。',welTag:'互動教學',welH:'一步一步學會 FM-1 ＋ SLOOP 3',welP:'跟著 12 堂課，直接在這台 FM-1 上動手做：從彈第一個音，到錄一段循環、存成專案。',welGo:'開始教學',welRes:n=>`繼續教學（第 ${n} 課）`,welRev:'複習教學',welSkip:'略過教學，直接開始',welSm:'兩個按鈕都會開啟聲音。之後隨時可以按上方的「教學模式」回來上課。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
+ boot:'重新開機',helpMenu:'說明 ▾',sndT:'樂器（音色）縮寫一覽',sndIntro:'SLOOP 3 每一個原廠音色和鼓組的名稱是什麼意思。名稱、類別、引擎和排列順序都直接取自 SLOOP 3 v3.4.4 韌體，順序就是轉 PRESETS 時出現的順序。',sndQ:'搜尋，例如 STR、鋼琴、PAD',sndParts:'名稱裡常見的縮寫',sndEng:'音色引擎（螢幕左下角的白字）',sndKits:'鼓組（第 5 軌）',sndNone:'找不到，換個字試試。',sndNow:'目前音色',sndPage:'這一頁的音色',sndMore:'完整列表：上方「說明 ▾」>「樂器（音色）縮寫一覽」。',sndUser:'這是你自己存的或匯入的音色，名字是你取的。',aboutT:'關於本站與授權',devMenu:'開機與重置 ▾',tabNow:'螢幕',tabLast:'剛剛按的',tabGl:'名詞',tabHow:'怎麼操作',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點「開始教學」或「略過教學」開機。',welTag:'互動教學',welH:'一步一步學會 FM-1 ＋ SLOOP 3',welP:'跟著 12 堂課，直接在這台 FM-1 上動手做：從彈第一個音，到錄一段循環、存成專案。',welGo:'開始教學',welRes:n=>`繼續教學（第 ${n} 課）`,welRev:'複習教學',welSkip:'略過教學，直接開始',welSm:'兩個按鈕都會開啟聲音。之後隨時可以按上方的「教學模式」回來上課。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
  now:'<h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p>',
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
@@ -189,7 +192,7 @@ const TX={zh:{
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
  title:'FM-1 × SLOOP 3 互動教學'
 },en:{
- boot:'Restart',helpMenu:'Help ▾',aboutT:'About and license',devMenu:'Power & reset ▾',tabNow:'Screen',tabLast:'Last pressed',tabGl:'Terms',tabHow:'How to use',bigT:'Big screen (drag to move)',zoomA:'Enlarge the screen',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Power on first: click "Start the lessons" or "Skip".',welTag:'INTERACTIVE LESSONS',welH:'Learn the FM-1 + SLOOP 3, step by step',welP:'12 hands-on lessons on this FM-1: from your first note to recording a loop and saving a project.',welGo:'Start the lessons',welRes:n=>`Continue (lesson ${n})`,welRev:'Review the lessons',welSkip:'Skip, just play',welSm:'Both buttons turn on sound. You can come back any time with "Lessons" at the top.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
+ boot:'Restart',helpMenu:'Help ▾',sndT:'Instrument (sound) names explained',sndIntro:'What the name of every SLOOP 3 factory sound and drum kit means. The names, categories, engines and order come straight from the SLOOP 3 v3.4.4 firmware; the order is the one PRESETS goes through.',sndQ:'Search, e.g. STR, piano, PAD',sndParts:'Common abbreviations in the names',sndEng:'Sound engines (white text, bottom left of the screen)',sndKits:'Drum kits (track 5)',sndNone:'Nothing found; try another word.',sndNow:'Current sound',sndPage:'Sounds on this page',sndMore:'Full list: Help ▾ > Instrument (sound) names explained.',sndUser:'One of your own saved or imported sounds; you named it.',aboutT:'About and license',devMenu:'Power & reset ▾',tabNow:'Screen',tabLast:'Last pressed',tabGl:'Terms',tabHow:'How to use',bigT:'Big screen (drag to move)',zoomA:'Enlarge the screen',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Power on first: click "Start the lessons" or "Skip".',welTag:'INTERACTIVE LESSONS',welH:'Learn the FM-1 + SLOOP 3, step by step',welP:'12 hands-on lessons on this FM-1: from your first note to recording a loop and saving a project.',welGo:'Start the lessons',welRes:n=>`Continue (lesson ${n})`,welRev:'Review the lessons',welSkip:'Skip, just play',welSm:'Both buttons turn on sound. You can come back any time with "Lessons" at the top.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
  now:'<h2>Screen guide</h2><p class="k2">After power-on, this follows the page on the screen and explains every field.</p>',
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
@@ -293,6 +296,7 @@ function renderNow(){
  const shown=u.name||u.title||'';
  let h=`<h2>${esc(pd?pd[0]:shown||t('screen'))}</h2><p class="k2">${t('track',u.trk+1)} · ${esc(u.eng)}${u.sound?' · '+esc(u.sound):''}${shown&&pd&&!pd[0].includes(shown)?' · '+t('onScreen')+esc(shown):''}</p>`;
  if(pd&&pd[1])h+=`<p>${fx(pd[1])}</p>`;
+ if(pg!=='SOUNDS')h+=sndNow(u,pg,ts);
  if(pg==='ENGINE')h+=`<p class="k2">${t('engine')}${esc(u.eng)}</p>`;
  const rows=kn.map(([l,v],i)=>{if(!l.trim())return'';const d=H.field(pg,u.eng,l);const g=H.gloss(l);return `<div class="f" data-r="k${i}"><b style="background:${KC[i]}"></b><strong>KNOB ${i+1}：${esc(l)}<span>${esc(v)}</span></strong><div>${g&&g[0].toUpperCase()!==l.toUpperCase()?`<i class="gx">${esc(l.replace(/\s+\d$/,''))}＝${esc(g[0])}${g[1]?'（'+esc(g[1])+'）':''}</i>`:''}${fx(d||t('noDesc'))}</div></div>`}).join('');
  h+=rows?`<div class="fields">${rows}</div>`:`<p class="k2">${t('noFields')}</p>`;
@@ -305,11 +309,20 @@ function renderNow(){
    if(PT.big)r.push(nl===1?[0,74,240,124]:[c&1?120:0,74+(c&2?62:0),120,62]);regions['k'+c]=r})}
  regText={};kn.forEach(([l,v],i)=>{if(l.trim())regText['k'+i]=[`KNOB ${i+1}：${l} ${v}`,H.field(pg,u.eng,l)||'']});if(pt)pt.forEach(([a,b],j)=>regText['p'+j]=[a,b]);
  if(curK&&PT&&(+u.page===1||+u.page===12)){const rr=KS.rects(curK,curK==='MIX'?5:0);for(const id in rr){const st=(id[0]==='b'?KT.b:KT.w)[+id.slice(1)];if(!st||st[0]===6||(!st[1]&&curK!=='STEPS'))continue;const tx=KS.tileText(curK,id,KT,LANG);if(tx){regions['t'+id]=[rr[id]];regText['t'+id]=tx}}}
+ if(pg==='SOUNDS')h+=sndNow(u,pg,ts);
  $('#now').innerHTML=h;$('#now').dataset.live=1;
  /* 收集畫面上出現的字，名詞表把它們排最前面 */
  const seen=new Set(),tryT=t=>{t=(t||'').trim();if(!t)return;const k=gkey(t);if(k)seen.add(k)};
  [u.name,u.title,u.eng,...kn.flatMap(([l,v])=>[l,v])].forEach(x=>{tryT(x);(x||'').split(/[^A-Za-z0-9#+]+/).forEach(tryT)});
  onScr=seen;glist($('#gq').value);
+}
+/* 目前音色、SOUNDS 頁上 16 個音色的名稱說明 */
+function sndNow(u,pg,ts){
+ const en=LANG==='en',one=n=>{const x=SN.info(n,LANG);return x?`<b>${esc(x.name)}</b>＝${sndLine(x,en)}${en?': ':'：'}${esc(x.text)}`:`<b>${esc(n)}</b>：${t('sndUser')}`};
+ if(pg==='SOUNDS'){const T=KS.parse(ts),ns=[...new Set(T.w.map(w=>w[1]).filter(n=>n&&SN.info(n)))];
+  const cur=(u.sound||'').replace(/\s*\*$/,'').trim();return ns.length?`<h3 class="ph">${t('sndPage')}</h3><div class="snd">${ns.map(n=>`<div${n===cur?' class="cur"':''}>${one(n)}</div>`).join('')}<div class="k2">${t('sndMore')}</div></div>`:''}
+ const n=(u.sound||'').replace(/\s*\*$/,'').trim();if(!n)return'';
+ return `<div class="snd"><span class="k2">${t('sndNow')}${en?': ':'：'}</span>${one(n)}</div>`;
 }
 let lastShown=null;
 function showLast(name,held){
@@ -539,9 +552,31 @@ setTab(curTab);
 const fitAside=()=>{const a=$('aside');if(innerWidth<=900){a.style.maxHeight='';return}const top=Math.max(10,a.getBoundingClientRect().top);a.style.maxHeight=Math.max(280,innerHeight-top-17)+'px'};
 addEventListener('resize',fitAside);addEventListener('scroll',fitAside,{passive:true});fitAside();
 new ResizeObserver(()=>{fit();fitAside()}).observe($('#lesson'));
-let dlgK=null;const dlgFill=()=>{if(!dlgK)return;$('#dlgT').textContent=t(dlgK[0]);$('#dlgB').innerHTML=dlgK[1]==='foot'?`<p>${t('foot')}</p>`:t(dlgK[1])};
+/* 樂器（音色）縮寫一覽：sounds.js（由韌體產生） */
+const SN=window.SLOOP_SOUNDS;
+const sndLine=(x,en)=>`${x.zh&&!en?esc(x.zh):''}${x.full?`${x.zh&&!en?'　':''}<span class="sf">${esc(x.full)}</span>`:''}`;
+function sndRef(){
+ const en=LANG==='en',S=(a,b)=>en?b:a,q0=($('#sq')&&$('#sq').value)||'';
+ const row=r=>{const x=SN.info(r[0],LANG),l=sndLine(x,en),e=r[2]!=='DRUMS'?`<span class="se">${esc(r[2])}</span>`:'';return `<dt>${esc(r[0])}</dt><dd>${l||e?`<b>${l}</b>${l&&e?' ':''}${e}<br>`:''}${esc(x.text)}</dd>`};
+ let h=`<p>${t('sndIntro')}</p><input id="sq" type="search" placeholder="${esc(t('sndQ'))}" aria-label="${esc(t('sndQ'))}"><div id="sl">`;
+ h+=`<section><h3>${t('sndParts')}</h3><dl class="sref">${SN.parts.map(p=>`<dt>${esc(p[0])}</dt><dd>${esc(p[1])}${en?'':'　'+esc(p[2])}</dd>`).join('')}</dl></section>`;
+ h+=`<section><h3>${t('sndEng')}</h3><dl class="sref">${Object.keys(SN.engines).map(k=>{const x=SN.engine(k,LANG);return `<dt>${esc(k)}</dt><dd><b>${en?esc(x.full):esc(x.zh)+'　<span class="sf">'+esc(x.full)+'</span>'}</b><br>${esc(x.text)}</dd>`}).join('')}</dl></section>`;
+ const cats=[...new Set(SN.sounds.map(r=>r[1]))];
+ for(const c of cats){const x=SN.cat(c,LANG);h+=`<section><h3>${esc(c)}　${en?esc(x.full):esc(x.zh)}</h3><p class="k2">${esc(x.text)}</p><dl class="sref">${SN.sounds.filter(r=>r[1]===c).map(row).join('')}</dl></section>`}
+ h+=`<section><h3>${t('sndKits')}</h3><p class="k2">${esc(SN.cat('KIT',LANG).text)}</p><dl class="sref">${SN.kits.filter(r=>r[1]==='KIT').map(row).join('')}</dl></section>`;
+ const yk=SN.cat('YOUR KITS',LANG);h+=`<section><h3>YOUR KITS　${en?esc(yk.full):esc(yk.zh)}</h3><p class="k2">${esc(yk.text)}</p><dl class="sref">${SN.kits.filter(r=>r[1]==='YOUR KITS').map(row).join('')}</dl></section>`;
+ const oc=['FAVS','YOURS','DX7'];h+=`<section><h3>FAVS · YOURS · DX7</h3><dl class="sref">${oc.map(c=>{const x=SN.cat(c,LANG);return `<dt>${c}</dt><dd><b>${en?esc(x.full):esc(x.zh)}</b><br>${esc(x.text)}</dd>`}).join('')}</dl></section>`;
+ h+=`</div><p id="sn0" class="k2" hidden>${t('sndNone')}</p>`;
+ $('#dlgB').innerHTML=h;const sq=$('#sq');sq.value=q0;sq.oninput=()=>sndFilter(sq.value);sndFilter(q0);
+}
+function sndFilter(q){q=q.trim().toLowerCase();let any=0;
+ document.querySelectorAll('#sl section').forEach(sec=>{let n=0;const dts=sec.querySelectorAll('dt');
+  dts.forEach(dt=>{const dd=dt.nextElementSibling,ok=!q||(dt.textContent+' '+dd.textContent).toLowerCase().includes(q);dt.hidden=dd.hidden=!ok;n+=ok});
+  const hit=!q||n>0||sec.querySelector('h3').textContent.toLowerCase().includes(q);if(q&&!n&&hit)dts.forEach(dt=>{dt.hidden=dt.nextElementSibling.hidden=false});sec.hidden=!hit;any+=hit});
+ $('#sn0').hidden=!!any}
+let dlgK=null;const dlgFill=()=>{if(!dlgK)return;$('#dlgT').textContent=t(dlgK[0]);if(dlgK[1]==='snd'){sndRef();return}$('#dlgB').innerHTML=dlgK[1]==='foot'?`<p>${t('foot')}</p>`:t(dlgK[1])};
 const dlgOpen=k=>{dlgK=k;dlgFill();menuClose();$('#howDlg').showModal()};
-$('#howBtn').onclick=()=>dlgOpen(['tabHow','how']);$('#aboutBtn').onclick=()=>dlgOpen(['aboutT','foot']);$('#howX').onclick=()=>$('#howDlg').close();$('#howDlg').addEventListener('click',e=>{if(e.target.id==='howDlg')$('#howDlg').close()});
+$('#howBtn').onclick=()=>dlgOpen(['tabHow','how']);$('#sndBtn').onclick=()=>dlgOpen(['sndT','snd']);$('#aboutBtn').onclick=()=>dlgOpen(['aboutT','foot']);$('#howX').onclick=()=>$('#howDlg').close();$('#howDlg').addEventListener('click',e=>{if(e.target.id==='howDlg')$('#howDlg').close()});
 function applyLang(){
  BT=LANG==='en'?BT_EN:BT_ZH;FULL=LANG==='en'?FULL_EN:FULL_ZH;KN=LANG==='en'?KN_EN:KN_ZH;H.setLang(LANG);
  document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');$('h1').textContent=t('title');
