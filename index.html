@@ -73,8 +73,7 @@ body.welcome #lang{position:relative;z-index:101;box-shadow:0 0 0 3px #ffd24a,0 
 #cover .row button.pri{background:var(--acc);color:#fff;box-shadow:0 6px 0 #8f2116}
 #cover .row button.sec{background:transparent;color:var(--ink);border:2px solid var(--rule);font-weight:700;font-size:18px}
 #cover .wel .sm{font-size:14px;color:var(--mute);margin:20px 0 0}
-#cover .wlang{position:absolute;top:12px;right:12px;min-height:36px;font-size:13px}
-@media(max-width:600px){#cover .wel{padding:40px 20px 20px}#cover .row button{flex:1 1 100%}}
+@media(max-width:600px){#cover .wel{padding:28px 20px 20px}#cover .row button{flex:1 1 100%}}
 /* 說明欄 */
 aside{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
 @media(max-width:900px){aside{position:static;max-height:none}}
@@ -162,7 +161,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
  </aside>
 </main>
 <div id="big" hidden><div class="bh"><span data-t="bigT">放大螢幕</span><button data-z="-1" type="button">−</button><button data-z="1" type="button">＋</button><button data-z="x" type="button">×</button></div><canvas id="bigc" width="240" height="240"></canvas></div>
-<div id="cover"><div class="wel" role="dialog" aria-modal="true" aria-labelledby="welH"><button class="tog wlang" id="wlang" type="button" aria-label="Switch language / 切換語言">English</button><p class="tag" data-t="welTag">互動教學</p><h2 id="welH" data-t="welH">一步一步學會 FM-1 ＋ SLOOP 3</h2><p data-t="welP">跟著 12 堂課，直接在這台 FM-1 上動手做：從彈第一個音，到錄一段循環、存成專案。</p><div class="row"><button id="power" class="pri">開始教學</button><button id="skip" class="sec" data-t="welSkip">略過教學，直接開始</button></div><p class="sm" data-t="welSm">兩個按鈕都會開啟聲音。之後隨時可以按上方的「教學模式」回來上課。</p></div></div>
+<div id="cover"><div class="wel" role="dialog" aria-modal="true" aria-labelledby="welH"><p class="tag" data-t="welTag">互動教學</p><h2 id="welH" data-t="welH">一步一步學會 FM-1 ＋ SLOOP 3</h2><p data-t="welP">跟著 12 堂課，直接在這台 FM-1 上動手做：從彈第一個音，到錄一段循環、存成專案。</p><div class="row"><button id="power" class="pri">開始教學</button><button id="skip" class="sec" data-t="welSkip">略過教學，直接開始</button></div><p class="sm" data-t="welSm">兩個按鈕都會開啟聲音。之後隨時可以按上方的「教學模式」回來上課。</p></div></div>
 <dialog id="howDlg"><div class="dh"><h2 id="dlgT"></h2><button type="button" id="howX" aria-label="close">×</button></div><div class="how" id="dlgB"></div></dialog>
 <div id="tip" role="tooltip"></div><svg id="lead" aria-hidden="true"></svg>
 <script src="help.js"></script>
@@ -547,7 +546,7 @@ function applyLang(){
  document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');$('h1').textContent=t('title');
  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if((k==='now'||k==='last')&&e.dataset.live)return;e.innerHTML=t(k)});
  if(typeof LM!=='undefined')lrender();try{dlgFill()}catch(_){}
- welLabel();$('#lang').textContent=t('langBtn');if($('#wlang'))$('#wlang').textContent=t('langBtn');$('#zoom').title=t('zoomA');$('#zoom').setAttribute('aria-label',t('zoomA'));$('#lang').lang=LANG==='en'?'zh-Hant':'en';
+ welLabel();$('#lang').textContent=t('langBtn');$('#zoom').title=t('zoomA');$('#zoom').setAttribute('aria-label',t('zoomA'));$('#lang').lang=LANG==='en'?'zh-Hant':'en';
  $('#gq').placeholder=t('gq');$('#gq').setAttribute('aria-label',t('gqL'));$('#unhold').textContent=t('unhold');
  dev.setAttribute('aria-label',t('panel'));$('#scr').setAttribute('aria-label',t('scr'));
  dev.querySelectorAll('[data-wk]').forEach(e=>e.setAttribute('aria-label',t('white',e.dataset.wk)));dev.querySelectorAll('[data-bk]').forEach(e=>e.setAttribute('aria-label',t('black',e.dataset.bk)));
@@ -562,7 +561,6 @@ function lockWidths(){
   if(k==='wipe')for(const L of ['zh','en']){el.textContent=TX[L].wipe2;w=Math.max(w,el.getBoundingClientRect().width)}
   el.textContent=keep;el.style.minWidth=Math.ceil(w)+'px';if(el.tagName!=='H1')el.style.textAlign='center'})}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(lockWidths);addEventListener('resize',()=>requestAnimationFrame(lockWidths));
-$('#wlang').onclick=()=>$('#lang').click();
 $('#lang').onclick=()=>{LANG=LANG==='en'?'zh':'en';try{localStorage.setItem('sloop3-lang',LANG)}catch(e){}applyLang()};
 applyLang();
 boot({}).catch(err=>setStat('fail',err.message));
