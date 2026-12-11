@@ -503,6 +503,9 @@ function setTab(k){curTab=k;try{localStorage.setItem('sloop3-tab',k)}catch(e){}
  document.querySelectorAll('aside .pane').forEach(p=>p.hidden=p.id!==k);$('aside').scrollTop=0}
 document.querySelector('aside .tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 setTab(curTab);
+/* 右側說明高度：剛好到視窗底部，不必捲整頁就看得到最下面 */
+const fitAside=()=>{const a=$('aside');if(innerWidth<=900){a.style.maxHeight='';return}const top=Math.max(10,a.getBoundingClientRect().top);a.style.maxHeight=Math.max(280,innerHeight-top-12)+'px'};
+addEventListener('resize',fitAside);addEventListener('scroll',fitAside,{passive:true});fitAside();
 $('#howBtn').onclick=()=>$('#howDlg').showModal();$('#howX').onclick=()=>$('#howDlg').close();$('#howDlg').addEventListener('click',e=>{if(e.target.id==='howDlg')$('#howDlg').close()});
 function applyLang(){
  BT=LANG==='en'?BT_EN:BT_ZH;FULL=LANG==='en'?FULL_EN:FULL_ZH;KN=LANG==='en'?KN_EN:KN_ZH;H.setLang(LANG);
