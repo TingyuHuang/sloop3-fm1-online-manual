@@ -45,6 +45,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16
 #holdbar button{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:#ffd24a;color:#1b1c1f;font:700 17px "Noto Sans TC",sans-serif;cursor:pointer}
 .kn:focus-visible,.bt:focus-visible,.k:focus-visible{outline:3px solid #2a7fff;outline-offset:4px}
 #bez{position:absolute;left:383px;top:57px;width:324px;height:300px;border-radius:40px;background:#0b0b0c;box-shadow:inset 0 0 0 3px #222,0 2px 0 #fff}
+.bt,.pin,#holdbar button{touch-action:none}#dev{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#zoom{position:absolute;right:12px;bottom:2px;width:26px;height:26px;border-radius:50%;border:1px solid #444;background:#1d1e21;color:#cfd2d8;font:700 15px/1 sans-serif;cursor:pointer;padding:0;display:grid;place-items:center;touch-action:none}#zoom.on{background:#ffd24a;color:#1b1c1f;border-color:#ffd24a}
+#big{position:fixed;z-index:20;background:#0b0b0c;border-radius:18px;padding:0 12px 12px;box-shadow:0 20px 50px -10px #000a,inset 0 0 0 2px #2a2b30;touch-action:none}
+#big .bh{display:flex;align-items:center;gap:6px;height:38px;cursor:move;color:#cfd2d8;font:600 13px "Noto Sans TC",sans-serif;user-select:none}#big .bh span{flex:1}
+#big .bh button{width:30px;height:28px;border-radius:8px;border:1px solid #3a3c42;background:#1d1e21;color:#e9e8e4;font:700 15px/1 sans-serif;cursor:pointer;padding:0}
+#bigc{display:block;image-rendering:pixelated;background:#000;border-radius:6px;touch-action:none}
 #scr{position:absolute;left:42px;top:30px;width:240px;height:240px;image-rendering:pixelated;background:#000;border-radius:6px}
 .k{position:absolute;border:0;padding:0;cursor:pointer;border-radius:34px;background:linear-gradient(#53575f,#474b52);box-shadow:0 6px 0 #2b2e33,inset 0 1px 0 #ffffff1a;touch-action:none}
 .k.w{width:66px;height:128px;margin-left:-33px}
@@ -114,7 +120,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 </header>
 <main>
  <div class="col"><div id="stage"><div id="dev" role="application" aria-label="FM-1 面板">
-  <div id="bez"><canvas id="scr" width="240" height="240" aria-label="SLOOP 3 螢幕"></canvas></div>
+  <div id="bez"><canvas id="scr" width="240" height="240" aria-label="SLOOP 3 螢幕"></canvas><button id="zoom" type="button">⤢</button></div>
   <div id="cover"><button id="power" data-t="power">點一下開始（開啟聲音）</button></div>
  </div></div>
   <div id="lesson" hidden></div>
@@ -126,6 +132,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <div class="sec how" data-t="how"></div>
  </aside>
 </main>
+<div id="big" hidden><div class="bh"><span data-t="bigT">放大螢幕</span><button data-z="-1" type="button">−</button><button data-z="1" type="button">＋</button><button data-z="x" type="button">×</button></div><canvas id="bigc" width="240" height="240"></canvas></div>
 <div id="tip" role="tooltip"></div><svg id="lead" aria-hidden="true"></svg>
 <p class="foot" data-t="foot"></p>
 <script src="help.js"></script>
@@ -137,7 +144,7 @@ const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SL
 
 /* ---------- 介面文字（中 / 英） ---------- */
 const TX={zh:{
- boot:'重新開機',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點紅色的「點一下開始」。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
+ boot:'重新開機',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點紅色的「點一下開始」。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
  now:'<h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p>',
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
@@ -152,7 +159,7 @@ const TX={zh:{
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
  title:'SLOOP 3 Online FM-1'
 },en:{
- boot:'Restart',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Click the red "Click to start" first.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
+ boot:'Restart',bigT:'Big screen (drag to move)',zoomA:'Enlarge the screen',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Click the red "Click to start" first.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
  now:'<h2>Screen guide</h2><p class="k2">After power-on, this follows the page on the screen and explains every field.</p>',
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
@@ -323,7 +330,7 @@ const cv=$('#scr'),cx=cv.getContext('2d'),img=cx.createImageData(240,240),px=new
 const lut=new Uint32Array(65536);for(let v=0;v<65536;v++){const r=(v>>11)<<3|(v>>13),g=((v>>5)&63)<<2|((v>>9)&3),b=(v&31)<<3|((v>>2)&7);lut[v]=0xff000000|b<<16|g<<8|r}
 let ledPrev='',uiT=0;
 function frame(t){
- if(ex){const g=ex.w_lcd_gen();if(g!==gen){gen=g;const a=new Uint16Array(mem.buffer,ex.w_lcd(),57600);for(let i=0;i<57600;i++)px[i]=lut[a[i]];cx.putImageData(img,0,0)}
+ if(ex){const g=ex.w_lcd_gen();if(g!==gen){gen=g;const a=new Uint16Array(mem.buffer,ex.w_lcd(),57600);for(let i=0;i<57600;i++)px[i]=lut[a[i]];cx.putImageData(img,0,0);if(bigOn)bx.drawImage(cv,0,0)}
   const led=new Uint8Array(mem.buffer,ex.w_led(),41),lv=new Uint8Array(mem.buffer,ex.w_lvl(),41),gl=new Uint8Array(mem.buffer,ex.w_glow(),41);
   let s='';for(let i=0;i<41;i++)s+=led[i]?4:lv[i]?lv[i]:gl[i]?1:0;
   if(s!==ledPrev){ledPrev=s;for(let i=0;i<41;i++){const el=i<14?btnEl[i]:keyEl[i-14];if(!el)continue;el.classList.remove('l1','l2','l3','l4');if(+s[i])el.classList.add('l'+s[i])}}
@@ -341,7 +348,8 @@ function setLatch(i,v){const was=!!(latch&1<<i);if(was===v)return;lev({t:'l',i,v
 const toggleLatch=i=>setLatch(i,!(latch&1<<i));
 function kDown(n){lev({t:'k',n,w:WID.indexOf(n)+1,b:BID.indexOf(n)+1});simAt['k'+n]=ex?ex.w_time_us():0;keys|=1<<n;keyEl[n].classList.add('dn');push()}
 function kUp(n){later(simAt['k'+n],40000,()=>{keys&=~(1<<n);keyEl[n].classList.remove('dn');push()})}
-dev.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('.bt');if(b)toggleLatch(+b.dataset.b)});
+let lastPT='mouse';addEventListener('pointerdown',e=>lastPT=e.pointerType,true);
+dev.addEventListener('contextmenu',e=>{e.preventDefault();if(lastPT!=='mouse')return;const b=e.target.closest('.bt');if(b)toggleLatch(+b.dataset.b)});
 const ptr={};
 dev.addEventListener('pointerdown',e=>{
  const pn=e.target.closest('.pin');if(pn){e.preventDefault();toggleLatch(+pn.dataset.pin);return}
@@ -375,7 +383,7 @@ let wipeArm=0;$('#wipe').onclick=async e=>{if(!wipeArm){wipeArm=1;e.target.textC
 /* ---------- 螢幕旁的半透明說明＋連線 ---------- */
 let regions={},regText={};
 const tip=$('#tip'),lead=$('#lead');
-const scrBox=()=>cv.getBoundingClientRect();
+let tipCv=null;const scrBox=()=>(tipCv||cv).getBoundingClientRect();
 function toPage(r){const b=scrBox(),k=b.width/240;return[b.left+r[0]*k,b.top+r[1]*k,r[2]*k,r[3]*k]}
 function drawHL(key,item){
  const rs=regions[key];let h='';if(!rs){lead.innerHTML='';return}
@@ -403,7 +411,7 @@ function ctlTip(el){
  else if(el.classList.contains('pin')){ttl=t('lockT',BN[+el.dataset.pin]);body=''}
  else if(el.classList.contains('k')){if(!ex||!curK)return;const r=KS.key(curK,el.classList.contains('b'),+(el.dataset.wk||el.dataset.bk)-1,KS.parse(readTiles()),LANG);if(!r)return;ttl=r[0];body=r[1]}
  if(!ttl)return;
- const r=el.getBoundingClientRect(),sb=scrBox(),leftSide=r.right<=sb.left+4;
+ const r=el.getBoundingClientRect(),sb=cv.getBoundingClientRect(),leftSide=r.right<=sb.left+4;
  tip.style.maxWidth=leftSide?Math.max(180,sb.left-16)+'px':'';
  tip.innerHTML=`<b>${esc(ttl)}</b>${esc(body)}`;tip.style.display='block';
  const w=tip.offsetWidth,h=tip.offsetHeight;
@@ -411,10 +419,30 @@ function ctlTip(el){
  if(y+h>innerHeight-8)y=Math.max(8,r.top-h-10);
  tip.style.left=x+'px';tip.style.top=y+'px'}
 dev.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.bt,.kn,.pin,.k');if(!el||el===ctlEl)return;ctlEl=el;clearTimeout(ctlT);ctlT=setTimeout(()=>ctlTip(el),250)});
-dev.addEventListener('pointerout',e=>{const el=e.target.closest('.bt,.kn,.pin,.k');if(!el)return;if(e.relatedTarget&&el.contains(e.relatedTarget))return;clearTimeout(ctlT);ctlEl=null;tip.style.display='none'});
-cv.addEventListener('pointermove',e=>{const k=hitAt(e.clientX,e.clientY);if(k)showTip(k);else clearHL()});
-cv.addEventListener('pointerdown',e=>{const k=hitAt(e.clientX,e.clientY);if(k)showTip(k)});
-cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clearHL()});
+dev.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.bt,.kn,.pin,.k');if(!el)return;if(e.relatedTarget&&el.contains(e.relatedTarget))return;clearTimeout(ctlT);ctlEl=null;tip.style.display='none'});
+let touchT=0;const touchHide=ms=>{clearTimeout(touchT);touchT=setTimeout(clearHL,ms)};
+[cv,$('#bigc')].forEach(c=>{
+ c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tipCv=c;const k=hitAt(e.clientX,e.clientY);if(k)showTip(k);else clearHL()});
+ c.addEventListener('pointerdown',e=>{tipCv=c;const k=hitAt(e.clientX,e.clientY);if(k){showTip(k);if(e.pointerType!=='mouse')touchHide(5000)}else clearHL()});
+ c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clearHL()})});
+/* 觸控：按下按鈕 / 旋鈕 / 鍵時也顯示說明，放開後幾秒自動收起 */
+dev.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const el=e.target.closest('.bt,.kn,.pin,.k');if(!el)return;clearTimeout(touchT);ctlTip(el)},true);
+dev.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')touchHide(2500)},true);
+/* 放大螢幕：可拖曳的大螢幕，畫面跟主螢幕同步，也能滑過看說明 */
+const big=$('#big'),bigc=$('#bigc'),bx=bigc.getContext('2d');bx.imageSmoothingEnabled=false;let bigOn=false;
+const ZS=[360,480,600,720,900];let BZ=(()=>{try{return JSON.parse(localStorage.getItem('sloop3-big'))||{}}catch(e){return{}}})();
+const bsave=()=>{try{localStorage.setItem('sloop3-big',JSON.stringify(BZ))}catch(e){}};
+function bplace(){const z=ZS[Math.max(0,Math.min(ZS.length-1,BZ.z??0))],w=Math.min(z,innerWidth-40,innerHeight-90);bigc.style.width=bigc.style.height=w+'px';
+ const bw=big.offsetWidth,bh=big.offsetHeight;let x=BZ.x??innerWidth-bw-16,y=BZ.y??70;x=Math.max(0,Math.min(x,innerWidth-bw));y=Math.max(0,Math.min(y,innerHeight-bh));big.style.left=x+'px';big.style.top=y+'px'}
+function bset(v){bigOn=v;big.hidden=!v;$('#zoom').classList.toggle('on',v);$('#zoom').setAttribute('aria-pressed',v);BZ.on=v;bsave();if(v){bx.drawImage(cv,0,0);bplace()}else{clearHL();tipCv=null}}
+$('#zoom').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();bset(!bigOn)});
+big.addEventListener('pointerdown',e=>{const zb=e.target.closest('[data-z]');
+ if(zb){e.preventDefault();const z=zb.dataset.z;if(z==='x')return bset(false);BZ.z=Math.max(0,Math.min(ZS.length-1,(BZ.z??0)+ +z));bsave();bplace();return}
+ if(!e.target.closest('.bh'))return;e.preventDefault();const r=big.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;big.setPointerCapture(e.pointerId);
+ const mv=ev=>{BZ.x=ev.clientX-ox;BZ.y=ev.clientY-oy;bplace()},up=()=>{big.removeEventListener('pointermove',mv);big.removeEventListener('pointerup',up);bsave()};
+ big.addEventListener('pointermove',mv);big.addEventListener('pointerup',up)});
+addEventListener('resize',()=>{if(bigOn)bplace()});
+if(BZ.on)bset(true);
 $('#now').addEventListener('pointerover',e=>{const it=e.target.closest('[data-r]');if(!it){clearHL();return}const k=it.dataset.r;
  document.querySelectorAll('#now .hl').forEach(x=>x.classList.remove('hl'));document.querySelectorAll(`#now [data-r="${k}"]`).forEach(x=>x.classList.add('hl'));tip.style.display='none';drawHL(k,it)});
 $('#now').addEventListener('pointerleave',clearHL);
@@ -457,7 +485,7 @@ function applyLang(){
  document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');$('h1').textContent=t('title');
  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if((k==='now'||k==='last')&&e.dataset.live)return;e.innerHTML=t(k)});
  if(typeof LM!=='undefined')lrender();
- $('#lang').textContent=t('langBtn');$('#lang').lang=LANG==='en'?'zh-Hant':'en';
+ $('#lang').textContent=t('langBtn');$('#zoom').title=t('zoomA');$('#zoom').setAttribute('aria-label',t('zoomA'));$('#lang').lang=LANG==='en'?'zh-Hant':'en';
  $('#gq').placeholder=t('gq');$('#gq').setAttribute('aria-label',t('gqL'));$('#unhold').textContent=t('unhold');
  dev.setAttribute('aria-label',t('panel'));$('#scr').setAttribute('aria-label',t('scr'));
  dev.querySelectorAll('[data-wk]').forEach(e=>e.setAttribute('aria-label',t('white',e.dataset.wk)));dev.querySelectorAll('[data-bk]').forEach(e=>e.setAttribute('aria-label',t('black',e.dataset.bk)));

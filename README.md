@@ -12,6 +12,9 @@ The page runs the **real SLOOP 3 firmware** (v3.4.4, the open-source firmware fo
 
 ## 怎麼用 · How to use it
 
+**放大螢幕：** 螢幕右下角的 ⤢ 會打開一個可拖曳的大螢幕（＋ / − 調大小），畫面同步，也一樣可以滑過看說明。支援觸控：點、按住、在琴鍵上滑、上下拖旋鈕都可以；觸控時按下的元件會短暫顯示說明。<br>
+**Big screen:** the ⤢ at the screen's bottom-right opens a draggable enlarged screen (+ / − to resize), in sync and with the same hover help. Touch works too: tap, hold, slide across keys, drag knobs up and down; on touch, the control you press shows its help briefly.
+
 **教學模式：** 點上方的「教學模式」，會從頭一步一步帶你操作（SLOOP 3 是什麼、開機、選軌、播放、SEQ、錄音、刪除、音色、pattern 與歌曲、混音、效果、存檔）。做對了會自動打勾，進度存在瀏覽器裡，之後可以從目錄挑一課複習。<br>
 **Lessons:** click "Lessons" at the top for a step-by-step walkthrough from scratch (what SLOOP 3 is, power-on, tracks, playback, SEQ, recording, erasing, sounds, patterns and songs, mixing, effects, saving). Steps tick themselves when you do them; progress is kept in the browser, and you can pick any lesson from the list to review.
 
