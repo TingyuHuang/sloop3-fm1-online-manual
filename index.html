@@ -69,7 +69,16 @@ aside p{margin:0 0 8px;font-size:15px}
 .f strong span{font-weight:500;color:var(--mute);margin-left:6px}
 .f div{color:var(--ink);white-space:pre-line}
 .sec{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
-#intro{margin-bottom:14px;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}#intro summary{cursor:pointer;font:700 15px Archivo,"Noto Sans TC",sans-serif}#intro h4{margin:12px 0 4px;font-size:14px}#intro p{margin:4px 0;font-size:14px;white-space:pre-line}
+#lesson{border:2px solid #ffd24a;border-radius:12px;padding:12px 14px;margin-bottom:14px;background:#fffbea}
+#lesson .lh{font:700 13px "Noto Sans TC",sans-serif;color:var(--mute);margin:0 0 2px}#lesson h2{margin:0 0 8px}
+#lesson .dots{display:flex;gap:5px;margin:0 0 10px}#lesson .dots i{width:18px;height:6px;border-radius:3px;background:#e2dccb}#lesson .dots i.d{background:#3aa55d}#lesson .dots i.c{background:#ffb400}
+#lesson .ok{color:#2f8a4b;font-weight:700;margin:6px 0}#lesson .todo{color:var(--mute);font-size:13px;margin:6px 0}
+#lesson .lb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#lesson .lb button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--card);font:500 14px "Noto Sans TC",sans-serif;cursor:pointer}#lesson .lb button.pri{background:#1b1c1f;color:#ffd24a;border-color:#1b1c1f}
+#lesson ol{margin:6px 0 0;padding-left:22px}#lesson ol li{margin:4px 0}#lesson ol button{border:0;background:none;padding:2px 0;font:500 15px "Noto Sans TC",sans-serif;cursor:pointer;color:var(--ink);text-align:left}#lesson ol li.d button::after{content:" ✓";color:#2f8a4b;font-weight:700}
+.tog.on{background:#1b1c1f;color:#ffd24a;border-color:#1b1c1f}
+.coach{outline:4px solid #ffb400!important;outline-offset:5px;animation:coach 1.1s ease-in-out infinite;z-index:5}
+@keyframes coach{50%{outline-color:#ffb40044}}
+
 .sec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:6px 0 0;font-size:14px}
 .sec dt{font:700 13px Archivo,"Noto Sans TC",sans-serif;white-space:nowrap}
 .sec dd{margin:0}
@@ -97,6 +106,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <button class="tog" id="boot" data-t="boot">重新開機</button>
   <button class="tog" id="rescue" data-t="rescue">開機按住 OCT−（RESCUE）</button>
   <button class="tog" id="wipe" data-t="wipe">清除存檔，回到原廠</button>
+  <button class="tog" id="learn" data-t="learnBtn">教學模式</button>
   <button class="tog" id="lang" lang="en" aria-label="Switch language / 切換語言">English</button>
   <span id="stat">載入韌體中…</span>
  </div>
@@ -107,7 +117,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
   <div id="cover"><button id="power" data-t="power">點一下開始（開啟聲音）</button></div>
  </div></div>
  <aside aria-live="polite">
-  <details id="intro" open><summary data-t="introS"></summary><div class="introB" data-t="introB"></div></details>
+  <div id="lesson" hidden></div>
   <div id="now" data-t="now"></div>
   <div id="last" class="sec" data-t="last"></div>
   <div class="sec" id="gl"><div data-t="glh"></div><input id="gq" type="search"><dl id="gd"></dl></div>
@@ -119,17 +129,17 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 <script src="help.js"></script>
 <script src="help_en.js"></script>
 <script src="keys.js"></script>
+<script src="lessons.js"></script>
 <script>{
 const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SLOOP_HELP;
 
 /* ---------- 介面文字（中 / 英） ---------- */
 const TX={zh:{
- boot:'重新開機',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
+ boot:'重新開機',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點紅色的「點一下開始」。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
  now:'<h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p>',
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
  gq:'輸入縮寫或中文，例如 ATK、濾波',gqL:'搜尋名詞',onScr:'現在畫面上有的',other:'其他名詞',none:'找不到，換個字試試。',
- introS:'SLOOP 3 是什麼？（設計概念）',introB:'<p>SLOOP 3 把 FM-1 變成一台「循環音序器＋合成器」：你彈或點出一小段，它一直循環，你再一層一層疊上去，最後串成一首歌。</p><h4>格子與時間</h4><p>一步（一格）＝1/16 音符，16 步＝一小節（4/4）。\n即時彈進去的音會保留原本的時間點（每步再細分 96 份），QUANT 決定要對齊格子多少。</p><h4>結構</h4><p>5 軌：1–4 合成器，5 鼓（轉 ALGORITHM 換軌）\n每軌 8 個 pattern（按住 SAVE＋白鍵 1–8）\n一首歌＝依序排「每軌播哪個 pattern、播幾小節」\n機器裡存一個專案（按住 HOME：OPEN / NEW / SAVE）</p><h4>一個 pattern 多長</h4><p>1–128 步（STEPS 旋鈕）；用 1/16 一步時最長 8 小節。\n每軌可用 DIV 改一步的長度（1/32 到 2BAR），例如 1/8 時 128 步＝16 小節。\n每軌長度可以不同（例如鼓 16 步、貝斯 12 步），循環會錯開。\n一個 pattern 最多 128 個音、32 個參數鎖定（某一步自動改音色）。</p><h4>歌曲</h4><p>按住 SAVE＋白鍵 14（SONG REC）：從下一小節起，你切換 pattern 的順序會被錄成歌曲。\n最多 96 行，每行最長 64 小節，在 SONG 頁可修改。</p><h4>典型做法</h4><p>① 按 REC 彈一段，或按住 SEQ 一格一格點\n② 它會一直循環，換軌疊上其他聲部\n③ 存成不同的 pattern（主歌、副歌…）\n④ 用 SONG REC 把它們串成一首歌</p>',
  how:'<p><b>按住與組合鍵：</b>按著滑鼠就是按住。可以按住的鍵（FX、SEL、EDIT、GLO、HOME、SAVE、ARP、SEQ、REC、OCT）旁邊有一顆<b>「鎖」</b>小圓鈕：點一下，那個鍵就會一直按著（變黃），面板下方會顯示「鎖住中」，這時再去點其他鍵或琴鍵就能組出組合鍵，例如鎖住 SAVE 再點白鍵 1。點「放」、再點一次那個鍵，或按「全部放開」就放開。右鍵或 <kbd>Shift</kbd>＋點按鈕也能鎖住。</p><p><b>看懂螢幕和按鈕：</b>滑鼠移到螢幕上的任何東西，或任何按鈕、旋鈕，旁邊會浮出半透明說明（不會擋到按鈕）；滑到右側的說明，會畫一條線指到螢幕上的位置。觸控螢幕用點的。</p><p><b>旋鈕：</b>滾輪或上下拖曳。</p><p><b>電腦鍵盤：</b>下排 <kbd>Z</kbd>…<kbd>/</kbd> 是 F3–A4 白鍵，<kbd>S D F H J L ;</kbd> 黑鍵；上排 <kbd>Q</kbd>–<kbd>Y</kbd> 是 B4–G5，<kbd>2 3 4 6</kbd> 黑鍵。<kbd>空白</kbd>＝PLAY，<kbd>Enter</kbd>＝REC。</p><p><b>存檔：</b>存的專案和音色留在這個瀏覽器。</p>',
  foot:'SLOOP 3 是 isod89 寫的開源韌體（GPL-3.0），原始碼在 <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>。這個網頁跑的是它未經修改的 fw/main.c、聲音引擎與介面程式碼，配上改寫自它的 PC 模擬器（host/hal.c）的瀏覽器版硬體層；本頁的原始碼與建置方式在 <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>，同樣以 GPL-3.0 釋出。這不是官方產品，可能和實機有些微差異（沒有 USB MIDI、電池固定 85%）。欄位說明整理自韌體原始碼與官方指南。',
  loading:'載入韌體中…',saved:'已載入你上次的存檔',factory:'原廠狀態',noAudio:'這個瀏覽器無法播放聲音，只有畫面',fail:'韌體載入失敗：',
@@ -140,12 +150,11 @@ const TX={zh:{
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
  title:'SLOOP 3 Online FM-1'
 },en:{
- boot:'Restart',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
+ boot:'Restart',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Click the red "Click to start" first.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
  now:'<h2>Screen guide</h2><p class="k2">After power-on, this follows the page on the screen and explains every field.</p>',
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
  gq:'Type an abbreviation or word, e.g. ATK, filter',gqL:'Search terms',onScr:'On the screen now',other:'Other terms',none:'Nothing found; try another word.',
- introS:'What is SLOOP 3? (the idea)',introB:'<p>SLOOP 3 turns the FM-1 into a looping sequencer plus synth: play or tap in a short phrase, it keeps looping, you layer more on top, and finally chain the parts into a song.</p><h4>Grid and timing</h4><p>One step = a 1/16 note; 16 steps = one bar (4/4).\nNotes played live keep their timing (each step is split into 96 ticks); QUANT sets how much they snap to the grid.</p><h4>Structure</h4><p>5 tracks: 1–4 synths, 5 drums (turn ALGORITHM to switch)\n8 patterns per track (hold SAVE + white keys 1–8)\nA song = in order, which pattern each track plays and for how many bars\nOne project is stored in the unit (hold HOME: OPEN / NEW / SAVE)</p><h4>How long a pattern is</h4><p>1–128 steps (the STEPS knob); at 1/16 a step, up to 8 bars.\nEach track can change a step\'s length with DIV (1/32 to 2BAR); at 1/8, 128 steps = 16 bars.\nTracks can have different lengths (say drums 16 steps, bass 12), so the loops drift against each other.\nA pattern holds up to 128 notes and 32 parameter locks (a step that changes the sound).</p><h4>Song</h4><p>Hold SAVE + white key 14 (SONG REC): from the next bar, the order in which you switch patterns is recorded as a song.\nUp to 96 lines, each up to 64 bars; edit them on the SONG page.</p><h4>A typical workflow</h4><p>① Press REC and play, or hold SEQ and tap steps\n② It loops; switch tracks and layer more parts\n③ Save parts as different patterns (verse, chorus…)\n④ Chain them into a song with SONG REC</p>',
  how:'<p><b>Holding and combos:</b> holding the mouse button holds the button. Buttons with a hold function (FX, SEL, EDIT, GLO, HOME, SAVE, ARP, SEQ, REC, OCT) have a small <b>lock</b> dot: click it and that button stays held (yellow), and a "Held" bar appears below the panel. Then click other buttons or keys to make the combo, e.g. lock SAVE and click white key 1. To let go, click the dot again, click the button itself, or press "Release all". Right-click or <kbd>Shift</kbd>+click a button also locks it.</p><p><b>Reading the screen and buttons:</b> hover over anything on the screen, or any button or knob, and a see-through note appears beside it (it never blocks the buttons); hover over an explanation on the right and a line points to it on the screen. On touch screens, tap.</p><p><b>Knobs:</b> mouse wheel or drag up/down.</p><p><b>Computer keyboard:</b> bottom row <kbd>Z</kbd>…<kbd>/</kbd> are white keys F3–A4, <kbd>S D F H J L ;</kbd> black keys; top row <kbd>Q</kbd>–<kbd>Y</kbd> are B4–G5, <kbd>2 3 4 6</kbd> black keys. <kbd>Space</kbd> = PLAY, <kbd>Enter</kbd> = REC.</p><p><b>Saving:</b> your projects and sounds stay in this browser.</p>',
  foot:'SLOOP 3 is open-source firmware by isod89 (GPL-3.0), source at <a href="https://github.com/isod89/sloop3-fm1">github.com/isod89/sloop3-fm1</a>. This page runs its unmodified fw/main.c, sound engines and UI code, with a browser hardware layer adapted from its PC twin (host/hal.c). This page\'s source and build are at <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">github.com/TingyuHuang/sloop3-fm1-online-manual</a>, also GPL-3.0. Not an official product; it may differ slightly from the real unit (no USB MIDI, battery fixed at 85%). Field descriptions come from the firmware source and the official guide.',
  loading:'Loading firmware…',saved:'Loaded your last save',factory:'Factory state',noAudio:'This browser cannot play sound; screen only',fail:'Firmware failed to load: ',
@@ -322,13 +331,13 @@ requestAnimationFrame(frame);
 /* ---------- 輸入 ---------- */
 const downAt={},simAt={};
 const later=(t0,min,fn)=>{const f=()=>{if(!ex||ex.w_time_us()-t0>=min)fn();else setTimeout(f,8)};f()};
-function bDown(i){simAt['b'+i]=ex?ex.w_time_us():0;btn|=1<<i;btnEl[i].classList.add('dn');downAt[i]=performance.now();push()}
+function bDown(i){lev({t:'b',i});simAt['b'+i]=ex?ex.w_time_us():0;btn|=1<<i;btnEl[i].classList.add('dn');downAt[i]=performance.now();push()}
 function bUp(i){if(!(btn&1<<i))return;const held=performance.now()-downAt[i]>450;later(simAt['b'+i],90000,()=>{btn&=~(1<<i);btnEl[i].classList.remove('dn');push()});showLast(BN[i],held)}
 const paintLatch=()=>{const on=[];btnEl.forEach((e,i)=>{const l=!!(latch&1<<i);e.classList.toggle('latch',l);if(l)on.push(BN[i]);const p=dev.querySelector(`[data-pin="${i}"]`);if(p){p.classList.toggle('on',l);p.setAttribute('aria-pressed',l);p.textContent=l?t('unlock'):t('lock');p.title=t('lockT',BN[i]);p.setAttribute('aria-label',t('lockA',BN[i]))}});
  const hb=$('#holdbar');hb.classList.toggle('on',on.length>0);hb.querySelector('span').innerHTML=on.length?t('holding',on.join(' ＋ ')):''};
-function setLatch(i,v){const was=!!(latch&1<<i);if(was===v)return;if(v){latch|=1<<i;simAt['l'+i]=ex?ex.w_time_us():0;showLast(BN[i],true)}else latch&=~(1<<i);paintLatch();push()}
+function setLatch(i,v){const was=!!(latch&1<<i);if(was===v)return;lev({t:'l',i,v});if(v){latch|=1<<i;simAt['l'+i]=ex?ex.w_time_us():0;showLast(BN[i],true)}else latch&=~(1<<i);paintLatch();push()}
 const toggleLatch=i=>setLatch(i,!(latch&1<<i));
-function kDown(n){simAt['k'+n]=ex?ex.w_time_us():0;keys|=1<<n;keyEl[n].classList.add('dn');push()}
+function kDown(n){lev({t:'k',n,w:WID.indexOf(n)+1,b:BID.indexOf(n)+1});simAt['k'+n]=ex?ex.w_time_us():0;keys|=1<<n;keyEl[n].classList.add('dn');push()}
 function kUp(n){later(simAt['k'+n],40000,()=>{keys&=~(1<<n);keyEl[n].classList.remove('dn');push()})}
 dev.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('.bt');if(b)toggleLatch(+b.dataset.b)});
 const ptr={};
@@ -346,7 +355,7 @@ const end=e=>{const p=ptr[e.pointerId];if(!p)return;delete ptr[e.pointerId];if(p
 dev.addEventListener('pointerup',end);
 dev.addEventListener('click',e=>{if(e.detail!==0)return;const pn=e.target.closest('.pin');if(pn)toggleLatch(+pn.dataset.pin);else if(e.target.id==='unhold')btnEl.forEach((_,i)=>setLatch(i,false))});dev.addEventListener('pointercancel',end);
 let pot=700,rot={};
-function turn(el,d){const id=el.dataset.k;
+function turn(el,d){const id=el.dataset.k;lev({t:'e',id});
  if(id==='MASTER'){pot=Math.max(0,Math.min(1023,pot+d*16));if(ex)ex.w_pot(pot);el.style.setProperty('--r',(pot/1023*300-150)+'deg')}
  else{rot[id]=(rot[id]||0)+d*15;el.style.setProperty('--r',rot[id]+'deg');if(ex)ex.w_enc(ENC[id],d)}}
 dev.addEventListener('wheel',e=>{const n=e.target.closest('.kn');if(!n)return;e.preventDefault();turn(n,e.deltaY<0?1:-1);showLast(n.dataset.k)},{passive:false});
@@ -356,7 +365,7 @@ const held={};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea')))return;const k=e.key.toLowerCase();if(held[k]){e.preventDefault();return}
  if(k===' '){held[k]=1;e.preventDefault();bDown(12)}else if(k==='enter'){held[k]=1;e.preventDefault();bDown(13)}else if(CK[k]!==undefined){held[k]=1;e.preventDefault();kDown(CK[k])}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(!held[k])return;delete held[k];if(k===' ')bUp(12);else if(k==='enter')bUp(13);else if(CK[k]!==undefined)kUp(CK[k])});
-$('#power').onclick=()=>{$('#cover').remove();$('#intro').open=false;try{startAudio()}catch(e){setStat('noAudio')}};
+$('#power').onclick=()=>{$('#cover').remove();try{startAudio()}catch(e){setStat('noAudio')}};
 $('#boot').onclick=async()=>{await saveFlash();await boot({})};
 $('#rescue').onclick=async()=>{await saveFlash();await boot({rescue:1});$('#last').innerHTML=t('rescueTxt')};
 let wipeArm=0;$('#wipe').onclick=async e=>{if(!wipeArm){wipeArm=1;e.target.textContent=t('wipe2');setTimeout(()=>{wipeArm=0;e.target.textContent=t('wipe')},3000);return}
@@ -408,10 +417,44 @@ $('#now').addEventListener('pointerover',e=>{const it=e.target.closest('[data-r]
  document.querySelectorAll('#now .hl').forEach(x=>x.classList.remove('hl'));document.querySelectorAll(`#now [data-r="${k}"]`).forEach(x=>x.classList.add('hl'));tip.style.display='none';drawHL(k,it)});
 $('#now').addEventListener('pointerleave',clearHL);
 addEventListener('scroll',()=>{if(lead.innerHTML)clearHL()},true);addEventListener('resize',clearHL);
+/* ---------- 教學模式 ---------- */
+const LS=window.SLOOP_LESSONS;let LM={on:false,toc:false,li:0,si:0,ev:[],s0:null,ok:false,fin:false,adv:0};
+let LP=(()=>{try{return JSON.parse(localStorage.getItem('sloop3-lessons'))||{}}catch(e){return{}}})();LP.done=LP.done||{};
+const lsave=()=>{try{localStorage.setItem('sloop3-lessons',JSON.stringify({done:LP.done,li:LM.li,si:LM.si}))}catch(e){}};
+function lev(e){try{if(LM.on)LM.ev.push(e)}catch(_){}}
+function lstate(){const on=!!ex&&!$('#cover');let u={page:-1,name:'',title:'',trk:-1},T={w:Array(16).fill([0,'']),b:Array(11).fill([0,'']),sub:'',drum:false,playing:false};
+ if(on){const a=readUi().split('\t');u={page:a[0],name:a[1],title:a[2],trk:+a[3]};T=KS.parse(readTiles())}return{on,u,T,latch,ev:LM.ev}}
+const lstep=()=>LS[LM.li].steps[LM.si];
+function lgo(li,si){clearTimeout(LM.adv);LM.li=li;LM.si=si;LM.toc=false;LM.fin=false;LM.ok=false;LM.ev=[];LM.s0=lstate();lsave();lrender();$('aside').scrollTop=0}
+function lcoach(sel){document.querySelectorAll('.coach').forEach(e=>e.classList.remove('coach'));(sel||[]).forEach(q=>document.querySelectorAll(q).forEach(e=>e.classList.add('coach')))}
+function lnext(){const L=LS[LM.li];if(LM.si+1<L.steps.length)lgo(LM.li,LM.si+1);else{LP.done[L.id]=1;LM.fin=true;lsave();lrender()}}
+function lrender(){const el=$('#lesson');if(!LM.on){el.hidden=true;lcoach(null);return}el.hidden=false;const zh=LANG!=='en',tt=o=>zh?o.zh:o.en;
+ if(LM.toc){lcoach(null);const all=LS.every(L=>LP.done[L.id]);
+  el.innerHTML=`<h2>${t('lsTocH')}</h2><p class="k2">${all?t('lsAll'):t('lsTocP')}</p><ol>${LS.map((L,i)=>`<li class="${LP.done[L.id]?'d':''}"><button data-l="${i}">${esc(tt(L.t))}</button></li>`).join('')}</ol><div class="lb"><button data-a="reset">${t('lsReset')}</button><button data-a="exit">${t('lsExit')}</button></div>`;return}
+ const L=LS[LM.li];
+ if(LM.fin){lcoach(null);const nx=LM.li+1<LS.length;
+  el.innerHTML=`<p class="lh">${t('lsn',LM.li+1,LS.length)}</p><h2>${esc(t('lsDone',tt(L.t)))}</h2><div class="lb">${nx?`<button class="pri" data-a="nextl">${t('lsNextL')}${zh?'：':': '}${esc(tt(LS[LM.li+1].t))}</button>`:''}<button data-a="toc">${t('lsToc')}</button><button data-a="exit">${t('lsExit')}</button></div>`;return}
+ const st=lstep(),needOn=st.done&&!lstate().on&&!(st.hl||[]).includes('#power');
+ el.innerHTML=`<p class="lh">${t('lsn',LM.li+1,LS.length)} · ${t('lsStep',LM.si+1,L.steps.length)}</p><h2>${esc(tt(L.t))}</h2><div class="dots">${L.steps.map((_,i)=>`<i class="${i<LM.si?'d':i===LM.si?'c':''}"></i>`).join('')}</div><p>${esc(tt(st))}</p>${needOn?`<p class="todo">${t('lsOn')}</p>`:''}${st.done?(LM.ok?`<p class="ok">${t('lsOk')}</p>`:`<p class="todo">${t('lsTodo')}</p>`):''}<div class="lb">${LM.li||LM.si?`<button data-a="prev">${t('lsPrev')}</button>`:''}<button class="pri" data-a="next">${st.done&&!LM.ok?t('lsSkip'):t('lsNext')}</button><button data-a="toc">${t('lsToc')}</button><button data-a="exit">${t('lsExit')}</button></div>`;
+ lcoach(needOn?['#power']:st.hl)}
+function lpoll(){if(!LM.on||LM.toc||LM.fin)return;const st=lstep();if(!st.done||LM.ok)return;const S=lstate();S.s0=LM.s0;let ok=false;try{ok=!!st.done(S)}catch(e){}
+ if(ok){LM.ok=true;lrender();LM.adv=setTimeout(lnext,1400)}}
+setInterval(lpoll,200);
+$('#lesson').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(b.dataset.l!==undefined)return lgo(+b.dataset.l,0);
+ if(a==='next'){clearTimeout(LM.adv);lnext()}else if(a==='prev'){if(LM.si)lgo(LM.li,LM.si-1);else if(LM.li)lgo(LM.li-1,LS[LM.li-1].steps.length-1)}
+ else if(a==='toc'){clearTimeout(LM.adv);LM.toc=true;lrender()}else if(a==='nextl')lgo(LM.li+1,0)
+ else if(a==='reset'){LP.done={};lsave();lrender()}else if(a==='exit')lset(false)});
+function lset(v){LM.on=v;$('#learn').classList.toggle('on',v);$('#learn').setAttribute('aria-pressed',v);clearTimeout(LM.adv);
+ if(v){const started=Object.keys(LP.done).length||LP.li||LP.si,all=LS.every(L=>LP.done[L.id]);
+  if(!started)lgo(0,0);else if(all){LM.toc=true;lrender()}else lgo(Math.min(LP.li||0,LS.length-1),Math.min(LP.si||0,LS[Math.min(LP.li||0,LS.length-1)].steps.length-1))}
+ else lrender()}
+$('#learn').onclick=()=>lset(!LM.on);
 function applyLang(){
  BT=LANG==='en'?BT_EN:BT_ZH;FULL=LANG==='en'?FULL_EN:FULL_ZH;KN=LANG==='en'?KN_EN:KN_ZH;H.setLang(LANG);
  document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');$('h1').textContent=t('title');
  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if((k==='now'||k==='last')&&e.dataset.live)return;e.innerHTML=t(k)});
+ if(typeof LM!=='undefined')lrender();
  $('#lang').textContent=t('langBtn');$('#lang').lang=LANG==='en'?'zh-Hant':'en';
  $('#gq').placeholder=t('gq');$('#gq').setAttribute('aria-label',t('gqL'));$('#unhold').textContent=t('unhold');
  dev.setAttribute('aria-label',t('panel'));$('#scr').setAttribute('aria-label',t('scr'));
@@ -421,7 +464,7 @@ function applyLang(){
 }
 /* 中英兩種文字取較寬的那個當固定寬度，切換語言時上排不會移動 */
 function lockWidths(){
- const items=[[$('h1'),'title'],[$('#boot'),'boot'],[$('#rescue'),'rescue'],[$('#wipe'),'wipe'],[$('#lang'),'langBtn']];
+ const items=[[$('h1'),'title'],[$('#boot'),'boot'],[$('#learn'),'learnBtn'],[$('#rescue'),'rescue'],[$('#wipe'),'wipe'],[$('#lang'),'langBtn']];
  items.forEach(([el,k])=>{el.style.minWidth='';el.style.display=el.tagName==='H1'?'inline-block':'';const keep=el.textContent;let w=0;
   for(const L of ['zh','en']){el.textContent=TX[L][k];w=Math.max(w,el.getBoundingClientRect().width)}
   if(k==='wipe')for(const L of ['zh','en']){el.textContent=TX[L].wipe2;w=Math.max(w,el.getBoundingClientRect().width)}

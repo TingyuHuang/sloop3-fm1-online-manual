@@ -10,26 +10,10 @@
 
 The page runs the **real SLOOP 3 firmware** (v3.4.4, the open-source firmware for the M-VAVE FM-1 by [isod89](https://github.com/isod89/sloop3-fm1)), compiled to WebAssembly, on an FM-1 panel laid out like the factory hardware. Buttons can be held, knobs turned and the 27 keys played; the screen, lights and sound all come from the firmware in real time.
 
-## SLOOP 3 是什麼 · What SLOOP 3 is
-
-SLOOP 3 把 FM-1 變成一台「循環音序器＋合成器」：你彈或點出一小段，它一直循環，你再一層一層疊上去，最後串成一首歌。<br>
-SLOOP 3 turns the FM-1 into a looping sequencer plus synth: play or tap in a short phrase, it keeps looping, you layer more on top, and finally chain the parts into a song.
-
-- 一步＝1/16 音符，16 步＝一小節；即時彈的音保留原本的時間點（每步 96 份），QUANT 決定對齊多少。<br>
-  One step = a 1/16 note, 16 steps = one bar; live notes keep their timing (96 ticks a step), and QUANT sets how much they snap.
-- 5 軌（1–4 合成器、5 鼓），每軌 8 個 pattern，機器裡存一個專案。<br>
-  5 tracks (1–4 synths, 5 drums), 8 patterns per track, one project stored in the unit.
-- 一個 pattern 1–128 步，1/16 一步時最長 8 小節；DIV 可改一步的長度（1/32 到 2BAR）；每軌長度可以不同。<br>
-  A pattern is 1–128 steps, up to 8 bars at 1/16 a step; DIV changes a step's length (1/32 to 2BAR); each track can have its own length.
-- 一個 pattern 最多 128 個音、32 個參數鎖定。<br>
-  A pattern holds up to 128 notes and 32 parameter locks.
-- 歌曲：SONG REC 錄下你切換 pattern 的順序，最多 96 行、每行最長 64 小節。<br>
-  Song: SONG REC records the order you switch patterns in; up to 96 lines, each up to 64 bars.
-
-數字來自韌體原始碼 `seq/seq.h`。<br>
-The numbers come from the firmware source, `seq/seq.h`.
-
 ## 怎麼用 · How to use it
+
+**教學模式：** 點上方的「教學模式」，會從頭一步一步帶你操作（SLOOP 3 是什麼、開機、選軌、播放、SEQ、錄音、刪除、音色、pattern 與歌曲、混音、效果、存檔）。做對了會自動打勾，進度存在瀏覽器裡，之後可以從目錄挑一課複習。<br>
+**Lessons:** click "Lessons" at the top for a step-by-step walkthrough from scratch (what SLOOP 3 is, power-on, tracks, playback, SEQ, recording, erasing, sounds, patterns and songs, mixing, effects, saving). Steps tick themselves when you do them; progress is kept in the browser, and you can pick any lesson from the list to review.
 
 先按「點一下開始（開啟聲音）」：瀏覽器規定網頁要先點一下才能出聲，韌體其實已經在背後跑了。右上角可以切換 **中文 / English**。
 
@@ -100,9 +84,9 @@ cd sloop3-fm1-online-manual
 ./build.sh        # 需要 / needs: clang + wasm-ld (LLVM 18+), python3, node/npm
 ```
 
-`sloop3-fm1/` 是上游原始碼的 submodule，固定在 v3.4.4（commit `c49c4b9`）。`index.html`、`help.js`、`help_en.js`、`keys.js`、`fw.wasm` 就是整個網站，任何靜態主機都能放（GitHub Pages：Settings → Pages → Deploy from branch → `main` / root）。
+`sloop3-fm1/` 是上游原始碼的 submodule，固定在 v3.4.4（commit `c49c4b9`）。`index.html`、`help.js`、`help_en.js`、`keys.js`、`lessons.js`、`fw.wasm` 就是整個網站，任何靜態主機都能放（GitHub Pages：Settings → Pages → Deploy from branch → `main` / root）。
 
-`sloop3-fm1/` is the upstream source as a submodule, pinned to v3.4.4 (commit `c49c4b9`). `index.html`, `help.js`, `help_en.js`, `keys.js` and `fw.wasm` are the whole site and can go on any static host (GitHub Pages: Settings → Pages → Deploy from branch → `main` / root).
+`sloop3-fm1/` is the upstream source as a submodule, pinned to v3.4.4 (commit `c49c4b9`). `index.html`, `help.js`, `help_en.js`, `keys.js`, `lessons.js` and `fw.wasm` are the whole site and can go on any static host (GitHub Pages: Settings → Pages → Deploy from branch → `main` / root).
 
 ## 授權 · License
 
