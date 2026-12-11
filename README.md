@@ -1,4 +1,4 @@
-# SLOOP 3 Online FM-1
+# FM-1 × SLOOP 3 互動教學 · Learn SLOOP 3 on the FM-1
 
 **線上版 / Live:** https://tingyuhuang.github.io/sloop3-fm1-online-manual/
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SLOOP 3 Online FM-1</title>
+<title>FM-1 × SLOOP 3 互動教學</title>
 <meta name="claude:search" content="在瀏覽器裡跑真正的 SLOOP 3 韌體的 M-VAVE FM-1 模擬器，面板照原廠硬體配置。旁邊的說明欄會跟著螢幕目前的頁面，解釋每個欄位的意思和剛按的按鈕，不會擋到操作。像一台可以在網頁上玩、還附中文說明的口袋合成器。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -63,7 +63,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16
 .k.dn{transform:translateY(4px);box-shadow:0 2px 0 #2b2e33}
 .k.l1 i{background:#7d8189}.k.l2 i{background:#a8acb3}.k.l3 i{background:#d6d8dc}.k.l4 i{background:#fff;box-shadow:0 0 12px #fff}
 #cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:64px;background:#0000002e;z-index:5}
-#cover button{font:800 30px Archivo,"Noto Sans TC",sans-serif;padding:24px 40px;border-radius:20px;border:0;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 8px 0 #8f2116}
+#cover{background:#00000066}
+#cover .wel{background:var(--card);color:var(--ink);border-radius:28px;padding:44px 56px 36px;max-width:900px;text-align:center;box-shadow:0 20px 60px #0007}
+#cover .wel .tag{font:700 22px Archivo,"Noto Sans TC",sans-serif;letter-spacing:.08em;color:var(--acc);margin:0 0 10px}
+#cover .wel h2{font:800 48px/1.2 Archivo,"Noto Sans TC",sans-serif;margin:0 0 14px}
+#cover .wel p{font-size:26px;line-height:1.5;margin:0 0 30px}
+#cover .wel .row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+#cover button{font:800 32px Archivo,"Noto Sans TC",sans-serif;padding:24px 40px;border-radius:20px;border:0;cursor:pointer}
+#cover button.pri{background:var(--acc);color:#fff;box-shadow:0 8px 0 #8f2116}
+#cover button.sec{background:transparent;color:var(--ink);border:3px solid var(--rule);font-weight:700;font-size:28px}
+#cover .wel .sm{font-size:20px;opacity:.75;margin:26px 0 0}
+@media(max-width:600px){#cover .wel{max-width:1100px;padding:40px 48px}#cover .wel h2{font-size:64px}#cover .wel p{font-size:36px}#cover .wel .tag{font-size:28px}#cover button,#cover button.sec{font-size:44px}#cover .wel .sm{display:none}}
 /* 說明欄 */
 aside{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
 @media(max-width:900px){aside{position:static;max-height:none}}
@@ -121,7 +131,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 </style></head>
 <body>
 <header>
- <h1>SLOOP 3 Online FM-1</h1>
+ <h1>FM-1 × SLOOP 3 互動教學</h1>
  <div class="bar">
   <div class="dd"><button class="tog" id="devBtn" data-t="devMenu" aria-haspopup="true" aria-expanded="false">開機與重置 ▾</button><div class="menu" id="devMenu" hidden>
    <button class="mi" id="boot" data-t="boot">重新開機</button>
@@ -140,7 +150,7 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 <main>
  <div class="col"><div id="stage"><div id="dev" role="application" aria-label="FM-1 面板">
   <div id="bez"><canvas id="scr" width="240" height="240" aria-label="SLOOP 3 螢幕"></canvas><button id="zoom" type="button">⤢</button></div>
-  <div id="cover"><button id="power" data-t="power">點一下開始（開啟聲音）</button></div>
+  <div id="cover"><div class="wel" role="dialog" aria-labelledby="welH"><p class="tag" data-t="welTag">互動教學</p><h2 id="welH" data-t="welH">一步一步學會 FM-1 ＋ SLOOP 3</h2><p data-t="welP">跟著 12 堂課，直接在這台 FM-1 上動手做：從彈第一個音，到錄一段循環、存成專案。</p><div class="row"><button id="power" class="pri">開始教學</button><button id="skip" class="sec" data-t="welSkip">略過教學，直接開始</button></div><p class="sm" data-t="welSm">兩個按鈕都會開啟聲音。之後隨時可以按上方的「教學模式」回來上課。</p></div></div>
  </div></div>
   <div id="lesson" hidden></div>
  </div>
@@ -163,7 +173,7 @@ const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SL
 
 /* ---------- 介面文字（中 / 英） ---------- */
 const TX={zh:{
- boot:'重新開機',helpMenu:'說明 ▾',aboutT:'關於本站與授權',devMenu:'開機與重置 ▾',tabNow:'螢幕',tabLast:'剛剛按的',tabGl:'名詞',tabHow:'怎麼操作',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點紅色的「點一下開始」。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
+ boot:'重新開機',helpMenu:'說明 ▾',aboutT:'關於本站與授權',devMenu:'開機與重置 ▾',tabNow:'螢幕',tabLast:'剛剛按的',tabGl:'名詞',tabHow:'怎麼操作',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點「開始教學」或「略過教學」開機。',welTag:'互動教學',welH:'一步一步學會 FM-1 ＋ SLOOP 3',welP:'跟著 12 堂課，直接在這台 FM-1 上動手做：從彈第一個音，到錄一段循環、存成專案。',welGo:'開始教學',welRes:n=>`繼續教學（第 ${n} 課）`,welRev:'複習教學',welSkip:'略過教學，直接開始',welSm:'兩個按鈕都會開啟聲音。之後隨時可以按上方的「教學模式」回來上課。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
  now:'<h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p>',
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
@@ -176,9 +186,9 @@ const TX={zh:{
  knobTurn:n=>`調螢幕底部第 ${n} 個轉盤，意思見上面的螢幕說明。`,held:'（按住）',press:'點一下',hold:'按住',
  lock:'鎖',unlock:'放',lockT:b=>`鎖住 ${b}（一直按著）`,lockA:b=>`鎖住 ${b}，讓它一直按著`,unhold:'全部放開',
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
- title:'SLOOP 3 Online FM-1'
+ title:'FM-1 × SLOOP 3 互動教學'
 },en:{
- boot:'Restart',helpMenu:'Help ▾',aboutT:'About and license',devMenu:'Power & reset ▾',tabNow:'Screen',tabLast:'Last pressed',tabGl:'Terms',tabHow:'How to use',bigT:'Big screen (drag to move)',zoomA:'Enlarge the screen',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Click the red "Click to start" first.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
+ boot:'Restart',helpMenu:'Help ▾',aboutT:'About and license',devMenu:'Power & reset ▾',tabNow:'Screen',tabLast:'Last pressed',tabGl:'Terms',tabHow:'How to use',bigT:'Big screen (drag to move)',zoomA:'Enlarge the screen',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Power on first: click "Start the lessons" or "Skip".',welTag:'INTERACTIVE LESSONS',welH:'Learn the FM-1 + SLOOP 3, step by step',welP:'12 hands-on lessons on this FM-1: from your first note to recording a loop and saving a project.',welGo:'Start the lessons',welRes:n=>`Continue (lesson ${n})`,welRev:'Review the lessons',welSkip:'Skip, just play',welSm:'Both buttons turn on sound. You can come back any time with "Lessons" at the top.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
  now:'<h2>Screen guide</h2><p class="k2">After power-on, this follows the page on the screen and explains every field.</p>',
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
@@ -191,7 +201,7 @@ const TX={zh:{
  knobTurn:n=>`Knob ${n} under the screen; see the screen guide above for its meaning.`,held:' (held)',press:'Press',hold:'Hold',
  lock:'🔒',unlock:'✓',lockT:b=>`Lock ${b} (keep it held)`,lockA:b=>`Lock ${b} so it stays held`,unhold:'Release all',
  holding:l=>`Held: <b>${l}</b>  now click other buttons for the combo`,white:n=>`White key ${n}`,black:n=>`Black key ${n}`,panel:'FM-1 panel',scr:'SLOOP 3 screen',
- title:'SLOOP 3 Online FM-1'
+ title:'Learn SLOOP 3 on the FM-1'
 }};
 let LANG=(()=>{try{const v=localStorage.getItem('sloop3-lang');if(v)return v}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
 const t=(k,...a)=>{const v=TX[LANG][k];return typeof v==='function'?v(...a):v};
@@ -403,7 +413,8 @@ const held={};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||(e.target.closest&&e.target.closest('input,textarea')))return;const k=e.key.toLowerCase();if(held[k]){e.preventDefault();return}
  if(k===' '){held[k]=1;e.preventDefault();bDown(12)}else if(k==='enter'){held[k]=1;e.preventDefault();bDown(13)}else if(CK[k]!==undefined){held[k]=1;e.preventDefault();kDown(CK[k])}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(!held[k])return;delete held[k];if(k===' ')bUp(12);else if(k==='enter')bUp(13);else if(CK[k]!==undefined)kUp(CK[k])});
-$('#power').onclick=()=>{$('#cover').remove();try{startAudio()}catch(e){setStat('noAudio')}};
+const powerOn=()=>{$('#cover').remove();try{startAudio()}catch(e){setStat('noAudio')}};
+$('#power').onclick=()=>{powerOn();lset(true)};$('#skip').onclick=()=>{powerOn();if(LM.on)lset(false)};
 const devM=$('#devMenu'),devB=$('#devBtn');const devSet=v=>{devM.hidden=!v;devB.setAttribute('aria-expanded',v)};
 const helpM=$('#helpMenu'),helpB=$('#helpBtn');const helpSet=v=>{helpM.hidden=!v;helpB.setAttribute('aria-expanded',v)};
 function menuClose(){devSet(false);helpSet(false)}
@@ -508,6 +519,7 @@ $('#lesson').addEventListener('click',e=>{const b=e.target.closest('button');if(
  if(a==='next'){clearTimeout(LM.adv);lnext()}else if(a==='prev'){if(LM.si)lgo(LM.li,LM.si-1);else if(LM.li)lgo(LM.li-1,LS[LM.li-1].steps.length-1)}
  else if(a==='toc'){clearTimeout(LM.adv);LM.toc=true;lrender()}else if(a==='nextl')lgo(LM.li+1,0)
  else if(a==='reset'){LP.done={};lsave();lrender()}else if(a==='exit')lset(false)});
+function welLabel(){const b=$('#power');if(!b||typeof LP==='undefined')return;const started=Object.keys(LP.done).length||LP.li||LP.si,all=LS.every(L=>LP.done[L.id]);b.textContent=all?t('welRev'):started?t('welRes',(LP.li||0)+1):t('welGo')}
 function lset(v){LM.on=v;$('#learn').classList.toggle('on',v);$('#learn').setAttribute('aria-pressed',v);clearTimeout(LM.adv);
  if(v){const started=Object.keys(LP.done).length||LP.li||LP.si,all=LS.every(L=>LP.done[L.id]);
   if(!started)lgo(0,0);else if(all){LM.toc=true;lrender()}else lgo(Math.min(LP.li||0,LS.length-1),Math.min(LP.si||0,LS[Math.min(LP.li||0,LS.length-1)].steps.length-1))}
@@ -533,7 +545,7 @@ function applyLang(){
  document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');$('h1').textContent=t('title');
  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if((k==='now'||k==='last')&&e.dataset.live)return;e.innerHTML=t(k)});
  if(typeof LM!=='undefined')lrender();try{dlgFill()}catch(_){}
- $('#lang').textContent=t('langBtn');$('#zoom').title=t('zoomA');$('#zoom').setAttribute('aria-label',t('zoomA'));$('#lang').lang=LANG==='en'?'zh-Hant':'en';
+ welLabel();$('#lang').textContent=t('langBtn');$('#zoom').title=t('zoomA');$('#zoom').setAttribute('aria-label',t('zoomA'));$('#lang').lang=LANG==='en'?'zh-Hant':'en';
  $('#gq').placeholder=t('gq');$('#gq').setAttribute('aria-label',t('gqL'));$('#unhold').textContent=t('unhold');
  dev.setAttribute('aria-label',t('panel'));$('#scr').setAttribute('aria-label',t('scr'));
  dev.querySelectorAll('[data-wk]').forEach(e=>e.setAttribute('aria-label',t('white',e.dataset.wk)));dev.querySelectorAll('[data-bk]').forEach(e=>e.setAttribute('aria-label',t('black',e.dataset.bk)));
