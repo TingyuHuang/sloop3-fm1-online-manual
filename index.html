@@ -20,6 +20,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC
 header{padding:14px max(2vw,12px) 8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 h1{font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,"Noto Sans TC",sans-serif;margin:0}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dd{position:relative;display:inline-block}.menu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:max-content;display:flex;flex-direction:column;padding:6px;border-radius:14px;border:1px solid var(--rule);background:var(--card);box-shadow:0 18px 40px -12px #0008}
+.menu[hidden]{display:none}.mi{min-height:42px;padding:0 16px;border:0;border-radius:10px;background:none;color:var(--ink);font:500 14px "Noto Sans TC",sans-serif;text-align:left;cursor:pointer;white-space:nowrap}.mi:hover,.mi:focus-visible{background:var(--bg)}.mi.warn{color:light-dark(#c0321f,#ff8a78)}
 .tog{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 14px "Noto Sans TC",sans-serif;cursor:pointer}
 #stat{font-size:13px;color:var(--mute)}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16px;padding:0 max(2vw,12px) 16px;align-items:start}
@@ -118,9 +120,11 @@ kbd{font:600 12px Archivo,sans-serif;border:1px solid var(--rule);border-bottom-
 <header>
  <h1>SLOOP 3 Online FM-1</h1>
  <div class="bar">
-  <button class="tog" id="boot" data-t="boot">重新開機</button>
-  <button class="tog" id="rescue" data-t="rescue">開機按住 OCT−（RESCUE）</button>
-  <button class="tog" id="wipe" data-t="wipe">清除存檔，回到原廠</button>
+  <div class="dd"><button class="tog" id="devBtn" data-t="devMenu" aria-haspopup="true" aria-expanded="false">開機與重置 ▾</button><div class="menu" id="devMenu" hidden>
+   <button class="mi" id="boot" data-t="boot">重新開機</button>
+   <button class="mi" id="rescue" data-t="rescue">開機按住 OCT−（RESCUE）</button>
+   <button class="mi warn" id="wipe" data-t="wipe">清除存檔，回到原廠</button>
+  </div></div>
   <button class="tog" id="learn" data-t="learnBtn">教學模式</button>
   <button class="tog" id="howBtn" data-t="tabHow">怎麼操作</button>
   <button class="tog" id="lang" lang="en" aria-label="Switch language / 切換語言">English</button>
@@ -154,7 +158,7 @@ const $=s=>document.querySelector(s),dev=$('#dev'),stage=$('#stage'),H=window.SL
 
 /* ---------- 介面文字（中 / 英） ---------- */
 const TX={zh:{
- boot:'重新開機',tabNow:'螢幕',tabLast:'剛剛按的',tabGl:'名詞',tabHow:'怎麼操作',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點紅色的「點一下開始」。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
+ boot:'重新開機',devMenu:'開機與重置 ▾',tabNow:'螢幕',tabLast:'剛剛按的',tabGl:'名詞',tabHow:'怎麼操作',bigT:'放大螢幕（可拖曳）',zoomA:'放大螢幕',learnBtn:'教學模式',lsn:(i,n)=>`第 ${i} 課 / 共 ${n} 課`,lsStep:(i,n)=>`第 ${i} 步 / ${n}`,lsPrev:'上一步',lsNext:'下一步',lsSkip:'跳過這一步',lsToc:'課程目錄',lsExit:'離開教學',lsOk:'✓ 做到了！',lsTodo:'做完會自動打勾；也可以直接按「下一步」。',lsDone:t=>`「${t}」完成了！`,lsNextL:'下一課',lsTocH:'教學課程',lsTocP:'從第一課開始，或挑一課複習。打勾的是做完的。',lsAll:'全部課程都完成了，隨時可以回來複習。',lsReset:'清除進度',lsOn:'需要先點紅色的「點一下開始」。',rescue:'開機按住 OCT−（RESCUE）',wipe:'清除存檔，回到原廠',wipe2:'再點一次確認清除',power:'點一下開始（開啟聲音）',langBtn:'English',
  now:'<h2>螢幕說明</h2><p class="k2">開機後，這裡會跟著螢幕目前的頁面，說明每個欄位。</p>',
  last:'<h2 style="font-size:17px">剛剛按的</h2><p class="k2">按任何按鈕或旋鈕，這裡會說明它的作用。</p>',
  glh:'<h2 style="font-size:17px">名詞與縮寫</h2><p class="k2">螢幕上現在出現的字會排在最前面（黃底）；其他的可以用搜尋找。</p>',
@@ -169,7 +173,7 @@ const TX={zh:{
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
  title:'SLOOP 3 Online FM-1'
 },en:{
- boot:'Restart',tabNow:'Screen',tabLast:'Last pressed',tabGl:'Terms',tabHow:'How to use',bigT:'Big screen (drag to move)',zoomA:'Enlarge the screen',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Click the red "Click to start" first.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
+ boot:'Restart',devMenu:'Power & reset ▾',tabNow:'Screen',tabLast:'Last pressed',tabGl:'Terms',tabHow:'How to use',bigT:'Big screen (drag to move)',zoomA:'Enlarge the screen',learnBtn:'Lessons',lsn:(i,n)=>`Lesson ${i} of ${n}`,lsStep:(i,n)=>`Step ${i} of ${n}`,lsPrev:'Back',lsNext:'Next',lsSkip:'Skip this step',lsToc:'All lessons',lsExit:'Exit lessons',lsOk:'✓ Done!',lsTodo:'It ticks itself when you do it; or just press Next.',lsDone:t=>`"${t}" complete!`,lsNextL:'Next lesson',lsTocH:'Lessons',lsTocP:'Start from lesson 1, or pick one to review. Ticked ones are done.',lsAll:'All lessons complete; come back any time to review.',lsReset:'Reset progress',lsOn:'Click the red "Click to start" first.',rescue:'Boot holding OCT− (RESCUE)',wipe:'Erase saves (factory reset)',wipe2:'Click again to confirm erase',power:'Click to start (turn on sound)',langBtn:'中文',
  now:'<h2>Screen guide</h2><p class="k2">After power-on, this follows the page on the screen and explains every field.</p>',
  last:'<h2 style="font-size:17px">Last pressed</h2><p class="k2">Press any button or knob and it is explained here.</p>',
  glh:'<h2 style="font-size:17px">Terms and abbreviations</h2><p class="k2">Words on the screen right now are listed first (highlighted); search for the rest.</p>',
@@ -386,10 +390,12 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||(e.target.clos
  if(k===' '){held[k]=1;e.preventDefault();bDown(12)}else if(k==='enter'){held[k]=1;e.preventDefault();bDown(13)}else if(CK[k]!==undefined){held[k]=1;e.preventDefault();kDown(CK[k])}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(!held[k])return;delete held[k];if(k===' ')bUp(12);else if(k==='enter')bUp(13);else if(CK[k]!==undefined)kUp(CK[k])});
 $('#power').onclick=()=>{$('#cover').remove();try{startAudio()}catch(e){setStat('noAudio')}};
-$('#boot').onclick=async()=>{await saveFlash();await boot({})};
-$('#rescue').onclick=async()=>{await saveFlash();await boot({rescue:1});$('#last').innerHTML=t('rescueTxt')};
+const devM=$('#devMenu'),devB=$('#devBtn');const devSet=v=>{devM.hidden=!v;devB.setAttribute('aria-expanded',v)};
+devB.onclick=e=>{e.stopPropagation();devSet(devM.hidden)};addEventListener('click',e=>{if(!devM.hidden&&!e.target.closest('.dd'))devSet(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!devM.hidden){devSet(false);devB.focus()}});
+$('#boot').onclick=async()=>{devSet(false);await saveFlash();await boot({})};
+$('#rescue').onclick=async()=>{devSet(false);await saveFlash();await boot({rescue:1});$('#last').innerHTML=t('rescueTxt');setTab('last')};
 let wipeArm=0;$('#wipe').onclick=async e=>{if(!wipeArm){wipeArm=1;e.target.textContent=t('wipe2');setTimeout(()=>{wipeArm=0;e.target.textContent=t('wipe')},3000);return}
- wipeArm=0;e.target.textContent=t('wipe');await wipeFlash();await boot({fresh:1})};
+ wipeArm=0;e.target.textContent=t('wipe');devSet(false);await wipeFlash();await boot({fresh:1})};
 /* ---------- 螢幕旁的半透明說明＋連線 ---------- */
 let regions={},regText={};
 const tip=$('#tip'),lead=$('#lead');
@@ -512,7 +518,7 @@ function applyLang(){
 }
 /* 中英兩種文字取較寬的那個當固定寬度，切換語言時上排不會移動 */
 function lockWidths(){
- const items=[[$('h1'),'title'],[$('#boot'),'boot'],[$('#learn'),'learnBtn'],[$('#howBtn'),'tabHow'],[$('#rescue'),'rescue'],[$('#wipe'),'wipe'],[$('#lang'),'langBtn']];
+ const items=[[$('h1'),'title'],[$('#devBtn'),'devMenu'],[$('#learn'),'learnBtn'],[$('#howBtn'),'tabHow'],[$('#lang'),'langBtn']];
  items.forEach(([el,k])=>{el.style.minWidth='';el.style.display=el.tagName==='H1'?'inline-block':'';const keep=el.textContent;let w=0;
   for(const L of ['zh','en']){el.textContent=TX[L][k];w=Math.max(w,el.getBoundingClientRect().width)}
   if(k==='wipe')for(const L of ['zh','en']){el.textContent=TX[L].wipe2;w=Math.max(w,el.getBoundingClientRect().width)}

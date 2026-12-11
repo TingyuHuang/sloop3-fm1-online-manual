@@ -50,7 +50,7 @@ Press "Click to start (turn on sound)" first: browsers only allow sound after a 
   - 下排 `Z`…`/` 是 F3–A4 白鍵，`S D F H J L ;` 是黑鍵
   - 上排 `Q`–`Y` 是 B4–G5，`2 3 4 6` 是黑鍵
   - 空白鍵＝PLAY，Enter＝REC
-- 專案和音色存在這個瀏覽器（IndexedDB），下次打開還在。「清除存檔」會回到剛刷好韌體的狀態。
+- 專案和音色存在這個瀏覽器（IndexedDB），下次打開還在。上方「開機與重置」選單裡的「清除存檔」會回到剛刷好韌體的狀態。
 
 **Playing**
 - Holding the mouse button holds the button.
@@ -60,7 +60,7 @@ Press "Click to start (turn on sound)" first: browsers only allow sound after a 
   - bottom row `Z`…`/` are white keys F3–A4, `S D F H J L ;` black keys
   - top row `Q`–`Y` are B4–G5, `2 3 4 6` black keys
   - Space = PLAY, Enter = REC
-- Projects and sounds are saved in this browser (IndexedDB) and are still there next time. "Erase saves" returns to a freshly flashed state.
+- Projects and sounds are saved in this browser (IndexedDB) and are still there next time. "Erase saves" in the "Power & reset" menu at the top returns to a freshly flashed state.
 
 ## 怎麼做的 · How it works
 
