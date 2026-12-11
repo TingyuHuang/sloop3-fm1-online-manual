@@ -164,7 +164,12 @@ function key(K, black, i, T, L) {
     case 'ROLL': b = black ? X.ROLL.b(noteOf(k)) : X.ROLL.w(tt || noteOf(k)); break;
     case 'STEPS': b = black ? X.STEPS.b(i, T.drum) : X.STEPS.w(n, tt, T.drum); break;
     case 'GRID': b = black ? X.GRID.b(i) : X.GRID.w(n); break;
-    case 'SOUNDS': b = black ? null : X.SOUNDS.w(tt, T.pick); break;
+    case 'SOUNDS': {
+      if (black) break;
+      const x = window.SLOOP_SOUNDS && tt ? window.SLOOP_SOUNDS.info(tt, L) : null, en = L === 'en';
+      const d = x ? x.name + (x.zh && !en ? '＝' + x.zh + (x.full ? '（' + x.full + '）' : '') : x.full ? ' = ' + x.full : '') + (en ? ': ' : '：') + x.text + '\n' + (en ? 'Category ' : '類別 ') + x.cat + (en ? ' · engine ' : ' · 引擎 ') + x.eng : '';
+      const w = X.SOUNDS.w(tt, T.pick); b = w && d ? d + '\n\n' + w : (w || d || null); break;
+    }
   }
   return b ? [ttl, b] : null;
 }
