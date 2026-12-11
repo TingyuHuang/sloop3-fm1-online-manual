@@ -173,7 +173,7 @@ const TX={zh:{
  loading:'載入韌體中…',saved:'已載入你上次的存檔',factory:'原廠狀態',noAudio:'這個瀏覽器無法播放聲音，只有畫面',fail:'韌體載入失敗：',
  rescueTxt:'<h2 style="font-size:17px">RESCUE</h2><p>開機時按住 OCT−。按 PLAY 用空專案啟動（存好的專案保留，按住 HOME＋白鍵 1 可叫回）。實機上按 REC 會進 USB 下載模式，這裡沒有作用。</p>',
  screen:'畫面',track:n=>`第 ${n} 軌`,onScreen:'螢幕：',engine:'目前引擎：',noDesc:'（這一格的說明還沒整理）',noFields:'這一頁沒有旋鈕欄位。',partsH:'畫面上的其他東西',
- knobTurn:n=>`調螢幕底部第 ${n} 個轉盤，意思見上面的螢幕說明。`,held:'（按住）',press:'點',hold:'按住',
+ knobTurn:n=>`調螢幕底部第 ${n} 個轉盤，意思見上面的螢幕說明。`,held:'（按住）',press:'點一下',hold:'按住',
  lock:'鎖',unlock:'放',lockT:b=>`鎖住 ${b}（一直按著）`,lockA:b=>`鎖住 ${b}，讓它一直按著`,unhold:'全部放開',
  holding:l=>`鎖住中（一直按著）：<b>${l}</b>　現在可以點其他鍵組合`,white:n=>`白鍵 ${n}`,black:n=>`黑鍵 ${n}`,panel:'FM-1 面板',scr:'SLOOP 3 螢幕',
  title:'SLOOP 3 Online FM-1'
@@ -198,19 +198,19 @@ const t=(k,...a)=>{const v=TX[LANG][k];return typeof v==='function'?v(...a):v};
 let statKey='loading',statExtra='';const setStat=(k,x)=>{statKey=k;statExtra=x||'';$('#stat').textContent=t(k)+statExtra};
 /* ---------- 按鈕說明 ---------- */
 const BT_ZH={
- FX:['點：效果頁（FX、FILTER、SLICER、INSERT、DLY、REV/CHO），再點翻頁。','按住＋任一鍵：即時效果（punch-in），按著才作用；按住時點 HOME 鎖住這一層。'],
- SEL:['點：調性 / 和弦頁（SEL、SEL 2）。','按住＋鍵：把歌曲的調設成那個音；旋鈕調 CHORD、SCALE、KEYS、TRANSP。'],
- ENV:['點：包絡頁（ENV、ENV DEST）。',''], LFO:['點：LFO 頁（LFO、LFO 2、LFO DEST）。',''],
- EDIT:['點：音色引擎頁（OSC…VOICE、SOUNDS）；鼓軌是 DRUMS 格狀 / KIT / SOUND。','按住＋鍵：清掉那個音的音符；＋OCT− 復原、＋OCT+ 重做。'],
- GLO:['點：整體設定頁（GLOBAL 速度、MASTER、SYSTEM、DRUMS、TEXTURE、MIDI、REC）。','按住：MIX 混音層\n鍵 1–5：靜音\n鍵 6–10：獨奏\n＋F#3：MIDI LEARN'],
- HOME:['點：回主畫面；在主畫面再點＝視覺化。','按住：\n＋白鍵 1：OPEN 開啟專案\n＋白鍵 3：NEW 新專案\n＋白鍵 5：SAVE 存專案\n按住 0.7 秒再放開：設定選單'],
- SAVE:['點（主畫面）：SONG 與 PROJECT 頁；點（音色頁）：USER、PATTERNS、TOOLS。','按住：\n＋白鍵 1–8：切 pattern（長按 1.5 秒＝存進去並存專案）\n＋白鍵 13：LOOP / SONG\n＋白鍵 14：SONG REC\n＋白鍵 15：本軌 / 全部\n＋白鍵 16：SONG 畫面'],
- ARP:['點：琶音器頁（ARP、ARP 2）。','按住＋按住鍵：以 RATE 連打（roll）。'],
- SEQ:['點：鋼琴捲簾 NOTES、PATTERN、SONG；鼓軌是 DRUMS 格狀等。','按住：步驟層；再按住某一步可編輯那一步。'],
- PLAY:['點：開始 / 停止所有軌（song 模式播整首）。','開機時按住：m-bootloader 選單（實機）。'],
- REC:['點：播放中＝錄音開 / 關；停止中＝待錄（REC READY）；空專案＝自由錄。','按住 2 秒：清除這一軌（EDIT＋OCT− 救回）。'],
- 'OCT−':['點：合成器軌降八度；鼓格狀頁翻頁。','按住：鼓軌輕擊；EDIT＋OCT−＝復原；開機時按住＝RESCUE。'],
- 'OCT+':['點：合成器軌升八度；鼓格狀頁翻頁。','按住：NOTES / DRUMS 頁開設定表；鼓軌重擊；EDIT＋OCT+＝重做。']
+ FX:['點一下：效果頁（FX、FILTER、SLICER、INSERT、DLY、REV/CHO），再點翻頁。','按住＋任一鍵：即時效果（punch-in），按著才作用；按住時點 HOME 鎖住這一層。'],
+ SEL:['點一下：調性 / 和弦頁（SEL、SEL 2）。','按住＋鍵：把歌曲的調設成那個音；旋鈕調 CHORD、SCALE、KEYS、TRANSP。'],
+ ENV:['點一下：包絡頁（ENV、ENV DEST）。',''], LFO:['點一下：LFO 頁（LFO、LFO 2、LFO DEST）。',''],
+ EDIT:['點一下：音色引擎頁（OSC…VOICE、SOUNDS）；鼓軌是 DRUMS 格狀 / KIT / SOUND。','按住＋鍵：清掉那個音的音符；＋OCT− 復原、＋OCT+ 重做。'],
+ GLO:['點一下：整體設定頁（GLOBAL 速度、MASTER、SYSTEM、DRUMS、TEXTURE、MIDI、REC）。','按住：MIX 混音層\n鍵 1–5：靜音\n鍵 6–10：獨奏\n＋F#3：MIDI LEARN'],
+ HOME:['點一下：回主畫面；在主畫面再點＝視覺化。','按住：\n＋白鍵 1：OPEN 開啟專案\n＋白鍵 3：NEW 新專案\n＋白鍵 5：SAVE 存專案\n按住 0.7 秒再放開：設定選單'],
+ SAVE:['點一下：\n在主畫面：SONG 與 PROJECT 頁\n在音色頁：USER、PATTERNS、TOOLS','按住：\n＋白鍵 1–8：切 pattern（長按 1.5 秒＝存進去並存專案）\n＋白鍵 13：LOOP / SONG\n＋白鍵 14：SONG REC\n＋白鍵 15：本軌 / 全部\n＋白鍵 16：SONG 畫面'],
+ ARP:['點一下：琶音器頁（ARP、ARP 2）。','按住＋按住鍵：以 RATE 連打（roll）。'],
+ SEQ:['點一下：鋼琴捲簾 NOTES、PATTERN、SONG；鼓軌是 DRUMS 格狀等。','按住：步驟層；再按住某一步可編輯那一步。'],
+ PLAY:['點一下：開始 / 停止所有軌（song 模式播整首）。','開機時按住：m-bootloader 選單（實機）。'],
+ REC:['點一下：播放中＝錄音開 / 關；停止中＝待錄（REC READY）；空專案＝自由錄。','按住 2 秒：清除這一軌（EDIT＋OCT− 救回）。'],
+ 'OCT−':['點一下：合成器軌降八度；鼓格狀頁翻頁。','按住：鼓軌輕擊；EDIT＋OCT−＝復原；開機時按住＝RESCUE。'],
+ 'OCT+':['點一下：合成器軌升八度；鼓格狀頁翻頁。','按住：NOTES / DRUMS 頁開設定表；鼓軌重擊；EDIT＋OCT+＝重做。']
 };
 const FULL_ZH={FX:'Effects，效果',SEL:'Select，調性與和弦',ENV:'Envelope，包絡',LFO:'Low Frequency Oscillator，低頻振盪器',EDIT:'Edit，音色編輯',GLO:'Global，整體設定',HOME:'Home，主畫面',SAVE:'Save，存檔與歌曲',ARP:'Arpeggiator，琶音器',SEQ:'Sequencer，音序器',PLAY:'Play / Stop，播放與停止',REC:'Record，錄音','OCT−':'Octave down，降八度','OCT+':'Octave up，升八度',MASTER:'Master volume，總音量',SELECT:'Select，翻頁',PRESETS:'Presets，音色',ALGORITHM:'Algorithm（SLOOP 3 拿來選軌）'};
 const KN_ZH={MASTER:'總音量（類比電位器）。',SELECT:'主畫面（HOME）：改速度 BPM\n按住任何功能鈕時：改 BPM\n有好幾頁的功能頁（例如 FX 1/7、ENV）：上一頁 / 下一頁\nSOUNDS：翻頁\n視覺化畫面：換風格\n設定選單：切換分區',PRESETS:'合成器軌：換音色，並跳出 SOUNDS（4 秒後自動關）\n鼓軌：換鼓組\nNOTES 頁：縮放',ALGORITHM:'選軌 1–5：1–4 合成器，5 鼓。'};
@@ -221,7 +221,7 @@ const BT_EN={
  EDIT:['Press: sound engine pages (OSC…VOICE, SOUNDS); on the drum track, DRUMS grid / KIT / SOUND.','Hold + key: erase that note; +OCT− undo, +OCT+ redo.'],
  GLO:['Press: global pages (GLOBAL tempo, MASTER, SYSTEM, DRUMS, TEXTURE, MIDI, REC).','Hold: MIX layer\nkeys 1–5: mute\nkeys 6–10: solo\n+F#3: MIDI LEARN'],
  HOME:['Press: back to the home screen; press again there for the visualizer.','Hold:\n+ white key 1: OPEN a project\n+ white key 3: NEW project\n+ white key 5: SAVE project\nHold 0.7 s and release: settings menu'],
- SAVE:['Press (home screen): SONG and PROJECT pages; press (sound pages): USER, PATTERNS, TOOLS.','Hold:\n+ white keys 1–8: switch pattern (hold 1.5 s = store and save project)\n+ white key 13: LOOP / SONG\n+ white key 14: SONG REC\n+ white key 15: this track / all\n+ white key 16: SONG screen'],
+ SAVE:['Press:\nOn the home screen: SONG and PROJECT pages\nOn a sound page: USER, PATTERNS, TOOLS','Hold:\n+ white keys 1–8: switch pattern (hold 1.5 s = store and save project)\n+ white key 13: LOOP / SONG\n+ white key 14: SONG REC\n+ white key 15: this track / all\n+ white key 16: SONG screen'],
  ARP:['Press: arpeggiator pages (ARP, ARP 2).','Hold + hold a key: roll at RATE.'],
  SEQ:['Press: piano roll NOTES, PATTERN, SONG; on the drum track, the DRUMS grid etc.','Hold: step layer; also hold a step to edit that step.'],
  PLAY:['Press: start / stop all tracks (song mode plays the whole song).','Hold at power-on: m-bootloader menu (real unit).'],
@@ -434,7 +434,7 @@ function showTip(key){const tx=regText[key];if(!tx){clearHL();return}
 let ctlT=0,ctlEl=null;
 function ctlTip(el){
  let ttl='',body='';
- if(el.classList.contains('bt')){const n=BN[+el.dataset.b],b=BT[n];ttl=`${n}　${FULL[n]||''}`;const C=LANG==='en'?': ':'：';if(b)body=`${t('press')}${C}${b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,'')}`+(b[1]?`\n\n${t('hold')}${C}${b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'').replace(/^\s+/,'')}`:'')}
+ if(el.classList.contains('bt')){const n=BN[+el.dataset.b],b=BT[n];ttl=`${n}　${FULL[n]||''}`;const C=LANG==='en'?': ':'：';const LN=(l,x)=>l+C+(x.includes('\n')?'\n':'')+x;if(b)body=LN(t('press'),b[0].replace(/^(點|Press)[^：:]*[：:]\s?/,''))+(b[1]?'\n\n'+LN(t('hold'),b[1].replace(/^(按住|Hold)[^：:]*[：:]\s?/,'').replace(/^\s+/,'')):'')}
  else if(el.classList.contains('kn')){const n=el.dataset.k;
   if(n.startsWith('KNOB')){const k='k'+(+n.slice(-1)-1),tx=regText[k];ttl=tx?tx[0]:n;body=tx?tx[1]:t('knobTurn',n.slice(-1))}
   else{ttl=`${n}　${FULL[n]||''}`;body=KN[n]||''}}
