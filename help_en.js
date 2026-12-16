@@ -198,8 +198,12 @@ const PARTS = {
   ['Piano roll', 'Left to right is time (steps), bottom to top is pitch. Blocks are notes; longer sounds longer. Outline = GHOST, faint = SOFT, white top edge = accent, small line on the right = slide, white frame = selected note. The green line is the playhead; the brighter column is the step being written.']
  ],
  SONG: [
-  ['Big title', 'The SONG page, with a hint.'],
-  ['Each song line', 'Left: line number\nColoured box: the pattern this line plays\nBARS: how many bars\nMIX = this line has its own mix\nRed OFF = muted\nWhite line under = playing.\n\nWhen empty it suggests SAVE + 14, then PLAY, to record one.']
+  ['Title and status', 'The SONG page. The small text beside it:\n2/3 = page 2 of the SAVE pages (tap SAVE again for PROJECT)\nLOOP / SONG / SONG REC = the play mode (SONG REC = recording the song)\nALL / THIS TRACK = whether switching pattern switches every track or only this one (hold SAVE + white key 15).'],
+  ['Line number', 'Each row is one line of the song; up to 5 are shown at once. The number is the line; the brighter row with a white bar on the left is the selected line (KNOB 1).'],
+  ['Pattern box', 'The number is the pattern this track plays in this line (KNOB 2). A grey box means that pattern is still empty.'],
+  ['BARS', 'How many bars this line plays (KNOB 3).'],
+  ['MIX and OFF', 'MIX = other tracks play a different pattern from this track in this line\nRed OFF = this track is muted in this line.\n\nThe line playing now has a white line under it.'],
+  ['EMPTY: SAVE + 14, PLAY', 'The song is empty. To record one: hold SAVE + white key 14 (SONG REC), press PLAY, then switch patterns with SAVE + white keys 1–8 as it plays; each switch becomes a line. SAVE + 14 again to finish.']
  ],
  REC: [
   ['Instructions in the middle', 'Do what it says:\nPLAY A NOTE = recording starts on your first note\nPRESS PLAY = PLAY counts four beats first\nPLAY FREELY = play freely.\n\nDuring COUNT-IN the big number counts down.\nFREE TAKE shows the seconds recorded and the bars and BPM it will become.'],

@@ -214,8 +214,12 @@ const PARTS = {
   ['鋼琴捲簾', '橫向是時間（一步一步），縱向是音高。色塊＝音符，越長響越久。空心＝GHOST 輕音，淡色＝SOFT，上緣白線＝重音，右邊小橫線＝滑音，白框＝目前選的音。綠色直線是播放位置，較亮的直條是現在要寫入的那一步。']
  ],
  SONG: [
-  ['大標題', 'SONG 歌曲頁；旁邊是提示。'],
-  ['歌曲的每一行', '左：行號\n彩色方塊：這一行播哪個 pattern\nBARS：播幾小節\nMIX＝這一行有自己的混音\n紅色 OFF＝這一行靜音\n底下白線＝正在播這一行。\n\n沒有內容時會提示 SAVE＋14 再按 PLAY 錄一首。']
+  ['大標題與旁邊的狀態', 'SONG 歌曲頁。旁邊的小字：\n2/3＝SAVE 頁的第 2 頁（再點 SAVE 換到 PROJECT 頁）\nLOOP／SONG／SONG REC＝目前的播放模式（SONG REC＝正在錄歌）\nALL／THIS TRACK＝換 pattern 時是全部軌一起換，還是只換這一軌（SAVE＋白鍵 15 切換）。'],
+  ['行號', '每一橫排是歌曲的一行，最多同時看到 5 行。數字是第幾行；底色較亮、左邊有白條的是目前選的那一行（轉 KNOB 1 選）。'],
+  ['pattern 方塊', '方塊裡的數字＝這一行裡「這一軌」播第幾個 pattern（轉 KNOB 2 改）。方塊是灰色的表示那個 pattern 還是空的。'],
+  ['BARS', '這一行播幾小節（轉 KNOB 3 改）。'],
+  ['MIX 與 OFF', 'MIX＝這一行裡別的軌播的 pattern 跟這一軌不一樣（各軌混搭）\n紅色 OFF＝這一軌在這一行被靜音。\n\n正在播的那一行底下會有一條白線。'],
+  ['EMPTY: SAVE + 14, PLAY', '歌曲還是空的。錄一首：按住 SAVE＋白鍵 14（SONG REC），再按 PLAY，一邊播一邊用 SAVE＋白鍵 1–8 換 pattern，換的順序就會記成一行一行；再按一次 SAVE＋14 結束。']
  ],
  REC: [
   ['中間的指示', '照字做：\nPLAY A NOTE＝彈第一個音就開始錄\nPRESS PLAY＝按 PLAY 先數四拍\nPLAY FREELY＝自由彈。\n\nCOUNT-IN 時的大數字是倒數。\nFREE TAKE（自由錄）顯示已錄秒數，以及會變成幾小節、多少 BPM。'],
@@ -249,7 +253,7 @@ Object.assign(RECT, {
   PUNCH: [[[0,0,240,40]], [[0,40,240,144]]],
   GRID: [[[0,0,240,43]], [[0,44,240,132]]],
   NOTES: [[[0,0,200,43],[202,4,36,34]], [[0,45,30,131]], [[30,45,208,131]]],
-  SONG: [[[0,0,240,40]], [0,1,2,3,4].map(i=>[0,44+27*i,240,26])],
+  SONG: [[[0,0,240,40]], R5(i=>[2,44+27*i,46,24]), R5(i=>[48,44+27*i,30,24]), R5(i=>[80,44+27*i,88,24]), R5(i=>[168,44+27*i,70,24]), [[10,92,220,28]]],
   REC: [[[0,42,240,64]], [[0,106,240,78]]],
   MENU: [[[0,0,240,21]], [[0,21,240,24]]],
   KITP: [[[0,40,240,44]], [[0,84,240,100]]],
@@ -268,7 +272,10 @@ function parts(u, pg) {
   if (id === 12) return { list: zip('PUNCH'), knobs: [184, 56] };
   if (id === 16) return { list: zip('GRID'), knobs: [180, 60] };
   if (id === 18) return { list: zip('NOTES'), knobs: [180, 60] };
-  if (id === 19) return { list: zip('SONG'), knobs: [184, 56] };
+  if (id === 19) {                                   /* 有幾行就框幾行；空的歌曲只框中間的提示 */
+    const n = Math.min(5, +(u.k && u.k.LINES) || 0), L = zip('SONG');
+    return { list: n ? L.slice(0, 5).map((e, j) => j ? [e[0], e[1], e[2].slice(0, n)] : e) : [L[0], L[5]], knobs: [184, 56] };
+  }
   if (id === 1) return { list: zip('LAYER'), knobs: [180, 60] };
   if (FRAME.has(id) || id === 8) {
     const gk = GRAPHED.has(id) ? id : 'big', g = P.GRAPH[gk];
