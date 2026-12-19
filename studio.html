@@ -82,7 +82,7 @@ footer a{color:inherit}
 </header>
 <main>
  <section class="left">
-  <div id="screen"><video id="vid" playsinline preload="auto"></video><div id="novid"><div><b data-t="dropT">把影片拖到這裡</b><span data-t="dropS">或在右邊 ① 選影片。也可以不放影片，只做音樂。</span></div></div></div>
+  <div id="screen"><video id="vid" playsinline preload="auto"></video><div id="novid"><div><b data-t="dropT">把影片拖到這裡</b><span data-t="dropS">或在 ① 選影片。也可以不放影片，只做音樂。</span></div></div></div>
   <div class="transport">
    <button id="play" aria-label="Play" disabled>▶</button>
    <span id="time">0:00.0 / 0:00.0</span>
@@ -145,7 +145,7 @@ footer a{color:inherit}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ---------- 文字 · text ---------- */
 const TX={zh:{
- title:'FM-1 影片配樂工作室',back:'← 回互動教學',dropT:'把影片拖到這裡',dropS:'或在右邊 ① 選影片。也可以不放影片，只做音樂。',vidVol:'影片原聲',
+ title:'FM-1 影片配樂工作室',back:'← 回互動教學',dropT:'把影片拖到這裡',dropS:'或在 ① 選影片。也可以不放影片，只做音樂。',vidVol:'影片原聲',
  s1:'影片（可不放）',pickV:'選擇影片…',clearV:'拿掉影片',vPriv:'影片只在你的瀏覽器裡播放，不會上傳到任何地方。',
  s2:'音樂從哪裡來',srcDemo:'範例曲',srcMidi:'MIDI 檔',srcProj:'互動教學頁的專案',
  demoP:'一段 C 大調 8 小節 × 2 的示範（C G7 Am F ｜ C Am F G7，貝斯、電鋼琴、旋律、鋪底、鼓），先用它熟悉流程；換音色、調速度都會馬上重新產生。',
@@ -167,7 +167,7 @@ const TX={zh:{
  noVidNeed:'需要先放影片',zipping:'打包中…',bpm:b=>`≈ ${b} BPM`,
  demoParts:['貝斯','電鋼琴（和弦）','旋律','鋪底','鼓']
 },en:{
- title:'FM-1 Scoring Studio',back:'← Back to the lessons',dropT:'Drop a video here',dropS:'or pick one in ① on the right. You can also make music with no video.',vidVol:'Video sound',
+ title:'FM-1 Scoring Studio',back:'← Back to the lessons',dropT:'Drop a video here',dropS:'or pick one in ①. You can also make music with no video.',vidVol:'Video sound',
  s1:'Video (optional)',pickV:'Choose a video…',clearV:'Remove video',vPriv:'The video plays only in your browser and is never uploaded.',
  s2:'Where the music comes from',srcDemo:'Demo piece',srcMidi:'MIDI file',srcProj:'Project from the lesson page',
  demoP:'An 8-bar × 2 demo in C major (C G7 Am F | C Am F G7: bass, electric piano, melody, pad, drums) to learn the flow; changing a sound or the speed renders again at once.',
@@ -381,7 +381,7 @@ function measure(){
  if(n){const mL=new Float32Array(n),mR=new Float32Array(n);
   stems.forEach((st,k)=>{const g=gainOf(st.i),c=lanes[k].c;for(let j=0;j<n;j++){const l=st.L[j]*g,r=st.R[j]*g;mL[j]+=l;mR[j]+=r;const a=Math.max(Math.abs(l),Math.abs(r))*fadeAt(j,n),x=Math.floor(j/n*W);if(a>c[x])c[x]=a}});
   for(let j=0;j<n;j++){const a=Math.max(Math.abs(mL[j]),Math.abs(mR[j]))*fadeAt(j,n);if(a>pk)pk=a}}
- norm=pk>1e-5?0.891/pk:1;lanes.forEach(l=>{for(let x=0;x<W;x++)l.c[x]=Math.min(1,l.c[x]*norm*1.6)});peaks=lanes;drawWave()}
+ norm=pk>1e-5?0.891/pk:1;lanes.forEach(l=>{let m=0;for(let x=0;x<W;x++)m=Math.max(m,l.c[x]);if(m>0)for(let x=0;x<W;x++)l.c[x]/=m});peaks=lanes;drawWave()}
 let remixT=0;function remix(){applyGains();clearTimeout(remixT);remixT=setTimeout(measure,120)}
 /* 第一次產生某個來源時自動平衡各軌音量（韌體裡鼓軌比合成器大聲很多）· balance the tracks once per source */
 function autoLevel(){if(!S.auto||S.src==='proj'||!stems.length)return;S.auto=false;const f=[];
