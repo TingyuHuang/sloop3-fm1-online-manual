@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FM-1 影片配樂工作室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* 和互動教學頁同一套外觀：米白 / 深灰、紅色重點、Share Tech Mono 數字。左邊看影片與波形，右邊一步步設定。 */
+:root{color-scheme:light dark;--bg:light-dark(#e4e1db,#111214);--ink:light-dark(#17181b,#e9e8e4);--mute:light-dark(#5d5f66,#a3a5ab);--card:light-dark(#fbfaf7,#1b1c20);--rule:light-dark(#d6d3cb,#30323a);--acc:#e5412d;--hi:light-dark(#1b1c1f,#ffd24a);--hiink:light-dark(#ffd24a,#1b1c1f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans TC",system-ui,sans-serif}
+header{padding:14px max(2vw,12px) 8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,"Noto Sans TC",sans-serif;margin:0;display:inline-block}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tog,button,select,input[type=number]{font:500 14px "Noto Sans TC",sans-serif;color:var(--ink)}
+.tog{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.tog.on{background:var(--hi);color:var(--hiink);border-color:var(--hi);font-weight:700}
+.tog:disabled{opacity:.45;cursor:default}
+.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);gap:16px;padding:0 max(2vw,12px) 24px;align-items:start}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.left{position:sticky;top:10px;display:flex;flex-direction:column;gap:10px}
+@media(max-width:960px){.left{position:static}}
+#screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+#screen.drag{outline:3px dashed var(--acc);outline-offset:-6px}
+#vid{width:100%;height:100%;object-fit:contain;display:block}
+#novid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cfcfcf;padding:20px;font-size:15px;pointer-events:none}
+#novid b{display:block;font:800 22px Archivo,"Noto Sans TC",sans-serif;color:#fff;margin-bottom:6px}
+.transport{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:8px 12px}
+#play{width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:18px;cursor:pointer;flex:none}
+#play:disabled{opacity:.4;cursor:default}
+#time{font:20px "Share Tech Mono",monospace;letter-spacing:.02em}
+.transport label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin-left:auto}
+#wrapW{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:8px}
+#wave{width:100%;height:120px;display:block;cursor:pointer;touch-action:none}
+#rstat{font-size:13px;color:var(--mute);min-height:20px;display:flex;align-items:center;gap:10px}
+#rbar{flex:0 0 140px;height:6px;border-radius:3px;background:var(--rule);overflow:hidden;display:none}#rbar i{display:block;height:100%;width:0;background:var(--acc)}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.card h2{font:800 17px Archivo,"Noto Sans TC",sans-serif;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.card h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--hi);color:var(--hiink);font:700 13px Archivo,sans-serif;flex:none}
+.card p{margin:6px 0;color:var(--mute);font-size:13.5px}
+.seg{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}
+.file{display:inline-flex;align-items:center;gap:8px}
+.file input{display:none}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.row>span.l{min-width:6.5em;font-size:13.5px}
+input[type=number]{width:5.5em;min-height:34px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);padding:0 8px}
+select{min-height:34px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);padding:0 6px;max-width:100%}
+input[type=range]{accent-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--rule);padding:4px}
+td{padding:4px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td.mono,.mono{font-family:"Share Tech Mono",monospace}
+.trk{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.trk:last-child{border-bottom:0}
+.trk .nm{font:700 14px Archivo,"Noto Sans TC",sans-serif;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.trk .nm i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.trk .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.trk .ctl select{flex:1 1 180px}
+.trk .sub{grid-column:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.trk.off{opacity:.5}
+.mini{min-height:30px;min-width:30px;padding:0 8px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font:700 12px Archivo,sans-serif}
+.mini.on{background:var(--hi);color:var(--hiink);border-color:var(--hi)}
+.note{font-size:12.5px;color:var(--mute)}
+.warn{color:light-dark(#c0321f,#ff8a78)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+[hidden]{display:none!important}
+footer{padding:0 max(2vw,12px) 24px;font-size:12.5px;color:var(--mute)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+ <h1 data-t="title">FM-1 影片配樂工作室</h1>
+ <div class="bar">
+  <a class="tog" href="./" data-t="back">← 回互動教學</a>
+  <button class="tog" id="lang" lang="en" aria-label="Switch language / 切換語言">English</button>
+ </div>
+</header>
+<main>
+ <section class="left">
+  <div id="screen"><video id="vid" playsinline preload="auto"></video><div id="novid"><div><b data-t="dropT">把影片拖到這裡</b><span data-t="dropS">或在右邊 ① 選影片。也可以不放影片，只做音樂。</span></div></div></div>
+  <div class="transport">
+   <button id="play" aria-label="Play" disabled>▶</button>
+   <span id="time">0:00.0 / 0:00.0</span>
+   <label><span data-t="vidVol">影片原聲</span><input type="range" id="vvol" min="0" max="1" step="0.05" value="0.3"></label>
+  </div>
+  <div id="wrapW"><canvas id="wave" height="120" aria-label="timeline"></canvas></div>
+  <div id="rstat"><div id="rbar"><i></i></div><span id="rtxt"></span></div>
+ </section>
+ <aside>
+  <div class="card">
+   <h2><span class="n">1</span><span data-t="s1">影片（可不放）</span></h2>
+   <div class="row"><label class="tog file"><input type="file" id="vfile" accept="video/*"><span data-t="pickV">選擇影片…</span></label><button class="tog" id="vclear" hidden data-t="clearV">拿掉影片</button></div>
+   <p id="vinfo" data-t="vPriv">影片只在你的瀏覽器裡播放，不會上傳到任何地方。</p>
+  </div>
+  <div class="card">
+   <h2><span class="n">2</span><span data-t="s2">音樂從哪裡來</span></h2>
+   <div class="seg" role="tablist">
+    <button class="tog on" data-src="demo" data-t="srcDemo">範例曲</button>
+    <button class="tog" data-src="midi" data-t="srcMidi">MIDI 檔</button>
+    <button class="tog" data-src="proj" data-t="srcProj">互動教學頁的專案</button>
+   </div>
+   <div id="pDemo"><p data-t="demoP">一段 C 大調 8 小節 × 2 的示範（C G7 Am F ｜ C Am F G7，貝斯、電鋼琴、旋律、鋪底、鼓），先用它熟悉流程；換音色、調速度都會馬上重新產生。</p></div>
+   <div id="pMidi" hidden>
+    <div class="row"><label class="tog file"><input type="file" id="mfile" accept=".mid,.midi,audio/midi,audio/x-midi"><span data-t="pickM">選擇 MIDI 檔…</span></label><span id="minfo" class="note"></span></div>
+    <p data-t="midiP">GarageBand、DAW 或扒譜程式匯出的 .mid 都可以。每一個聲部選一條 FM-1 音軌送過去：FM-1 有 4 條合成器音軌和 1 條鼓軌，同一條音軌可以收好幾個聲部。</p>
+    <table id="parts" hidden><thead><tr><th data-t="thPart">聲部</th><th data-t="thNotes">音符</th><th data-t="thRange">音域</th><th data-t="thTo">送到</th></tr></thead><tbody></tbody></table>
+   </div>
+   <div id="pProj" hidden>
+    <p data-t="projP">用你在互動教學頁做的專案：韌體會載入那一頁自動存下的最後一個專案，從頭按 PLAY，錄下你設定的長度。歌曲（SONG）模式有內容時會照歌曲播放，否則循環播放目前的段落。</p>
+    <p id="projInfo" class="note"></p>
+    <div class="row"><span class="l" data-t="projLen">錄多長（秒）</span><input type="number" id="projLen" min="2" max="900" step="1" value="30"><span class="note" data-t="projLenN">有影片時自動等於影片長度</span></div>
+   </div>
+  </div>
+  <div class="card" id="cTrk">
+   <h2><span class="n">3</span><span data-t="s3">FM-1 音軌與音色</span></h2>
+   <p data-t="trkP">音色改了會用真的 SLOOP 3 韌體重新產生聲音；音量、M（靜音）、S（獨奏）只影響混音，不用重算。</p>
+   <div id="trks"></div>
+  </div>
+  <div class="card">
+   <h2><span class="n">4</span><span data-t="s4">對上影片的時間</span></h2>
+   <div class="row"><span class="l" data-t="offset">從影片第幾秒開始</span><input type="number" id="offset" min="0" step="0.1" value="0"><button class="tog" id="offHere" data-t="offHere">用播放頭位置</button></div>
+   <div class="row" id="speedRow"><span class="l" data-t="speed">速度</span><input type="number" id="speed" min="25" max="400" step="1" value="100"><span>%</span><span class="note mono" id="bpm"></span><button class="tog" id="fit" data-t="fit">剛好填滿影片</button></div>
+   <div class="row" id="loopRow"><label><input type="checkbox" id="loop"> <span data-t="loop">太短就重複，直到影片結束</span></label></div>
+   <div class="row"><span class="l" data-t="fadeIn">開頭淡入（秒）</span><input type="number" id="fadeIn" min="0" max="20" step="0.1" value="0"></div>
+   <div class="row"><span class="l" data-t="fadeOut">結尾淡出（秒）</span><input type="number" id="fadeOut" min="0" max="20" step="0.1" value="1.5"></div>
+   <p class="note" id="lenInfo"></p>
+  </div>
+  <div class="card">
+   <h2><span class="n">5</span><span data-t="s5">匯出</span></h2>
+   <div class="row"><span class="l" data-t="rate">取樣率</span><select id="sr"><option value="48000" data-t="sr48">48 kHz（影片標準）</option><option value="44100" data-t="sr44">44.1 kHz（音樂 CD）</option></select></div>
+   <div class="btns"><button class="tog pri" id="expMix" disabled data-t="expMix">下載混音 WAV</button><button class="tog" id="expStem" disabled data-t="expStem">下載分軌 ZIP</button></div>
+   <p data-t="expP">WAV 是 24-bit 無壓縮，長度和影片一樣，直接拉進 DaVinci Resolve、Premiere、Final Cut 或 GarageBand 的時間軸第 0 秒就對齊。分軌 ZIP 裡有混音和每條 FM-1 音軌各一個檔，方便之後在剪輯軟體裡分開調音量。</p>
+  </div>
+ </aside>
+</main>
+<footer><span data-t="foot">聲音由真正的 SLOOP 3 韌體（v3.4.4，isod89，GPL-3.0）在你的瀏覽器裡產生，和 FM-1 實機用同一套合成器程式。</span> <a href="https://github.com/TingyuHuang/sloop3-fm1-online-manual">GitHub</a></footer>
+<script src="sounds.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---------- 文字 · text ---------- */
+const TX={zh:{
+ title:'FM-1 影片配樂工作室',back:'← 回互動教學',dropT:'把影片拖到這裡',dropS:'或在右邊 ① 選影片。也可以不放影片，只做音樂。',vidVol:'影片原聲',
+ s1:'影片（可不放）',pickV:'選擇影片…',clearV:'拿掉影片',vPriv:'影片只在你的瀏覽器裡播放，不會上傳到任何地方。',
+ s2:'音樂從哪裡來',srcDemo:'範例曲',srcMidi:'MIDI 檔',srcProj:'互動教學頁的專案',
+ demoP:'一段 C 大調 8 小節 × 2 的示範（C G7 Am F ｜ C Am F G7，貝斯、電鋼琴、旋律、鋪底、鼓），先用它熟悉流程；換音色、調速度都會馬上重新產生。',
+ pickM:'選擇 MIDI 檔…',midiP:'GarageBand、DAW 或扒譜程式匯出的 .mid 都可以。每一個聲部選一條 FM-1 音軌送過去：FM-1 有 4 條合成器音軌和 1 條鼓軌，同一條音軌可以收好幾個聲部。',
+ thPart:'聲部',thNotes:'音符',thRange:'音域',thTo:'送到',
+ projP:'用你在互動教學頁做的專案：韌體會載入那一頁自動存下的最後一個專案，從頭按 PLAY，錄下你設定的長度。歌曲（SONG）模式有內容時會照歌曲播放，否則循環播放目前的段落。',
+ projLen:'錄多長（秒）',projLenN:'有影片時自動等於影片長度',projNone:'這個瀏覽器還沒有互動教學頁的存檔。先到互動教學頁做一段音樂（停下來幾秒它就會自動存），再回來這裡。',projOk:'找到互動教學頁的存檔，會用它最後打開的專案。',
+ s3:'FM-1 音軌與音色',trkP:'音色改了會用真的 SLOOP 3 韌體重新產生聲音；音量、M（靜音）、S（獨奏）只影響混音，不用重算。',
+ s4:'對上影片的時間',offset:'從影片第幾秒開始',offHere:'用播放頭位置',speed:'速度',fit:'剛好填滿影片',loop:'太短就重複，直到影片結束',fadeIn:'開頭淡入（秒）',fadeOut:'結尾淡出（秒）',
+ s5:'匯出',rate:'取樣率',sr48:'48 kHz（影片標準）',sr44:'44.1 kHz（音樂 CD）',expMix:'下載混音 WAV',expStem:'下載分軌 ZIP',
+ expP:'WAV 是 24-bit 無壓縮，長度和影片一樣，直接拉進 DaVinci Resolve、Premiere、Final Cut 或 GarageBand 的時間軸第 0 秒就對齊。分軌 ZIP 裡有混音和每條 FM-1 音軌各一個檔，方便之後在剪輯軟體裡分開調音量。',
+ foot:'聲音由真正的 SLOOP 3 韌體（v3.4.4，isod89，GPL-3.0）在你的瀏覽器裡產生，和 FM-1 實機用同一套合成器程式。',
+ trk:i=>i<4?'合成器 '+(i+1):'鼓',trkHint:i=>i<4?`FM-1 第 ${i+1} 軌`:'FM-1 第 5 軌',off:'不使用',vol:'音量',oct:'八度',none:'（沒有聲部送到這裡）',
+ parts:n=>`${n} 個聲部`,ch:c=>`第 ${c} 頻道`,drumCh:'鼓（第 10 頻道）',
+ vlen:(d,w,h)=>`影片長度 ${d}${w?`，${w}×${h}`:''}。影片只在你的瀏覽器裡播放，不會上傳。`,
+ len:(m,t)=>`音樂 ${m}，輸出長度 ${t}。`,lenNoV:t=>`輸出長度 ${t}（音樂結束後留 2 秒讓聲音自然消失）。`,lenP:t=>`輸出長度 ${t}。`,
+ rendering:p=>`FM-1 韌體產生聲音中… ${p}%`,rendered:(s,r)=>`完成：${s} 秒的音樂花了 ${r} 秒算好。`,dirty:'設定改了，正在重新產生…',
+ noMusic:'還沒有音樂：選一個 MIDI 檔，或換成範例曲。',err:e=>'產生失敗：'+e,midiErr:'這個檔案讀不出來，可能不是標準 MIDI 檔。',
+ noVidNeed:'需要先放影片',zipping:'打包中…',bpm:b=>`≈ ${b} BPM`,
+ demoParts:['貝斯','電鋼琴（和弦）','旋律','鋪底','鼓']
+},en:{
+ title:'FM-1 Scoring Studio',back:'← Back to the lessons',dropT:'Drop a video here',dropS:'or pick one in ① on the right. You can also make music with no video.',vidVol:'Video sound',
+ s1:'Video (optional)',pickV:'Choose a video…',clearV:'Remove video',vPriv:'The video plays only in your browser and is never uploaded.',
+ s2:'Where the music comes from',srcDemo:'Demo piece',srcMidi:'MIDI file',srcProj:'Project from the lesson page',
+ demoP:'An 8-bar × 2 demo in C major (C G7 Am F | C Am F G7: bass, electric piano, melody, pad, drums) to learn the flow; changing a sound or the speed renders again at once.',
+ pickM:'Choose a MIDI file…',midiP:'Any .mid from GarageBand, a DAW or a transcription tool. Send each part to an FM-1 track: the FM-1 has 4 synth tracks and 1 drum track, and one track can take several parts.',
+ thPart:'Part',thNotes:'Notes',thRange:'Range',thTo:'Send to',
+ projP:'Use the project you made on the lesson page: the firmware loads the last project that page saved, presses PLAY from the top and records the length you set. With a SONG it plays the song, otherwise it loops the current pattern.',
+ projLen:'Length (s)',projLenN:'With a video it matches the video',projNone:'This browser has no save from the lesson page yet. Make some music there first (it saves itself a few seconds after you stop), then come back.',projOk:'Found the lesson page\'s save; its last open project will play.',
+ s3:'FM-1 tracks and sounds',trkP:'Changing a sound renders again with the real SLOOP 3 firmware; volume, M (mute) and S (solo) only change the mix.',
+ s4:'Fit to the video',offset:'Start at video second',offHere:'Use playhead',speed:'Speed',fit:'Fill the video',loop:'Repeat when too short, until the video ends',fadeIn:'Fade in (s)',fadeOut:'Fade out (s)',
+ s5:'Export',rate:'Sample rate',sr48:'48 kHz (video standard)',sr44:'44.1 kHz (CD)',expMix:'Download mix WAV',expStem:'Download stems ZIP',
+ expP:'The WAV is 24-bit uncompressed and as long as the video: drop it at 0:00 on the timeline in DaVinci Resolve, Premiere, Final Cut or GarageBand and it lines up. The stems ZIP holds the mix plus one file per FM-1 track for mixing later in your editor.',
+ foot:'The sound comes from the real SLOOP 3 firmware (v3.4.4 by isod89, GPL-3.0) running in your browser: the same synth code as the FM-1 itself.',
+ trk:i=>i<4?'Synth '+(i+1):'Drums',trkHint:i=>`FM-1 track ${i+1}`,off:'Not used',vol:'Vol',oct:'Oct',none:'(no part sent here)',
+ parts:n=>`${n} parts`,ch:c=>`Channel ${c}`,drumCh:'Drums (channel 10)',
+ vlen:(d,w,h)=>`Video length ${d}${w?`, ${w}×${h}`:''}. It plays only in your browser and is never uploaded.`,
+ len:(m,t)=>`Music ${m}; output length ${t}.`,lenNoV:t=>`Output length ${t} (2 s after the music for the sound to ring out).`,lenP:t=>`Output length ${t}.`,
+ rendering:p=>`The FM-1 firmware is rendering… ${p}%`,rendered:(s,r)=>`Done: ${s} s of music rendered in ${r} s.`,dirty:'Settings changed, rendering again…',
+ noMusic:'No music yet: choose a MIDI file or switch to the demo.',err:e=>'Render failed: '+e,midiErr:'Could not read this file; it may not be a standard MIDI file.',
+ noVidNeed:'Add a video first',zipping:'Zipping…',bpm:b=>`≈ ${b} BPM`,
+ demoParts:['Bass','Electric piano (chords)','Melody','Pad','Drums']
+}};
+let LANG=(()=>{try{const v=localStorage.getItem('sloop3-lang');if(v)return v}catch(e){}return /^zh/i.test(navigator.language||'')?'zh':'en'})();
+const t=(k,...a)=>{const v=TX[LANG][k];return typeof v==='function'?v(...a):v};
+function applyLang(){document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=t('title');
+ $$('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});$('#lang').textContent=LANG==='en'?'中文':'English';
+ if(S.demo)S.demo.parts.forEach(p=>p.name=TX[LANG].demoParts[p.demo]);buildTracks();buildParts();showLen();showVInfo();if(S.src==='proj')projCheck()}
+$('#lang').onclick=()=>{LANG=LANG==='en'?'zh':'en';try{localStorage.setItem('sloop3-lang',LANG)}catch(e){}applyLang()};
+/* 中英文取較寬的當固定寬度：切換語言時上排不會移動 */
+function lockWidths(){[[$('h1'),'title'],[$('[data-t=back]'),'back'],[$('#lang'),null]].forEach(([el,k])=>{el.style.minWidth='';const keep=el.textContent;let w=0;
+ for(const L of ['zh','en']){el.textContent=k?TX[L][k]:(L==='en'?'中文':'English');w=Math.max(w,el.getBoundingClientRect().width)}
+ el.textContent=keep;el.style.minWidth=Math.ceil(w)+'px';if(el.tagName!=='H1')el.style.justifyContent='center'})}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(lockWidths);
+
+/* ---------- 音色 · the FM-1's sounds and their MIDI program numbers ---------- */
+const SN=window.SLOOP_SOUNDS;
+const KINDS=['BASS','KEYS','ORGAN','PAD','LEAD','PLUCK','STAB','VOICE','FX'];
+/* 韌體收到 program change 時照「先種類、再原廠順序」找音色（app/presets.c preset_rank），bank select (CC0) 接著第 128 個以後 */
+const PRESETS=SN.sounds.map((r,i)=>({r,i})).sort((a,b)=>KINDS.indexOf(a.r[1])-KINDS.indexOf(b.r[1])||a.i-b.i).map(x=>x.r);
+const PROG={};PRESETS.forEach((r,i)=>PROG[r[0]]=i);
+const KITS=SN.kits.filter(r=>r[1]==='KIT');const KIT={};KITS.forEach((r,i)=>KIT[r[0]]=i);
+const COL=['#e5412d','#2f8fe0','#2bb673','#b05de0','#f0a020'];
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],nn=n=>NN[n%12]+(Math.floor(n/12)-1);
+const fmt=s=>{s=Math.max(0,s||0);const m=Math.floor(s/60);return m+':'+(s-m*60).toFixed(1).padStart(4,'0')};
+/* GM 樂器 → 最接近的 FM-1 原廠音色（只是預設，之後可以自己換） */
+function gmSound(p,lo,hi){
+ if(p==null)return hi<60?'BASS GTR':'RHODES';
+ const T={0:'GRAND PNO',1:'GRAND PNO',2:'M1 PIANO',3:'DUSTY PNO',4:'RHODES',5:'DX RHODES',6:'CLAV',7:'CLAV',8:'CELESTA',9:'GLOCKEN',10:'MUSIC BOX',11:'VIBES',12:'MARIMBA',13:'XYLOPHONE',14:'TUBE BELL',15:'KALIMBA',
+  16:'DRAWBARS',17:'JAZZ ORGAN',18:'ROCK ORGAN',19:'CHAPEL',20:'CHAPEL',21:'ACCORDION',22:'HARMONICA',23:'ACCORDION',24:'NYLON GTR',25:'STEEL GTR',26:'STEEL GTR',27:'STEEL GTR',28:'MUTED GTR',29:'SYNC LEAD',30:'SYNC LEAD',31:'STEEL GTR',
+  32:'UP BASS',33:'BASS GTR',34:'BASS GTR',35:'ROUND BASS',36:'FUNK BASS',37:'FUNK BASS',38:'SAW BASS',39:'MONO BASS',40:'ENSEMBLE',41:'ENSEMBLE',42:'CELLO BOW',43:'CELLO BOW',44:'DARK STR',45:'STR PLUCK',46:'HARP',47:'TIMPANI',
+  48:'ENSEMBLE',49:'ENSEMBLE',50:'CZ STRING',51:'CZ STRING',52:'CHOIR AAH',53:'SOUL OOH',54:'VOX PAD',55:'STRING STB',56:'BRASS SECT',57:'BRASS SECT',58:'BRASS SECT',59:'BRASS SECT',60:'BRASS SECT',61:'BRASS SECT',62:'SYN BRASS',63:'CZ BRASS',
+  64:'WAVE LEAD',65:'WAVE LEAD',66:'WAVE LEAD',67:'WAVE LEAD',68:'LOFI FLUTE',69:'LOFI FLUTE',70:'LOFI FLUTE',71:'LOFI FLUTE',72:'LOFI FLUTE',73:'LOFI FLUTE',74:'LOFI FLUTE',75:'PAN FLUTE',76:'PAN FLUTE',77:'PAN FLUTE',78:'PAN FLUTE',79:'PAN FLUTE',
+  80:'SQR LEAD',81:'FAT LEAD',82:'LOFI FLUTE',83:'CZ LEAD',84:'SYNC LEAD',85:'TALKBOX',86:'SUPERSAW',87:'FAT LEAD',88:'GLASS PAD',89:'WARM PAD',90:'PULSE PAD',91:'CHOIR AAH',92:'SHIMMER',93:'BOWED MTL',94:'VOX PAD',95:'SAW PAD',
+  96:'ATMOS PAD',97:'SHIMMER',98:'GLASS BELL',99:'ATMOS PAD',100:'SHIMMER',101:'DRONE',102:'LOFI CLOUD',103:'SHIMMER',104:'SITAR',105:'BANJO',106:'NYLON PICK',107:'KOTO',108:'KALIMBA',109:'HARMONICA',110:'CELLO BOW',111:'TANPURA',
+  112:'BELL TREE',113:'WOOD BLOCK',114:'STEEL DRUM',115:'WOOD BLOCK',116:'TIMPANI',117:'MEMB TOMS',118:'MEMB TOMS',119:'REVERSE',120:'NYLON GTR',121:'HISS',122:'OCEAN',123:'WIND',124:'RADIO',125:'WIND',126:'RAIN',127:'RISER'};
+ return T[p]&&PROG[T[p]]!=null?T[p]:'GRAND PNO'}
+
+/* ---------- MIDI 檔 · reading a Standard MIDI File ---------- */
+function parseMidi(buf){
+ const d=new DataView(buf);let p=0;const u8=()=>d.getUint8(p++),u16=()=>{const v=d.getUint16(p);p+=2;return v},u32=()=>{const v=d.getUint32(p);p+=4;return v};
+ const str=n=>{let s='';for(let i=0;i<n;i++)s+=String.fromCharCode(d.getUint8(p+i));p+=n;return s};
+ const vlq=()=>{let v=0,b;do{b=u8();v=v<<7|b&127}while(b&128);return v};
+ if(str(4)!=='MThd')throw 0;const hl=u32(),fmt0=u16(),ntr=u16(),div=u16();p=8+hl;
+ if(div&0x8000)throw 0;
+ const evs=[],tempos=[],names={};let seq=0;
+ for(let k=0;k<ntr&&p<d.byteLength-8;k++){
+  const id=str(4),len=u32(),end=p+len;if(id!=='MTrk'){p=end;continue}
+  let tk=0,rs=0;
+  while(p<end){tk+=vlq();let st=d.getUint8(p);if(st&128)p++;else st=rs;
+   if(st===0xFF){const ty=u8(),l=vlq();if(ty===0x51&&l===3){tempos.push([tk,d.getUint8(p)<<16|d.getUint8(p+1)<<8|d.getUint8(p+2)])}
+    else if((ty===3||ty===4)&&!names[k]){try{names[k]=new TextDecoder().decode(new Uint8Array(buf,p,l)).trim()}catch(e){}}
+    p+=l}
+   else if(st===0xF0||st===0xF7){p+=vlq()}
+   else{rs=st;const ty=st&0xF0,n=ty===0xC0||ty===0xD0?1:2;const a=u8(),b=n>1?u8():0;evs.push({tk,k,st,a,b,o:seq++})}}
+  p=end}
+ tempos.sort((a,b)=>a[0]-b[0]);if(!tempos.length||tempos[0][0]>0)tempos.unshift([0,500000]);
+ const sec=tk=>{let s=0,i=0;for(;i+1<tempos.length&&tempos[i+1][0]<=tk;i++)s+=(tempos[i+1][0]-tempos[i][0])*tempos[i][1]/div/1e6;return s+(tk-tempos[i][0])*tempos[i][1]/div/1e6};
+ evs.sort((a,b)=>a.tk-b.tk||a.o-b.o);
+ const parts={},out=[];let last=0;
+ for(const e of evs){const ch=e.st&15,ty=e.st&0xF0,key=e.k+':'+ch,s=sec(e.tk);
+  if(!parts[key])parts[key]={key,trk:e.k,ch,name:names[e.k]||'',n:0,lo:127,hi:0,prog:null};const P=parts[key];
+  if(ty===0x90&&e.b>0){P.n++;P.lo=Math.min(P.lo,e.a);P.hi=Math.max(P.hi,e.a)}
+  if(ty===0xC0&&P.prog==null)P.prog=e.a;
+  if(ty===0x90||ty===0x80||ty===0xE0||(ty===0xB0&&[1,11,64].includes(e.a))){out.push([s,e.st,e.a,e.b,key]);last=Math.max(last,s)}}
+ const bpm0=60e6/tempos[0][1];
+ /* 一小節的長度（用第一個速度、4/4）：重複的時候在小節線上接回去 */
+ const bar=4*tempos[0][1]/1e6;
+ return {ev:out,parts:Object.values(parts).filter(p=>p.n>0),len:last,bpm:bpm0,bar}}
+
+/* ---------- 範例曲 · the demo piece (Om's favourite loop: C G7 Am F | C Am F G7) ---------- */
+function demoSong(){
+ const bpm=100,b=60/bpm,ev=[],add=(s,ch,n,v,l)=>{ev.push([s,0x90|ch,n,v,'d'+ch]);ev.push([s+l,0x80|ch,n,0,'d'+ch])};
+ const CH=[[48,[60,64,67]],[43,[59,62,65,67]],[45,[60,64,69]],[41,[60,65,69]],[48,[60,64,67]],[45,[60,64,69]],[41,[60,65,69]],[43,[59,62,65,67]]];
+ const MEL=[[76,74,72,74],[74,71,67,71],[72,74,76,72],[69,72,77,76],[76,79,76,72],[72,76,74,72],[69,72,74,77],[79,77,74,71]];
+ for(let rep=0;rep<2;rep++)for(let m=0;m<8;m++){const s0=(rep*8+m)*4*b,[root,ch]=CH[m];
+  add(s0,0,root-12,100,1.5*b);add(s0+1.5*b,0,root-12,84,.5*b);add(s0+2*b,0,root,92,1.5*b);add(s0+3.5*b,0,root-12+7,80,.5*b);
+  for(const n of ch){add(s0,1,n,78,1.9*b);add(s0+2*b,1,n,70,1.9*b)}
+  if(rep===1)MEL[m].forEach((n,i)=>add(s0+i*b,2,n,96,i===3?.9*b:.95*b));
+  for(const n of ch.slice(0,3))add(s0,3,n+12,60,4*b-.02);
+  for(let q=0;q<8;q++){const s=s0+q*b/2;if(q%4===0||q===5)add(s,9,36,110,.1);if(q===2||q===6)add(s,9,38,100,.1);add(s,9,42,q%2?60:85,.05)}
+  if(m===7&&rep===0){add(s0+3*b,9,38,80,.1);add(s0+3.5*b,9,38,90,.1)}}
+ add(16*4*b,0,36,100,2*b);add(16*4*b,1,60,70,2*b);add(16*4*b,1,64,70,2*b);add(16*4*b,1,67,70,2*b);add(16*4*b,3,72,60,2.5*b);add(16*4*b,9,36,110,.1);add(16*4*b,9,49,100,.1);
+ ev.sort((x,y)=>x[0]-y[0]||((x[1]&0xF0)===0x80?-1:1));
+ const N=TX[LANG].demoParts,mk=(ch,i,lo,hi,n)=>({key:'d'+ch,trk:i,ch,name:N[i],n,lo,hi,prog:null,demo:i});
+ return {ev,len:16*4*b+2*b,bpm,bar:4*b,parts:[mk(0,0,29,48,1),mk(1,1,59,69,1),mk(2,2,67,79,1),mk(3,3,72,81,1),mk(9,4,36,49,1)],demo:true}}
+
+/* ---------- 狀態 · state ---------- */
+const S={src:'demo',song:null,midi:null,to:{},trk:[0,1,2,3,4].map(i=>({snd:i<4?['BASS GTR','RHODES','LOFI FLUTE','WARM PAD'][i]:'ACOUSTIC',oct:0,vol:i===4?0.9:i===3?0.7:0.85,mute:false,solo:false})),
+ offset:0,speed:100,loop:false,fadeIn:0,fadeOut:1.5,projLen:30,flash:null};
+let vDur=0;
+function curSong(){return S.src==='demo'?(S.demo||(S.demo=demoSong())):S.src==='midi'?S.midi:null}
+function outLen(){const sg=curSong();if(vDur)return vDur;if(S.src==='proj')return S.projLen;if(!sg)return 0;return S.offset+sg.len*100/S.speed+2}
+function musicLen(){const sg=curSong();return sg?sg.len*100/S.speed:0}
+
+/* ---------- 音軌 UI · the five FM-1 tracks ---------- */
+function soundOpts(i,cur){
+ if(i===4)return KITS.map(r=>`<option value="${r[0]}"${r[0]===cur?' selected':''}>${r[0]}${LANG==='en'?(r[3]?' — '+r[3]:''):'（'+r[4]+'）'}</option>`).join('');
+ return KINDS.filter(k=>PRESETS.some(r=>r[1]===k)).map(k=>{const c=SN.cat(k,LANG);return `<optgroup label="${LANG==='en'?c.full:c.zh+' '+c.full}">`+PRESETS.filter(r=>r[1]===k).map(r=>`<option value="${r[0]}"${r[0]===cur?' selected':''}>${r[0]}${LANG==='en'?(r[3]?' — '+r[3]:''):'（'+r[4]+'）'}</option>`).join('')+'</optgroup>'}).join('')}
+function usedBy(i){const sg=curSong();if(!sg)return[];return sg.parts.filter(p=>S.to[p.key]===i)}
+function buildTracks(){
+ const box=$('#trks'),proj=S.src==='proj';$('#cTrk').hidden=proj;if(proj){box.innerHTML='';return}
+ box.innerHTML=S.trk.map((k,i)=>{const u=usedBy(i);return `<div class="trk${u.length?'':' off'}" data-i="${i}">
+  <div class="nm"><i style="background:${COL[i]}"></i>${t('trk',i)}</div>
+  <div class="ctl"><select class="snd" aria-label="${t('trk',i)}">${soundOpts(i,k.snd)}</select>
+   <button class="mini m${k.mute?' on':''}" title="Mute">M</button><button class="mini s${k.solo?' on':''}" title="Solo">S</button></div>
+  <div class="sub"><span>${t('trkHint',i)}</span>${i<4?`<span>${t('oct')} <button class="mini od">−</button> <b class="mono">${k.oct>0?'+':''}${k.oct}</b> <button class="mini ou">+</button></span>`:''}
+   <label>${t('vol')} <input type="range" class="vol" min="0" max="1.5" step="0.01" value="${k.vol}"></label>
+   <span>${u.length?u.map(p=>p.name||t('ch',p.ch+1)).join('、'):t('none')}</span></div></div>`}).join('');
+ box.querySelectorAll('.trk').forEach(el=>{const i=+el.dataset.i,k=S.trk[i];
+  el.querySelector('.snd').onchange=e=>{k.snd=e.target.value;dirty()};
+  el.querySelector('.m').onclick=()=>{k.mute=!k.mute;buildTracks();remix()};
+  el.querySelector('.s').onclick=()=>{k.solo=!k.solo;buildTracks();remix()};
+  el.querySelector('.vol').oninput=e=>{k.vol=+e.target.value;remix()};
+  const od=el.querySelector('.od');if(od){od.onclick=()=>{k.oct=Math.max(-3,k.oct-1);buildTracks();dirty()};el.querySelector('.ou').onclick=()=>{k.oct=Math.min(3,k.oct+1);buildTracks();dirty()}}})}
+function buildParts(){
+ const sg=S.midi,tb=$('#parts');if(!sg){tb.hidden=true;return}tb.hidden=false;
+ const opt=(cur)=>[0,1,2,3,4].map(i=>`<option value="${i}"${cur===i?' selected':''}>${t('trk',i)}</option>`).join('')+`<option value="-1"${cur===-1?' selected':''}>${t('off')}</option>`;
+ tb.querySelector('tbody').innerHTML=sg.parts.map(p=>`<tr><td>${esc(p.name||'')}${p.name?'<br>':''}<span class="note">${p.ch===9?t('drumCh'):t('ch',p.ch+1)}</span></td><td class="mono">${p.n}</td><td class="mono">${p.ch===9?'—':nn(p.lo)+'–'+nn(p.hi)}</td><td><select data-k="${p.key}">${opt(S.to[p.key])}</select></td></tr>`).join('');
+ tb.querySelectorAll('select').forEach(s=>s.onchange=()=>{S.to[s.dataset.k]=+s.value;buildTracks();dirty()})}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* 每個聲部預設送去哪一條、用什麼音色：鼓 → 鼓軌；其他照出現順序放進合成器 1–4（低音的優先放第 1 軌），多的先不用 */
+function autoAssign(sg){
+ S.to={};const mel=sg.parts.filter(p=>p.ch!==9).sort((a,b)=>(a.lo+a.hi)-(b.lo+b.hi));
+ sg.parts.filter(p=>p.ch===9).forEach(p=>S.to[p.key]=4);
+ if(sg.demo){sg.parts.forEach(p=>S.to[p.key]=p.demo);return}
+ const order=mel.slice(0,4),rest=mel.slice(4);
+ order.forEach((p,i)=>{S.to[p.key]=i;S.trk[i].snd=gmSound(p.prog,p.lo,p.hi);S.trk[i].oct=0});
+ rest.forEach(p=>S.to[p.key]=-1);
+ if(sg.parts.some(p=>p.ch===9))S.trk[4].snd='ACOUSTIC'}
+
+/* ---------- 送進韌體的事件 · building the timed MIDI for one FM-1 track ---------- */
+const CHOF=[0,1,2,3,9];
+function events(i){
+ const sg=curSong(),L=outLen(),k=S.trk[i],ch=CHOF[i],f=100/S.speed,out=[];
+ if(i<4){const pc=PROG[k.snd];out.push(-1,0xB0|ch,0,pc>>7,-1,0xC0|ch,pc&127,0)}else out.push(-1,0xC9,KIT[k.snd]||0,0);
+ const src=sg.ev.filter(e=>S.to[e[4]]===i);if(!src.length)return null;
+ let per=Math.ceil(sg.len/sg.bar-0.01)*sg.bar;if(per<=0)per=sg.len;
+ const reps=S.loop&&vDur?Math.max(1,Math.ceil((L-S.offset)/(per*f))):1;
+ for(let r=0;r<reps;r++)for(const e of src){const s=S.offset+(e[0]+r*per)*f;if(s>=L-0.01)break;
+  const ty=e[1]&0xF0;let a=e[2];if(i<4&&(ty===0x90||ty===0x80)){a+=12*k.oct;if(a<0||a>127)continue}
+  out.push(s,ty|ch,a,e[3])}
+ out.push(L-0.005,0xB0|ch,123,0);
+ /* (同一個時間：先放開再按下) */
+ const rows=[];for(let j=0;j<out.length;j+=4)rows.push(out.slice(j,j+4));
+ rows.sort((x,y)=>x[0]-y[0]||((x[1]&0xF0)===0x80?-1:0)-((y[1]&0xF0)===0x80?-1:0));
+ return Float64Array.from(rows.flat())}
+
+/* ---------- 產生聲音 · rendering in workers ---------- */
+let wasmBytes=null,gen=0,stems=[],workers=[],RATE=44117.647,renderT=0;
+async function getWasm(){if(!wasmBytes){const r=await fetch('fw.wasm');if(!r.ok)throw new Error('fw.wasm '+r.status);wasmBytes=await r.arrayBuffer()}return wasmBytes}
+function status(txt,p){$('#rtxt').textContent=txt;const b=$('#rbar');b.style.display=p==null?'none':'block';if(p!=null)b.firstChild.style.width=(p*100).toFixed(1)+'%'}
+let dirtyT=0;function dirty(){clearTimeout(dirtyT);dirtyT=setTimeout(render,350);showLen()}
+async function render(){
+ const my=++gen;workers.forEach(w=>w.terminate());workers=[];
+ const L=outLen();showLen();
+ const jobs=[];
+ if(S.src==='proj'){await projP;if(my!==gen)return;if(!S.flash){stems=[];afterRender();status(t('projNone'));return}jobs.push({i:-1,ev:new Float64Array(0),play:true,flash:S.flash})}
+ else{if(!curSong()){stems=[];afterRender();status(t('noMusic'));return}for(let i=0;i<5;i++){const ev=events(i);if(ev)jobs.push({i,ev})}}
+ if(!L||!jobs.length){stems=[];afterRender();status(t('noMusic'));return}
+ stopPlay();status(t('rendering',0),0);
+ let bytes;try{bytes=await getWasm()}catch(e){status(t('err',e.message));return}
+ if(my!==gen)return;
+ const t0=performance.now(),prog=jobs.map(()=>0),res=[];let next=0,done=0;
+ const pool=Math.min(jobs.length,Math.max(1,Math.min(5,(navigator.hardwareConcurrency||4)-1)));
+ await new Promise((ok,no)=>{
+  const start=()=>{if(next>=jobs.length)return;const j=next++,J=jobs[j],w=new Worker('studio-worker.js');workers.push(w);
+   w.onmessage=e=>{if(my!==gen){w.terminate();return}const m=e.data;
+    if(m.err){w.terminate();no(new Error(m.err));return}
+    if(m.prog!=null){prog[j]=m.prog;status(t('rendering',Math.round(prog.reduce((a,b)=>a+b,0)/jobs.length*100)),prog.reduce((a,b)=>a+b,0)/jobs.length);return}
+    RATE=m.rate;res[j]={i:J.i,L:m.L,R:m.R};prog[j]=1;w.terminate();workers=workers.filter(x=>x!==w);done++;
+    if(done===jobs.length)ok();else start()};
+   w.onerror=e=>{no(new Error(e.message||'worker'))};
+   w.postMessage({id:j,bytes:bytes.slice(0),flash:J.flash||null,ev:J.ev,len:L,play:!!J.play})};
+  for(let k=0;k<pool;k++)start()}).catch(e=>{if(my===gen)status(t('err',e.message))});
+ if(my!==gen||res.length!==jobs.length||res.some(x=>!x))return;
+ stems=res;renderT=(performance.now()-t0)/1000;afterRender();
+ status(t('rendered',L.toFixed(1),renderT.toFixed(1)))}
+
+/* ---------- 混音 · mix, levels, fades ---------- */
+let norm=1,peaks=null;
+function gainOf(i){if(i<0)return 1;const any=S.trk.some(k=>k.solo),k=S.trk[i];if(k.mute||(any&&!k.solo))return 0;return k.vol}
+function fadeAt(n,len){const s=n/RATE;let g=1;if(S.fadeIn>0&&s<S.offset+S.fadeIn)g=Math.max(0,(s-S.offset)/S.fadeIn);if(S.fadeOut>0&&s>len/RATE-S.fadeOut)g*=Math.max(0,(len/RATE-s)/S.fadeOut);return g}
+/* 一條或全部混在一起（含淡入淡出、正規化），回傳 [L,R] */
+function mixdown(only){
+ const n=stems.length?stems[0].L.length:0,L=new Float32Array(n),R=new Float32Array(n);
+ for(const st of stems){if(only!=null&&st.i!==only)continue;const g=only!=null?S.trk[only].vol:gainOf(st.i);if(!g)continue;for(let j=0;j<n;j++){L[j]+=st.L[j]*g;R[j]+=st.R[j]*g}}
+ for(let j=0;j<n;j++){const f=fadeAt(j,n)*norm;L[j]*=f;R[j]*=f}
+ return [L,R]}
+function measure(){
+ const n=stems.length?stems[0].L.length:0,W=900;let pk=0;
+ const lanes=stems.map(st=>({i:st.i,c:new Float32Array(W)}));
+ if(n){const mL=new Float32Array(n),mR=new Float32Array(n);
+  stems.forEach((st,k)=>{const g=gainOf(st.i),c=lanes[k].c;for(let j=0;j<n;j++){const l=st.L[j]*g,r=st.R[j]*g;mL[j]+=l;mR[j]+=r;const a=Math.max(Math.abs(l),Math.abs(r))*fadeAt(j,n),x=Math.floor(j/n*W);if(a>c[x])c[x]=a}});
+  for(let j=0;j<n;j++){const a=Math.max(Math.abs(mL[j]),Math.abs(mR[j]))*fadeAt(j,n);if(a>pk)pk=a}}
+ norm=pk>1e-5?0.891/pk:1;lanes.forEach(l=>{for(let x=0;x<W;x++)l.c[x]=Math.min(1,l.c[x]*norm*1.6)});peaks=lanes;drawWave()}
+let remixT=0;function remix(){applyGains();clearTimeout(remixT);remixT=setTimeout(measure,120)}
+/* 第一次產生某個來源時自動平衡各軌音量（韌體裡鼓軌比合成器大聲很多）· balance the tracks once per source */
+function autoLevel(){if(!S.auto||S.src==='proj'||!stems.length)return;S.auto=false;const f=[];
+ for(const st of stems){let e=0,c=0;for(let j=0;j<st.L.length;j+=4){const v=st.L[j]*st.L[j]+st.R[j]*st.R[j];if(v>1e-8){e+=v;c++}}if(!c)continue;
+  const k=PRESETS.find(r=>r[0]===S.trk[st.i].snd),w=st.i===4?1:k&&k[1]==='BASS'?1.1:k&&k[1]==='PAD'?0.55:0.8;f.push([st.i,w/Math.sqrt(e/c)])}
+ const mx=Math.max(...f.map(x=>x[1]));f.forEach(([i,v])=>S.trk[i].vol=Math.round(v/mx*100)/100);buildTracks()}
+function afterRender(){autoLevel();buildBuffers();measure();applyGains();$('#play').disabled=!stems.length&&!vDur;$('#expMix').disabled=$('#expStem').disabled=!stems.length;showLen()}
+
+/* ---------- 播放 · playback, the video following the audio clock ---------- */
+const vid=$('#vid');let actx=null,bufs=[],srcs=[],gains=[],master=null,playing=false,startAt=0,pos=0;
+function ctx(){if(!actx){const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();master=actx.createGain();master.connect(actx.destination)}if(actx.state!=='running')actx.resume();return actx}
+function buildBuffers(){bufs=[];if(!stems.length)return;const c=ctx();
+ for(const st of stems){const n=st.L.length,b=c.createBuffer(2,n,RATE),bl=b.getChannelData(0),br=b.getChannelData(1);
+  for(let j=0;j<n;j++){const f=fadeAt(j,n);bl[j]=st.L[j]*f;br[j]=st.R[j]*f}bufs.push({i:st.i,b})}}
+function applyGains(){gains.forEach(g=>{g.n.gain.value=gainOf(g.i)*norm})}
+function total(){return outLen()||0}
+function startPlay(){if(playing)return;const c=ctx();if(pos>=total()-0.05)pos=0;
+ srcs=[];gains=[];const when=c.currentTime+0.06;
+ for(const B of bufs){const s=c.createBufferSource(),g=c.createGain();s.buffer=B.b;s.connect(g);g.connect(master);g.gain.value=gainOf(B.i)*norm;s.start(when,Math.min(pos,B.b.duration));srcs.push(s);gains.push({i:B.i,n:g})}
+ startAt=when-pos;playing=true;
+ if(vDur){vid.currentTime=Math.min(pos,vDur);vid.play().catch(()=>{})}
+ $('#play').textContent='❚❚'}
+function stopPlay(){if(!playing)return;pos=curPos();srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];gains=[];playing=false;if(vDur)vid.pause();$('#play').textContent='▶'}
+function curPos(){return playing?Math.max(0,actx.currentTime-startAt):pos}
+function seek(s){const was=playing;stopPlay();pos=Math.max(0,Math.min(total(),s));if(vDur)vid.currentTime=Math.min(pos,vDur);if(was)startPlay();drawWave()}
+$('#play').onclick=()=>playing?stopPlay():startPlay();
+addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();if(!$('#play').disabled)$('#play').click()}});
+function loop(){const p=curPos();if(playing){if(p>=total()){stopPlay();pos=total()}
+  else if(vDur&&!vid.paused&&Math.abs(vid.currentTime-p)>0.08&&p<vDur)vid.currentTime=p}
+ $('#time').textContent=fmt(curPos())+' / '+fmt(total());drawWave();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+$('#vvol').oninput=e=>vid.volume=+e.target.value;vid.volume=0.3;
+
+/* ---------- 波形 · the timeline ---------- */
+const cv=$('#wave'),g2=cv.getContext('2d');
+function drawWave(){const dpr=devicePixelRatio||1,W=cv.clientWidth,H=120;if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=H*dpr}
+ g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,W,H);const T=total();
+ const css=getComputedStyle(document.body),ink=css.color;
+ g2.fillStyle=ink;g2.globalAlpha=.06;g2.fillRect(0,0,W,H);g2.globalAlpha=1;
+ if(T>0){/* 每 5 / 10 秒一格 */const st=T>120?10:T>40?5:T>15?2:1;g2.font='11px "Share Tech Mono",monospace';g2.fillStyle=ink;
+  for(let s=0;s<=T;s+=st){const x=s/T*W;g2.globalAlpha=.25;g2.fillRect(x,0,1,H);g2.globalAlpha=.6;g2.fillText(fmt(s).replace(/\.\d$/,''),x+3,12)}g2.globalAlpha=1;
+  if(S.offset>0){g2.fillStyle='#000';g2.globalAlpha=.12;g2.fillRect(0,0,S.offset/T*W,H);g2.globalAlpha=1}
+  /* 每條 FM-1 音軌一列，顏色和右邊一樣 */
+  if(peaks&&peaks.length){const lh=(H-18)/peaks.length;peaks.forEach((l,k)=>{const c=l.c,n=c.length,mid=18+lh*k+lh/2;g2.fillStyle=l.i<0?COL[0]:COL[l.i];g2.globalAlpha=gainOf(l.i)?1:.25;
+   for(let x=0;x<W;x++){const v=c[Math.floor(x/W*n)]||0,h=Math.max(.5,v*lh/2-1);g2.fillRect(x,mid-h,1,h*2)}});g2.globalAlpha=1}
+  const x=curPos()/T*W;g2.fillStyle=ink;g2.fillRect(x-1,0,2,H)}}
+let dragW=false;const wx=e=>{const r=cv.getBoundingClientRect();return (e.clientX-r.left)/r.width*total()};
+cv.addEventListener('pointerdown',e=>{if(!total())return;dragW=true;cv.setPointerCapture(e.pointerId);seek(wx(e))});
+cv.addEventListener('pointermove',e=>{if(dragW){pos=Math.max(0,Math.min(total(),wx(e)));if(!playing&&vDur)vid.currentTime=Math.min(pos,vDur)}});
+cv.addEventListener('pointerup',e=>{if(dragW){dragW=false;seek(wx(e))}});
+addEventListener('resize',drawWave);
+
+/* ---------- 影片 · the video ---------- */
+let vURL=null;
+function setVideo(f){if(vURL)URL.revokeObjectURL(vURL);stopPlay();if(!f){vid.removeAttribute('src');vid.load();vDur=0;vURL=null;$('#novid').hidden=false;$('#vclear').hidden=true;showVInfo();afterVid();return}
+ vURL=URL.createObjectURL(f);vid.src=vURL;$('#novid').hidden=true;$('#vclear').hidden=false;
+ vid.onloadedmetadata=()=>{vDur=isFinite(vid.duration)?vid.duration:0;showVInfo();afterVid()}}
+function afterVid(){pos=Math.min(pos,total());$('#play').disabled=!stems.length&&!vDur;$('#fit').disabled=!vDur;$('#loop').disabled=!vDur;$('#offHere').disabled=false;dirty()}
+function showVInfo(){$('#vinfo').textContent=vDur?t('vlen',fmt(vDur),vid.videoWidth,vid.videoHeight):t('vPriv')}
+$('#vfile').onchange=e=>{const f=e.target.files[0];if(f)setVideo(f);e.target.value=''};
+$('#vclear').onclick=()=>setVideo(null);
+const scr=$('#screen');scr.addEventListener('dragover',e=>{e.preventDefault();scr.classList.add('drag')});scr.addEventListener('dragleave',()=>scr.classList.remove('drag'));
+scr.addEventListener('drop',e=>{e.preventDefault();scr.classList.remove('drag');const f=[...e.dataTransfer.files];const v=f.find(x=>/^video\//.test(x.type)||/\.(mp4|mov|m4v|webm|mkv)$/i.test(x.name)),m=f.find(x=>/\.midi?$/i.test(x.name));if(v)setVideo(v);if(m)loadMidi(m)});
+
+/* ---------- 來源 · sources ---------- */
+function setSrc(s){S.src=s;S.auto=true;$$('[data-src]').forEach(b=>b.classList.toggle('on',b.dataset.src===s));$('#pDemo').hidden=s!=='demo';$('#pMidi').hidden=s!=='midi';$('#pProj').hidden=s!=='proj';
+ $('#speedRow').hidden=$('#loopRow').hidden=s==='proj';
+ if(s==='demo'){S.demo=demoSong();autoAssign(S.demo)}else if(s==='midi'&&S.midi)autoAssign(S.midi);
+ if(s==='proj')projCheck();buildTracks();buildParts();dirty()}
+$$('[data-src]').forEach(b=>b.onclick=()=>setSrc(b.dataset.src));
+async function loadMidi(f){try{const sg=parseMidi(await f.arrayBuffer());if(!sg.parts.length)throw 0;S.midi=sg;S.midiName=f.name;S.speed=100;$('#speed').value=100;
+  $('#minfo').textContent=`${f.name} · ${t('parts',sg.parts.length)} · ${fmt(sg.len)}`;setSrc('midi')}catch(e){$('#minfo').textContent=t('midiErr')}}
+$('#mfile').onchange=e=>{const f=e.target.files[0];if(f)loadMidi(f);e.target.value=''};
+/* 互動教學頁自動存下的「快閃記憶體」：同一個網站的 IndexedDB（index.html saveFlash） */
+let projP=Promise.resolve();function projCheck(){return projP=projCheck0()}
+async function projCheck0(){S.flash=await new Promise(ok=>{try{const r=indexedDB.open('sloop3-fm1',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>ok(null);
+  r.onsuccess=()=>{try{const q=r.result.transaction('f').objectStore('f').get('flash');q.onsuccess=()=>ok(q.result&&q.result.length===1<<20?q.result:null);q.onerror=()=>ok(null)}catch(e){ok(null)}}}catch(e){ok(null)}});
+ $('#projInfo').textContent=S.flash?t('projOk'):t('projNone');$('#projInfo').classList.toggle('warn',!S.flash)}
+
+/* ---------- 時間 · timing controls ---------- */
+const num=(id,key,min,max)=>{$(id).onchange=e=>{let v=+e.target.value;if(!isFinite(v))v=S[key];v=Math.max(min,Math.min(max,v));S[key]=v;e.target.value=v;
+ if(key==='fadeIn'||key==='fadeOut'){if(stems.length){buildBuffers();measure();if(playing){const p=curPos();stopPlay();pos=p;startPlay()}}showLen()}else dirty()}};
+num('#offset','offset',0,3600);num('#speed','speed',25,400);num('#fadeIn','fadeIn',0,20);num('#fadeOut','fadeOut',0,20);num('#projLen','projLen',2,900);
+$('#loop').onchange=e=>{S.loop=e.target.checked;dirty()};
+$('#offHere').onclick=()=>{S.offset=+curPos().toFixed(1);$('#offset').value=S.offset;dirty()};
+/* 讓音樂剛好在影片結束前 1 秒結束 */
+$('#fit').onclick=()=>{const sg=curSong();if(!sg||!vDur)return;const room=vDur-S.offset-1;if(room<=0.5)return;S.speed=Math.max(25,Math.min(400,Math.round(sg.len/room*1000)/10));$('#speed').value=S.speed;S.loop=false;$('#loop').checked=false;dirty()};
+function showLen(){const sg=curSong(),L=outLen();
+ $('#bpm').textContent=sg&&sg.bpm?t('bpm',Math.round(sg.bpm*S.speed/100*10)/10):'';
+ $('#lenInfo').textContent=!L?'':vDur&&sg?t('len',fmt(musicLen()),fmt(L)):S.src==='proj'||vDur?t('lenP',fmt(L)):t('lenNoV',fmt(L))}
+
+/* ---------- 匯出 · WAV and ZIP ---------- */
+async function resample([L,R],sr){
+ const n=L.length,len=Math.ceil(n*sr/RATE),OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,oc=new OC(2,len,sr);
+ const b=oc.createBuffer(2,n,RATE);b.copyToChannel?(b.copyToChannel(L,0),b.copyToChannel(R,1)):(b.getChannelData(0).set(L),b.getChannelData(1).set(R));
+ const s=oc.createBufferSource();s.buffer=b;s.connect(oc.destination);s.start();const out=await oc.startRendering();return [out.getChannelData(0),out.getChannelData(1)]}
+function wav24([L,R],sr){const n=L.length,ab=new ArrayBuffer(44+n*6),d=new DataView(ab),w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');d.setUint32(4,36+n*6,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,2,true);d.setUint32(24,sr,true);d.setUint32(28,sr*6,true);d.setUint16(32,6,true);d.setUint16(34,24,true);w(36,'data');d.setUint32(40,n*6,true);
+ const u=new Uint8Array(ab);let o=44;for(let i=0;i<n;i++)for(const c of [L[i],R[i]]){let v=Math.round(Math.max(-1,Math.min(1,c))*8388607);v&=0xFFFFFF;u[o++]=v&255;u[o++]=v>>8&255;u[o++]=v>>16&255}
+ return new Uint8Array(ab)}
+const CRC=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^c>>>1:c>>>1;T[n]=c>>>0}return T})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^c>>>8;return (c^0xFFFFFFFF)>>>0};
+/* 不壓縮的 ZIP（WAV 本來就壓不太小）· a stored ZIP */
+function zip(files){const parts=[],cd=[];let off=0;const enc=new TextEncoder(),D=new Date(),dt=(D.getFullYear()-1980)<<9|(D.getMonth()+1)<<5|D.getDate(),tm=D.getHours()<<11|D.getMinutes()<<5|D.getSeconds()>>1;
+ for(const f of files){const nm=enc.encode(f.name),c=crc32(f.data),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,c,true);h.setUint32(18,f.data.length,true);h.setUint32(22,f.data.length,true);h.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(h.buffer),nm,f.data);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(12,tm,true);e.setUint16(14,dt,true);e.setUint32(16,c,true);e.setUint32(20,f.data.length,true);e.setUint32(24,f.data.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+  cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+f.data.length}
+ const cdl=cd.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cdl,true);z.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/zip'})}
+function base(){const n=S.src==='midi'&&S.midiName?S.midiName.replace(/\.midi?$/i,''):S.src==='proj'?'fm1-project':'fm1-demo';return n.replace(/[\\/:*?"<>|]+/g,'_')}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+$('#expMix').onclick=async()=>{const sr=+$('#sr').value;const b=$('#expMix');b.disabled=true;try{const d=wav24(await resample(mixdown(),sr),sr);save(new Blob([d],{type:'audio/wav'}),`${base()}_FM-1_mix.wav`)}finally{b.disabled=false}};
+$('#expStem').onclick=async()=>{const sr=+$('#sr').value,b=$('#expStem');b.disabled=true;const old=$('#rtxt').textContent;status(t('zipping'));
+ try{const files=[{name:`${base()}_FM-1_mix.wav`,data:wav24(await resample(mixdown(),sr),sr)}];
+  for(const st of stems){if(st.i<0)continue;files.push({name:`${base()}_${st.i+1}_${t('trk',st.i).replace(/\s/g,'')}_${S.trk[st.i].snd.replace(/[^\w.+-]+/g,'-')}.wav`,data:wav24(await resample(mixdown(st.i),sr),sr)})}
+  save(zip(files),`${base()}_FM-1_stems.zip`)}finally{b.disabled=false;status(old)}};
+
+/* ---------- 開始 · start ---------- */
+$('#fit').disabled=true;$('#loop').disabled=true;
+window.__studio={S,parseMidi,events,mixdown,get stems(){return stems},get norm(){return norm},loadMidi,setVideo,setSrc,render,PRESETS,PROG,KIT,wav24,resample,zip};
+applyLang();setSrc('demo');
+}
+</script>
+</body>
+</html>
